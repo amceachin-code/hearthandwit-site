@@ -55,7 +55,7 @@ The picture is a real `<img>` with its own `alt`, so its phone has no `role="img
 The fonts are served from the site, never from Google:
 
 - `fonts/andika-400.woff2` and `fonts/andika-700.woff2` are Andika, the typeface of Times Tables Games, copied from the `fonts/` folder of the times-tables-games repository, with its license in `fonts/OFL-Andika.txt`. The worksheets screen uses it (Math Hound's screen did too while it was a drawing). A browser fetches a weight only when the page uses it, so today only the bold one loads.
-- `fonts/atkinson-hyperlegible-400.woff2` and `fonts/atkinson-hyperlegible-700.woff2` are Atkinson Hyperlegible, Math Hound's UI face, copied from the times-tables-games repository, with its license in `fonts/OFL-AtkinsonHyperlegible.txt`. It is the body face of the redesign's design system (see below); the live pages do not use it yet.
+- `fonts/atkinson-hyperlegible-400.woff2` and `fonts/atkinson-hyperlegible-700.woff2` are Atkinson Hyperlegible, Math Hound's UI face, copied from the times-tables-games repository, with its license in `fonts/OFL-AtkinsonHyperlegible.txt`. In the redesign's design system it is Math Hound's body face (`--mh-font-body`), and the frame uses Figtree (see below); the live pages do not use it yet.
 - Flip Wits' rounded numerals use the site's Fredoka. The design drew them in a heavier rounded face (Nunito), but the site serves only Fredoka 600, so the drawing is set at 600 to avoid a faked bold.
 - The small screen text uses the page's system sans.
 
@@ -63,17 +63,22 @@ Three phones sit in a row on a wide screen. At 1020 pixels and narrower they sta
 
 ## The redesign's design system
 
-The site is being redesigned as the home of a family brand. `PROJECTPLAN.md` is the plan. Its first step is a design system for the new pages:
+The site is being redesigned as the home of a family brand. `PROJECTPLAN.md` is the plan. Step 1 made a design system for the new pages, and step 4.0 brought it in line with the owner's choice (decision D7, 2026-12-06):
 
-- `tokens.css` holds every color, type role, size, space, radius, and duration, taken from Math Hound's 2.1 look on warm paper with the logo's ember as the accent.
-- `components.css` builds four parts from those tokens: the press button, the sign board, the product tile, and the paper card.
+- `tokens.css` holds every color, type role, size, space, radius, and duration. The frame is a quiet studio on warm paper, with the logo's ember as the accent.
+- `components.css` builds the parts from those tokens: flat pill buttons, the doors, the product tile, the paper card, and Math Hound's sign board.
 - `DESIGN.md` documents the tokens and each component, with its states and accessibility notes.
 
-The redesigned pages will use these files. The live `index.html` and `404.html` do not load them yet; they still use `style.css`.
+The redesigned pages will use these files. The live `index.html` and `404.html` do not load them yet; they still use `style.css`, so the site looks the same until step 4.1.
 
-These files still carry step 1's look: Fredoka and Andika, an ink edge, and a lip under every button. Step 3 chose a quieter frame (see "The design rounds" below), so step 4.0 changes them first. The frame moves to Cornice's Bricolage Grotesque and Figtree, thin lines, soft card shadows, and flat round buttons. Fredoka, Andika, the ink edge, and the lip move to Math Hound's own tokens, for its art and pages only.
+Step 4.0 is done (pull request #6). The frame now uses Cornice's Bricolage Grotesque and Figtree, thin lines, soft card shadows, and flat round buttons that turn a deep shade on hover. Fredoka, Andika, the ink edge, the lip, and Math Hound's corners moved to `--mh-*` tokens, and only Math Hound's sign board uses them. The doors stack on a phone and stand three across when there is room. At the owner's word, the Math Hound door has no line beside Leo. Tiles have a fixed 260 px picture.
 
-The tests check the contrast of every text pair in `tokens.css` and that fonts come only from the site's `fonts/` folder:
+The font files are in `fonts/`, served from the site:
+
+- `fonts/bricolage-grotesque-700.woff2`, with its license in `fonts/OFL-BricolageGrotesque.txt`.
+- `fonts/figtree-400.woff2`, `fonts/figtree-600.woff2`, and `fonts/figtree-700.woff2`, with their license in `fonts/OFL-Figtree.txt`.
+
+Two tests hold the rules. `tests/tokens.test.js` checks the contrast of every text pair, the type roles, the deep shades, the font licenses, and that fonts come only from the site's `fonts/` folder. `tests/components.test.js` checks that the components use no raw colors, that Math Hound's tokens stay on its sign board, that buttons are flat, and that every pressable part is at least 44 px tall. Run them with Node, no install needed (38 tests pass):
 
 ```
 node --test tests/*.test.js

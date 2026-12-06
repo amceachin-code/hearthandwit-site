@@ -2,6 +2,43 @@
 
 A dated log of the work, newest first.
 
+## 2026-12-06, Redesign step 4.0: the design system to D7
+
+Merged as pull request #6 (commit b5690e5, merge commit 2cfe69b). Its Pages publish succeeded. The live page still loads `style.css`, so the site looks the same until step 4.1.
+
+### Changes
+
+- `fonts/`: Cornice's Bricolage Grotesque 700 and Figtree 400, 600, and 700, the Latin files it ships, with `OFL-BricolageGrotesque.txt` and `OFL-Figtree.txt`.
+- `tokens.css`: the frame's type roles use Bricolage and Figtree. Math Hound's faces, ink edge, lip, and corners moved to `--mh-*` tokens. Each product's lip became a deep shade for its button's hover and press. New: `--hairline`, `--lift`, `--tracking-head`, `--cn-tint`, `--print-ground`, `--cn-contour`, `--mh-radius`. Gone: `--edge`, `--lip-size`, `--dur-calm`.
+- `components.css`: flat pill buttons with a deep shade on hover. New doors: the list is a size container, so the doors stack on a phone and stand three across when wide. Tiles have a hairline, a soft shadow, and a fixed 260 px picture. New `.name-icon` and `.eyebrow`. The sign board is for Math Hound only.
+- `tests/components.test.js` (new): no raw colors in the components, Math Hound's tokens only on its sign board, flat buttons, and 44 px targets.
+- `tests/tokens.test.js`: the type roles, the deep shades, the font licenses, and the hover lift under Less motion. 38 tests pass.
+- The door panels carry no text, so the planned check of white text on each panel became a check of each button label on its deep shade.
+- A review pass applied seven small cleanups: dead test code and two duplicate contrast rows removed, the sign board check tightened, and two one-off sizes turned into a token or a step of the type scale.
+- `DESIGN.md` rewritten. `PROJECTPLAN.md` marks 4.0 done.
+- `design/round-4/`: the prototype without the line beside Leo.
+- `README.md`: the design system section says step 4.0 is done, names the new fonts and `tests/components.test.js`, and says how to run the tests.
+
+### Decisions
+
+- The Math Hound door has no line beside Leo (the owner, 2026-12-06). The ink line left him "staring at a wall", and the other two panels had none.
+- Math Hound's look (Fredoka, Andika, the ink edge, the lip) lives only in the `--mh-*` tokens and its sign board, never in the frame.
+
+### Files touched
+
+- Added: `fonts/bricolage-grotesque-700.woff2`, `fonts/figtree-400.woff2`, `fonts/figtree-600.woff2`, `fonts/figtree-700.woff2`, `fonts/OFL-BricolageGrotesque.txt`, `fonts/OFL-Figtree.txt`, `tests/components.test.js`.
+- Changed: `tokens.css`, `components.css`, `tests/tokens.test.js`, `DESIGN.md`, `PROJECTPLAN.md`, `tasks/todo.md`, `design/round-4/README.md`, `design/round-4/proto.css`, `README.md`, `PROGRESS.md`.
+
+### Checks
+
+- `node --test tests/*.test.js`: 38 tests pass.
+
+### Next steps
+
+- Step 4.1: the home page on the new design system, with the headline, the three split doors, the product sections, the promises, and About.
+- Picture fixes before the doors ship: a crop of Cornice's real 3D map for its door, and photos of real clicker prints in place of the renders.
+- times-tables-games pull request #332 (the art tool) is still open.
+
 ## 2026-12-06, Redesign steps 2 and 3: Math Hound's art and the choice
 
 Step 2 merged as pull request #4 (merge commit 9386388). Step 3 merged as pull request #5 (merge commit 6408d53). Both are published. The live pages are unchanged.
