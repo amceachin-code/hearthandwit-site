@@ -2,6 +2,51 @@
 
 A dated log of the work, newest first.
 
+## 2026-12-06, Redesign step 4.1: the new home page
+
+Merged as pull request #7 (commit 640a4cb, merge commit 35d7666). It is live on hearthandwit.com.
+
+### Changes
+
+- `index.html` rebuilt on the design system with the split doors (D7). The headline is "Things to do together", over three doors to the three themes.
+  - Learn together: Math Hound with its 2.1 home screen (`art/math-hound/home-phone.png`), and the printable worksheets with a drawn sheet.
+  - Get outside: Cornice: 3D Ski Maps with its real screen, the TestFlight public link (https://testflight.apple.com/join/MHu7Kes2), and the browser version.
+  - Make and hold: four clicker renders, "Opening on Etsy soon", and a note that the pictures are renders of the print models.
+  - The owner's promises, word for word, under "How we make things".
+  - Support in the footer.
+- Flip Wits left the page (D4). The old anchors `#math-hound`, `#worksheets`, and `#times-tables-games` still work.
+- `style.css` is now layout only and uses tokens for every color and space.
+- `404.html` moved to the new look in the same pull request, since it loaded `style.css`. It is a paper card linking Math Hound, the worksheets, and Cornice.
+- `components.css`: door pictures get `width: auto`, because their size attributes had stretched them.
+- New pictures in `apps/`: `math-hound-icon.png`, `cornice-icon.svg`, `cornice-mountain.jpg`, `clicker-leos-house.jpg`, `clicker-leos-walk.jpg`, `clicker-collar-tag.jpg`, `clicker-up-and-away.jpg`.
+- `tests/home.test.js` (new, 9 tests): every file the two pages load exists, the old anchors land, every in-page link has a target, Flip Wits is gone, the promises match `PROJECTPLAN.md` word for word, matching `?v=` tags, no raw colors in `style.css`, no inline styles, one H1 and the skip link first.
+- `README.md`: the home page section replaces "The app phones"; the product list, the logo and font notes, the design system section, the test list, and the `?v=` rule now describe the new page.
+
+### Decisions
+
+- The promises replaced the separate About section.
+- On a phone the header shows only Support, since the doors lead to the themes.
+- On a phone the clickers scroll sideways in a labeled region that takes focus, so the arrow keys scroll it too.
+
+### Files touched
+
+- Added: `tests/home.test.js`, `apps/math-hound-icon.png`, `apps/cornice-icon.svg`, `apps/cornice-mountain.jpg`, `apps/clicker-leos-house.jpg`, `apps/clicker-leos-walk.jpg`, `apps/clicker-collar-tag.jpg`, `apps/clicker-up-and-away.jpg`.
+- Changed: `index.html`, `404.html`, `style.css`, `components.css`, `PROJECTPLAN.md`, `tasks/todo.md`, `README.md`, `PROGRESS.md`.
+
+### Checks
+
+- `node --test tests/*.test.js`: 47 tests pass.
+- Headless Chromium at 1280, 768, 390, and 320: no sideways overflow, headings in order, one header, nav, main, and footer, skip link first in Tab order. The page is 4,364 px tall on a 390 px phone, under the 4,500 px budget.
+- Not checked on a real iPhone or iPad in Safari.
+
+### Next steps
+
+- 4.2 `/math-hound/`, 4.3 `/cornice/`, 4.4 `/clickers/`, 4.5 support, and 4.6 the new pages' `?v=` tags.
+- Step 5, the Etsy shop, after D5 and D6.
+- Picture fixes: a crop of Cornice's 3D map for its door, and photos of real clicker prints in place of the renders.
+- Check the live site in Safari on an iPad.
+- `apps/math-hound-home.png` is no longer on any page, but times-tables-games' `tools/site-screenshot.js` and its `WORKFLOW.md` still point at it.
+
 ## 2026-12-06, Redesign step 4.0: the design system to D7
 
 Merged as pull request #6 (commit b5690e5, merge commit 2cfe69b). Its Pages publish succeeded. The live page still loads `style.css`, so the site looks the same until step 4.1.

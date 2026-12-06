@@ -1,14 +1,16 @@
 # hearthandwit-site
 
-The home page of Hearth & Wit, served by GitHub Pages at https://hearthandwit.com. Plain HTML, one stylesheet, and a few font files, with no build step and no outside requests.
+The home page of Hearth & Wit, served by GitHub Pages at https://hearthandwit.com. Plain HTML, three stylesheets (`tokens.css`, `components.css`, `style.css`), and a few font files, with no build step and no outside requests.
 
-The page gives the philosophy behind the apps, one short description and link for each, and the support address, so it also serves as the App Store support and marketing page. Its look comes from a Claude design canvas (desktop and phone artboards), rebuilt here by hand so the page needs no build step and makes no outside requests.
+The page is the home of a family brand: the headline "Things to do together", three doors to three themes (Learn together, Get outside, Make and hold), a short tile for each product, the owner's promises, and the support address. It also serves as the App Store support and marketing page. See "The home page" below.
 
-The apps themselves live in their own repositories and subdomains:
+The products themselves live in their own repositories and subdomains:
 
-- Times Tables Games: https://timestables.hearthandwit.com/
+- Math Hound (Times Tables Games on the web): https://timestables.hearthandwit.com/
 - Printable worksheets: https://worksheets.hearthandwit.com/
-- Flip Wits: https://flipwits.hearthandwit.com/
+- Cornice: 3D Ski Maps: https://cornice.hearthandwit.com/ (and on TestFlight, https://testflight.apple.com/join/MHu7Kes2)
+
+Flip Wits left the page in step 4.1 (decision D4). Its own site at https://flipwits.hearthandwit.com/ is untouched.
 
 ## DNS
 
@@ -18,48 +20,41 @@ The domain's DNS is at Squarespace. The apex has four A records pointing at GitH
 
 The logo is four rounded tiles: a flame for the hearth, a times sign for math, a die showing five for games, and a brain for thinking. The brain is a side view in cream lines, with interlocking folds and a ring of short "idea" rays around it. The name sits beside it in rounded lowercase lettering with an ember-colored ampersand. The design came from a Claude design canvas (https://claude.ai/artifact/UZc7dp4b7V5o7L8tVmPri6, direction G, "Game tiles").
 
-- `logo.svg` is the full mark. It is used in the top bar of both pages and in the hero.
+- `logo.svg` is the full mark. It is used once on each page, in the header beside the name.
 - `favicon.svg` is a simpler version of the same tiles for a browser tab: a solid cream brain with one groove and fewer, thicker rays, a heavier times sign and pips. The folds of the full brain turn to noise at tab size.
-- `fonts/fredoka-600-latin.woff2` is the lettering font, Fredoka, in one weight and the latin subset. `fonts/OFL.txt` is its SIL Open Font License. The font is served from the site itself, so the page still makes no outside requests. The name in the top bar (`.brand`) and the hero heading (`.wordmark`) use it, and so do the numerals on the drawing of Flip Wits' screen (see below).
+- The name beside the logo (`.wordmark`, in the header and the footer) is set in Bricolage Grotesque, the frame's brand face (`--font-brand`). Until step 4.1 it was Fredoka (`fonts/fredoka-600-latin.woff2`, license `fonts/OFL.txt`), which is now one of Math Hound's faces (`--mh-font-head`) and is not used on the home page.
 
 The name is written "Hearth & Wit" in the markup and shown lowercase by CSS, so screen readers and copied text keep the proper name.
 
-## The app phones
+## The home page
 
-"The apps" section shows each app as a phone with its real first screen, so a visitor sees what they will get: a screenshot for Math Hound, and a drawing for the other two. The design is option G, "Phones, real screens", from a Claude design canvas.
+Step 4.1 of the redesign (pull request #7, 2026-12-06) rebuilt `index.html` on the design system, as round 4's I, split doors, on the quiet studio frame (decision D7). From top to bottom:
 
-- Math Hound (the iPhone and iPad app of Times Tables Games; this section had the website's name until 2026-11-17): a screenshot of the app's first screen, Leo home, with the dog and a house for each side. See "Math Hound's screenshot" below.
-- Printable worksheets: the worksheet form in its answer-key red, with a printed sheet of stacked 4 times problems sliding out under the Print worksheet button.
-- Flip Wits: an iPhone held sideways on its turn screen (the number 42 to guess), on a pale disc with two turning arcs.
+- A sticky header with the logo and name and links to the three themes and Support. On a phone only Support shows, since the doors lead to the themes.
+- The headline, "Things to do together", a short lead, and three doors. Each door is a white card whose picture panel is in that product's own look (Leo for Math Hound, contour lines and the icon for Cornice, a clicker render for the clickers). The whole card links to its theme.
+- Learn together (`#learn`): a tile for Math Hound, with its 2.1 home screen (`art/math-hound/home-phone.png`), and a tile for the printable worksheets, with a drawn sheet of the 4 times table.
+- Get outside (`#outside`): a wide tile for Cornice: 3D Ski Maps, with its real screen (`apps/cornice-mountain.jpg`), the TestFlight public link, the browser version, and its privacy page.
+- Make and hold (`#make`): four clicker tiles (Leo's House, Leo's Walk, Collar Tag, Up and Away), "Opening on Etsy soon", and a note that the pictures are renders of the print models. On a phone the row scrolls sideways; it is a labeled region that takes focus, so the arrow keys scroll it too.
+- How we make things: the owner's promises, word for word as `PROJECTPLAN.md` records them ("The promises"). They took the place of a separate About section. Every claim matches both apps' privacy pages; if either app changes, these words change with it.
+- The footer (`#support`), with the support address.
 
-Under each phone are the app's mark (inline SVG in `index.html`), its name, the description, an Open button in the app's color, and the small links.
+Links shared before the redesign still land: `#math-hound` and `#worksheets` are the two tiles' ids, and an empty `<span id="times-tables-games">` sits in the Math Hound tile.
 
-The worksheets and Flip Wits screens are drawings in HTML and CSS (the `.ws-` and `.fw-` classes in `style.css`), not screenshots. They copy the live screens by hand, so when an app's first screen changes, redraw its phone here. Each drawing is one element with `role="img"` and an `aria-label` that describes it, so a screen reader reads the label and not the tiny screen text. The parts inside it carry `aria-hidden="true"` as well, because Chromium does not hide the children of a `role="img"` element on its own; keep that on any part added to a drawing. If a drawing changes, update its label too. Every real link sits outside the drawings.
+The worksheet is a drawing in HTML and CSS (`.sheet` in `style.css`), one element with `role="img"` and an `aria-label`. Its parts carry `aria-hidden="true"` as well, because Chromium does not hide the children of a `role="img"` element on its own; keep that on any part added to it.
 
-### Math Hound's screenshot
+`404.html` moved to the new look in the same pull request, since it loaded `style.css`: a paper card under the same header, linking Math Hound, the worksheets, and Cornice.
 
-`apps/math-hound-home.png` is a real screenshot of the app's home screen, 696 by 1513 pixels (three times the 232 pixel glass of the phone on the page). It is never edited by hand. A script in the times-tables-games repository takes it from the iOS Simulator and writes it here:
+New pictures for the page are in `apps/`: `math-hound-icon.png`, `cornice-icon.svg`, `cornice-mountain.jpg`, and the four clicker renders `clicker-leos-house.jpg`, `clicker-leos-walk.jpg`, `clicker-collar-tag.jpg`, `clicker-up-and-away.jpg`. The renders stand in until there are photos of real prints, and Cornice's door is meant to get a crop of its real 3D map.
 
-```
-node tools/site-screenshot.js <path to this repository>
-```
+### Math Hound's old screenshot
 
-That repository's `WORKFLOW.md` ("The company site's picture") makes this part of the work there: any pull request that changes how the app's home screen looks retakes the picture and opens a pull request here with it. In that pull request:
+`apps/math-hound-home.png` is the 2.0 home screen that the page showed before step 4.1. No page loads it now; the Math Hound tile uses `art/math-hound/home-phone.png` (see "Math Hound's art for the redesign"). A script in the times-tables-games repository, `node tools/site-screenshot.js <path to this repository>`, still writes the old picture, and that repository's `WORKFLOW.md` ("The company site's picture") still asks for it to be retaken.
 
-- Raise the `?v=` tag on the `<img>` in `index.html`, so browsers fetch the new picture.
-- Update the `alt` text if what the screen shows has changed in a way a blind visitor should hear about.
-- If the script prints a new size, set the `<img>`'s `width` and `height` to it.
+The fonts are served from the site, never from Google. The home page uses only the frame's Bricolage Grotesque and Figtree (see the design system below). Math Hound's faces are declared in `tokens.css` for its own pages, and a browser fetches a face only when a page uses it:
 
-The picture is a real `<img>` with its own `alt`, so its phone has no `role="img"`. The glass crops the last 12 pixels of the picture's height (`object-fit: cover`, held to the top), and the camera island is drawn over the status bar by `.mh::before`. The section's Open button still goes to the website, Times Tables Games, until the app is in the App Store; an empty `<span id="times-tables-games">` keeps old links to the section's first name working.
-
-The fonts are served from the site, never from Google:
-
-- `fonts/andika-400.woff2` and `fonts/andika-700.woff2` are Andika, the typeface of Times Tables Games, copied from the `fonts/` folder of the times-tables-games repository, with its license in `fonts/OFL-Andika.txt`. The worksheets screen uses it (Math Hound's screen did too while it was a drawing). A browser fetches a weight only when the page uses it, so today only the bold one loads.
-- `fonts/atkinson-hyperlegible-400.woff2` and `fonts/atkinson-hyperlegible-700.woff2` are Atkinson Hyperlegible, Math Hound's UI face, copied from the times-tables-games repository, with its license in `fonts/OFL-AtkinsonHyperlegible.txt`. In the redesign's design system it is Math Hound's body face (`--mh-font-body`), and the frame uses Figtree (see below); the live pages do not use it yet.
-- Flip Wits' rounded numerals use the site's Fredoka. The design drew them in a heavier rounded face (Nunito), but the site serves only Fredoka 600, so the drawing is set at 600 to avoid a faked bold.
-- The small screen text uses the page's system sans.
-
-Three phones sit in a row on a wide screen. At 1020 pixels and narrower they stack one per row, each held to a 480 pixel column.
+- `fonts/andika-400.woff2` and `fonts/andika-700.woff2` are Andika, the typeface of Times Tables Games, with its license in `fonts/OFL-Andika.txt`.
+- `fonts/atkinson-hyperlegible-400.woff2` and `fonts/atkinson-hyperlegible-700.woff2` are Atkinson Hyperlegible, Math Hound's UI face (`--mh-font-body`), with its license in `fonts/OFL-AtkinsonHyperlegible.txt`.
+- `fonts/fredoka-600-latin.woff2` is Fredoka, Math Hound's heading face (`--mh-font-head`).
 
 ## The redesign's design system
 
@@ -69,7 +64,7 @@ The site is being redesigned as the home of a family brand. `PROJECTPLAN.md` is 
 - `components.css` builds the parts from those tokens: flat pill buttons, the doors, the product tile, the paper card, and Math Hound's sign board.
 - `DESIGN.md` documents the tokens and each component, with its states and accessibility notes.
 
-The redesigned pages will use these files. The live `index.html` and `404.html` do not load them yet; they still use `style.css`, so the site looks the same until step 4.1.
+Since step 4.1 both `index.html` and `404.html` load them, in that order, then `style.css`. `style.css` is layout only: it places the parts on the page and takes every color and space from the tokens.
 
 Step 4.0 is done (pull request #6). The frame now uses Cornice's Bricolage Grotesque and Figtree, thin lines, soft card shadows, and flat round buttons that turn a deep shade on hover. Fredoka, Andika, the ink edge, the lip, and Math Hound's corners moved to `--mh-*` tokens, and only Math Hound's sign board uses them. The doors stack on a phone and stand three across when there is room. At the owner's word, the Math Hound door has no line beside Leo. Tiles have a fixed 260 px picture.
 
@@ -78,7 +73,7 @@ The font files are in `fonts/`, served from the site:
 - `fonts/bricolage-grotesque-700.woff2`, with its license in `fonts/OFL-BricolageGrotesque.txt`.
 - `fonts/figtree-400.woff2`, `fonts/figtree-600.woff2`, and `fonts/figtree-700.woff2`, with their license in `fonts/OFL-Figtree.txt`.
 
-Two tests hold the rules. `tests/tokens.test.js` checks the contrast of every text pair, the type roles, the deep shades, the font licenses, and that fonts come only from the site's `fonts/` folder. `tests/components.test.js` checks that the components use no raw colors, that Math Hound's tokens stay on its sign board, that buttons are flat, and that every pressable part is at least 44 px tall. Run them with Node, no install needed (38 tests pass):
+Three tests hold the rules. `tests/tokens.test.js` checks the contrast of every text pair, the type roles, the deep shades, the font licenses, and that fonts come only from the site's `fonts/` folder. `tests/components.test.js` checks that the components use no raw colors, that Math Hound's tokens stay on its sign board, that buttons are flat, and that every pressable part is at least 44 px tall. `tests/home.test.js` checks the two pages: every local file they load exists, the old anchors still land, every in-page link has a target, Flip Wits is gone, the promises match `PROJECTPLAN.md` word for word, both pages load the same `?v=` tags, `style.css` has no raw colors, there are no inline styles, and each page has one H1 with the skip link first. Run them with Node, no install needed (47 tests pass):
 
 ```
 node --test tests/*.test.js
@@ -91,7 +86,7 @@ node --test tests/*.test.js
 - `tree.svg`, `fence.svg`, `cloud.svg`, `flowers.svg`, `bush.svg`, `hills.svg`: drawings from the app's `ios/look/look-art.js`, unchanged but for the SVG namespace.
 - `street.png` (Home on a big iPad held sideways, 2732 by 2048), `home-phone.png` (Home on an iPhone, 696 by 1513, the live picture's size), `leo.png`, and `house-plus.png`, `house-times.png`, `house-div.png` (Leo and each house on a clear background): Home in the app's 2.1 look, rendered in headless Chromium with nothing saved, so the dog is Leo.
 
-The live page does not use these yet, and `apps/math-hound-home.png` stays the 2.0 picture until the 2.1 look is in the App Store. times-tables-games' `WORKFLOW.md` asks any pull request that changes the look's houses, Leo, trees, or colors to rerun the tool.
+The home page uses two of them: `leo.png` on the Learn together door and `home-phone.png` in the Math Hound tile. times-tables-games' `WORKFLOW.md` asks any pull request that changes the look's houses, Leo, trees, or colors to rerun the tool.
 
 ## The design rounds
 
@@ -101,11 +96,11 @@ The owner picked round 4's I, split doors, on round 3's E, the quiet studio fram
 
 ## Changing the stylesheet
 
-GitHub Pages lets browsers cache files for ten minutes, so a page change and a stylesheet change can arrive apart. When `style.css`, `favicon.svg`, or `logo.svg` changes, bump the `?v=` tag everywhere that file is linked in `index.html` and `404.html` so both pages load the new file at once. `logo.svg` is linked twice in `index.html`, in the top bar and in the hero.
+GitHub Pages lets browsers cache files for ten minutes, so a page change and a stylesheet change can arrive apart. When `tokens.css`, `components.css`, `style.css`, `favicon.svg`, or `logo.svg` changes, bump the `?v=` tag everywhere that file is linked in `index.html` and `404.html` so both pages load the new file at once. `tests/home.test.js` fails if the two pages' tags differ. Pictures carry a `?v=` tag too; raise it when a picture is replaced.
 
 ## Checking a change
 
-Open `index.html` in a browser, or serve the folder with `python3 -m http.server`. Every link on the page should answer 200:
+Run `node --test tests/*.test.js`. Then open `index.html` in a browser, or serve the folder with `python3 -m http.server`. Every link on the page should answer 200:
 
 ```
 grep -o 'href="https://[^"]*"' index.html | cut -d'"' -f2 | sort -u | xargs -I{} curl -s -o /dev/null -w "%{http_code} {}\n" {}
