@@ -1,0 +1,184 @@
+/*
+ * The prototype's layout, round 4 (F's doors on E's frame). Tokens and components come from the site's tokens.css and
+ * components.css; this file places them. The frame is round 3's E (quiet studio); the three
+ * variants differ only in the doors at the top. Math Hound's ink edge and lip appear only on its own door in H. Phone first; @container rules widen it. The page is a
+ * size container, so the phone frame gets the phone layout even in a wide window.
+ */
+
+/* Cornice's own fonts (OFL), copied from mammoth-3d's build, for the frame. */
+@font-face { font-family: "Bricolage Grotesque"; src: url("./assets/fonts/bricolage-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("./assets/fonts/figtree-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("./assets/fonts/figtree-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("./assets/fonts/figtree-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+/* ---------- The prototype's own bar and stage (not part of the design) ---------- */
+body { background: #d9d4cc; }
+.proto-bar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; padding: 10px 16px; background: #17202b; color: #fff; font: 600 14px/1.2 system-ui, sans-serif; }
+.proto-bar__title { margin-right: auto; }
+.proto-bar__group { display: inline-flex; border: 1px solid #5d6876; border-radius: 8px; overflow: hidden; }
+.proto-bar button { font: inherit; color: #fff; background: transparent; border: 0; padding: 8px 12px; cursor: pointer; min-height: 36px; }
+.proto-bar button[aria-pressed="true"] { background: #f5c13e; color: #17202b; }
+.proto-bar button:focus-visible { outline: 3px solid #f5c13e; outline-offset: -3px; }
+.proto-stage { padding: 24px 0 48px; }
+.proto-stage--phone .page { width: 390px; border: 10px solid #17202b; border-radius: 44px; height: 844px; overflow-x: hidden; overflow-y: auto; }
+.page { container-type: inline-size; margin: 0 auto; max-width: 1280px; background: var(--paper); color: var(--ink); font-family: var(--font-body); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2); }
+
+/* ---------- Shared structure, phone first ---------- */
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: var(--space-4); top: var(--space-4); z-index: 5; background: var(--card); padding: var(--space-2) var(--space-4); border: 1px solid var(--ink); border-radius: 8px; }
+.hw-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) var(--space-4); background: var(--paper); border-bottom: 1px solid var(--line); }
+.hw-brand { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; text-decoration: none; color: var(--ink); font-size: var(--step-1); }
+.hw-top nav { display: flex; gap: var(--space-5); }
+.hw-top nav a { color: var(--ink); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }
+.hw-top nav a:hover { text-decoration: underline; text-decoration-color: var(--ember); text-decoration-thickness: 2px; }
+.hw-top__theme { display: none !important; }
+.hw-lead { font-size: var(--step-0); color: var(--ink-soft); margin: 0; }
+.page h1 { font-size: var(--step-3); margin: 0 0 var(--space-2); line-height: 1.1; }
+.eyebrow { margin: 0 0 var(--space-2); font-size: var(--step--1); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ember-deep); }
+.hero__words { padding: var(--space-5) var(--space-4) var(--space-4); }
+
+.scroller__track { display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: var(--space-4); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--space-4); padding: var(--space-2) var(--space-4) var(--space-3); scrollbar-width: none; }
+.scroller__track::-webkit-scrollbar { display: none; }
+.scroller__track > * { scroll-snap-align: start; min-width: 0; }
+.scroller__track:focus-visible { outline: 3px solid var(--ember); outline-offset: -3px; }
+.scroller__buttons { display: flex; justify-content: flex-end; gap: var(--space-2); padding: 0 var(--space-4); }
+.round-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--control-edge); background: var(--card); color: var(--ink); font: 600 1.4rem/1 var(--font-body); cursor: pointer; }
+.round-btn:focus-visible { outline: 3px solid var(--ember); outline-offset: 2px; }
+
+.room { position: relative; overflow: hidden; }
+.room__inner { position: relative; padding: var(--space-7) var(--space-4) var(--space-2); max-width: var(--page-max); margin: 0 auto; }
+.room h2 { display: flex; align-items: center; gap: var(--space-3); font-size: var(--step-2); margin: 0 0 var(--space-4); }
+.room .hw-lead { margin-bottom: var(--space-3); }
+.hw-tiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.tile__art { aspect-ratio: auto; height: 170px; padding: var(--space-3); }
+.tile__body { padding: var(--space-4); gap: var(--space-2); }
+.tile__art .art-phone { height: 150px; width: auto; max-width: 100%; border: 4px solid #17202b; border-radius: 18px; object-fit: cover; object-position: top; background: #fff; }
+.tile--mh .tile__art { background: linear-gradient(var(--sky-top), var(--sky-low)); }
+.tile--cn .tile__art { background: #e9ecd9; }
+.art-pair { display: flex !important; gap: var(--space-4); align-items: center; justify-content: center; }
+.art-icon { width: 64px; border-radius: 16px; }
+.art-print { background: #eef1f5 !important; }
+.tile__art.art-print img { max-height: 140px; mix-blend-mode: multiply; }
+.art-sheet { background: #fffdf7; border: 1px solid #17202b; border-radius: 4px; padding: var(--space-3); width: 72%; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); font: 700 var(--step--1)/1 var(--font-body); white-space: nowrap; color: var(--ink); transform: rotate(-2deg); box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.18); }
+.art-sheet b { grid-column: 1 / -1; }
+.soon { color: var(--ink); white-space: nowrap; }
+.hw-clickers { margin: 0 calc(-1 * var(--space-4)); }
+.hw-clickers .tile__body h3 { font-size: var(--step-1); }
+.tile__links a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+
+.hw-promises { padding: var(--space-7) var(--space-4) 0; max-width: var(--page-max); margin: 0 auto; }
+.hw-promises h2 { font-size: var(--step-2); margin: 0 0 var(--space-3); }
+.hw-promises p { margin: 0 0 var(--space-3); max-width: 60ch; }
+.hw-foot { display: flex; flex-direction: column; align-items: start; gap: var(--space-4); margin-top: var(--space-7); padding: var(--space-6) var(--space-4); background: var(--band); border-top: 1px solid var(--line); }
+.hw-foot h2 { font-size: var(--step-2); margin: 0 0 var(--space-2); }
+.hw-foot p { margin: 0; }
+.hw-foot__mark { font-size: var(--step-2); }
+
+/* The doors: one big link each, at least 64 px tall. */
+.doors { list-style: none; margin: 0; padding: 0 var(--space-4); display: grid; gap: var(--space-3); }
+
+/* =====================================================================
+ * E. Quiet studio: Cornice's type for the company, thin lines, flat buttons, real pictures.
+ * ===================================================================== */
+.frame-e {
+  --font-brand: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-head: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Figtree", system-ui, sans-serif;
+  --edge: 1px solid var(--line);
+  --lip-size: 0px;
+}
+.frame-e .wordmark { font-weight: 700; letter-spacing: -0.02em; }
+.frame-e .page h1, .frame-e h1 { letter-spacing: -0.02em; }
+.frame-e .tile { border-radius: 16px; box-shadow: var(--shadow-card); }
+.frame-e .press { border-color: transparent; border-radius: 999px; font-weight: 600; }
+.frame-e .press--quiet { border: 1.5px solid var(--control-edge); }
+.frame-e .room--cn { background: var(--band); }
+
+/* The parts every door shares: the words and the arrow. */
+.door__words { position: relative; z-index: 1; min-width: 0; }
+.door__words b { display: block; font: 700 var(--step-1)/1.2 var(--font-head); letter-spacing: -0.01em; }
+.door__words span { display: block; font-size: var(--step--1); color: var(--ink-soft); }
+.door__go { font-size: 1.3rem; color: var(--ember); }
+.doors a { text-decoration: none; transition: transform var(--dur-quick); }
+.doors a:hover { transform: translateY(-2px); }
+.doors a:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; box-shadow: none; }
+.name-icon { width: 32px; height: 32px; border-radius: 8px; flex: none; }
+
+/* Each app's art, as AppArt draws it: Leo for Math Hound, contours and the icon for Cornice, a print for the clickers. */
+.app-art__contours { position: absolute; inset: 0; width: 100%; height: 100%; }
+.app--mh .app-art__leo { position: absolute; right: 8px; bottom: 4px; height: 72px; }
+.app--cn .app-art__contours { color: rgba(255, 249, 243, 0.35); }
+.app-art__icon { position: absolute; right: 12px; top: 50%; translate: 0 -50%; width: 52px; height: 52px; border-radius: 12px; }
+.app-art__print { position: absolute; right: 10px; top: 8px; height: calc(100% - 16px); border-radius: 8px; background: #eef1f5; padding: 3px; }
+
+/* ----- H. Color doors: the whole door in its app's look ----- */
+.h-door { position: relative; display: flex; align-items: flex-end; min-height: 92px; padding: var(--space-3) var(--space-4); border-radius: 14px; overflow: hidden; }
+.h-door__art { position: absolute; inset: 0; }
+.h-door.app--mh { background: var(--mh); color: var(--ink); border: 2.5px solid var(--ink); box-shadow: 0 4px 0 var(--ink); margin-bottom: 4px; }
+.h-door.app--mh .door__words b { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: var(--step-2); }
+.h-door.app--mh .door__words span { color: var(--ink); }
+.h-door.app--cn { background: var(--cn); color: #fff; }
+.h-door.app--ck { background: var(--ck); color: #fff; }
+.h-door.app--cn .door__words span, .h-door.app--ck .door__words span { color: rgba(255, 255, 255, 0.92); }
+.h-door.app--cn .app-art__icon { top: 12px; translate: none; width: 44px; height: 44px; }
+
+/* ----- I. Split doors: a white card, only the picture panel in the app's look ----- */
+.i-door { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); min-height: 84px; padding-right: var(--space-4); background: var(--card); color: var(--ink); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-card); }
+.i-door__panel { position: relative; align-self: stretch; overflow: hidden; }
+.i-door.app--mh .i-door__panel { background: linear-gradient(var(--sky-top), var(--sky-low)); border-right: 2.5px solid var(--ink); }
+.i-door.app--mh .app-art__leo { right: 50%; translate: 50% 0; height: 66px; }
+.i-door.app--cn .i-door__panel { background: var(--cn); }
+.i-door.app--cn .app-art__icon { right: 50%; translate: 50% -50%; }
+.i-door.app--ck .i-door__panel { background-color: var(--ck); }
+.i-door.app--ck .app-art__print { right: 50%; translate: 50% 0; }
+
+/* ----- J. Icon doors: white rows led by the product's own icon, a stripe of its color ----- */
+.j-door { display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; align-items: center; gap: var(--space-4); min-height: 84px; padding: var(--space-3) var(--space-4); background: var(--card); color: var(--ink); border-radius: 16px; box-shadow: var(--shadow-card), inset 5px 0 0 var(--stripe); }
+.j-door.app--mh { --stripe: var(--mh); }
+.j-door.app--cn { --stripe: var(--cn); }
+.j-door.app--ck { --stripe: var(--ck); }
+.j-door__icon { width: 60px; height: 60px; border-radius: 14px; object-fit: cover; }
+.j-door.app--ck .j-door__icon { object-fit: contain; background: #eef1f5; padding: 3px; }
+
+/* ---------- Wider than a phone ---------- */
+@container (min-width: 761px) {
+  .hw-top { padding: var(--space-3) var(--space-6); }
+  .hw-top__theme { display: inline-flex !important; }
+  .page h1 { font-size: var(--step-4); }
+  .hw-lead { font-size: var(--step-1); }
+  .hero__words { padding: var(--space-8) var(--space-6) var(--space-5); max-width: var(--page-max); margin: 0 auto; }
+  .hero__words .hw-lead { max-width: 52ch; }
+
+
+
+
+  .doors { max-width: var(--page-max); margin: 0 auto; padding: 0 var(--space-6); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  .h-door { min-height: 200px; }
+  .app--mh .app-art__leo { height: 110px; top: var(--space-3); bottom: auto; }
+  .i-door { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 150px auto; padding: 0 0 var(--space-4); row-gap: var(--space-3); }
+  .i-door .door__go { padding-right: var(--space-4); }
+  .i-door .app-art__icon { width: 72px; height: 72px; border-radius: 16px; }
+  .i-door__panel { grid-column: 1 / -1; }
+  .i-door.app--mh .i-door__panel { border-right: 0; border-bottom: 2.5px solid var(--ink); }
+  .i-door.app--mh .app-art__leo { height: 110px; top: auto; bottom: 6px; }
+  .i-door .door__words { padding-left: var(--space-4); }
+  .j-door { grid-template-columns: 72px minmax(0, 1fr) auto; }
+  .j-door__icon { width: 72px; height: 72px; }
+  .scroller__track { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); overflow: visible; padding: var(--space-2) var(--space-6) var(--space-3); }
+  .scroller__buttons { display: none; }
+  .room__inner { padding: var(--space-8) var(--space-6) var(--space-2); }
+  .room h2 { font-size: var(--step-3); }
+  .hw-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+  .tile__art { height: 260px; padding: var(--space-5); }
+  .tile__art .art-phone { height: 230px; }
+  .tile--wide { display: grid; grid-template-columns: 1.1fr 1fr; }
+  .tile--wide .tile__art { height: auto; min-height: 300px; border-bottom: 0; border-right: var(--edge); }
+  .art-icon { width: 110px; border-radius: 26px; }
+  .hw-clickers { margin: 0 calc(-1 * var(--space-6)); --cols: 4; }
+  .tile__art.art-print img { max-height: 200px; }
+  .hw-promises { padding: var(--space-8) var(--space-6) 0; }
+  .hw-promises p { font-size: var(--step-1); }
+  .hw-foot { flex-direction: row; justify-content: space-between; align-items: end; padding: var(--space-7) var(--space-6); }
+}
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }

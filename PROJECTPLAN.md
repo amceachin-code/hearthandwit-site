@@ -160,9 +160,241 @@ Changed from the steps below: the live page's `apps/math-hound-home.png` is not 
 
 The prototype is for choosing only. React and Tailwind never ship: the site stays hand-written HTML and CSS.
 
+Done 2026-12-06 after four rounds (branch `redesign-3-directions`, not yet committed): the owner picked round 4's I, split doors on E's quiet studio frame (D7). The rounds, their gates and critiques follow; the choice and what it changes are at the end.
+
+#### Round 1 (2026-12-06)
+
+The artifact: https://claude.ai/artifact/FBXcHgpHvGXDtjKF4M6TYL (private to the owner). A bar at its top switches between the two directions and between a desktop window and a phone. Both use `tokens.css`, `components.css`, the art from step 2, Cornice's icon and a real screenshot, and the clicker renders from times-tables-games `docs/clicker/out/`. Below the hero both directions share the same theme sections and tiles, so the comparison is the top of the page. Source and screenshots: `design/round-1/`. Built with web-artifacts-builder's project (React and Vite); its bundle script fails under pnpm 12, so it is `vite build` then `inline.cjs`. Checked in headless Chromium at 1280 and 390: no console errors, no sideways overflow.
+
+**A. The street.** The hero is a scene in Math Hound's world: the H1 on a sign board on posts, then three places on one street, each with a sign that links: Leo's times house (Learn together), a snowy mountain with a chairlift (Get outside), and a workshop with clickers in its window (Make and hold). Leo on the road, hills, trees, fence, flowers.
+
+**B. Warm tiles.** Warm paper, the H1 and a lead paragraph on the left with two press buttons, the whole Math Hound street as a framed picture on the right, then a row of three theme signs.
+
+#### Critique, round 1 (design-critique skill)
+
+**A. The street**
+
+*Overall.* In the first second it is plainly Math Hound's world: warm, readable to a child, and every sign is a door. It is the more distinctive of the two. Its risk is that the whole brand reads as a children's game.
+
+| Finding | Severity | Recommendation |
+|---|---|---|
+| Grown-ups are the buyers of a ski map and of clickers on Etsy, and a street of cartoon houses says "for kids" about all of it | High | Keep the scene, but let the Cornice and clicker places look like their own products (Cornice's moss and cream, real clicker photos) |
+| Tall: about 740 px on a desktop before the promises, and on a phone about 1,450 px of signs and drawings before the first product or button | Medium | Shorten the scene to one band (about 420 px), no subtitle board; on a phone, a sideways street or three small places in a row |
+| Five boards compete at the top (H1 board, subtitle board, three place signs), and the three signs repeat the nav | Medium | Drop the subtitle board; let the H1 stand on the sky without a board, or keep the board and drop the posts |
+| The mountain and the workshop are drawn by me in the app's manner but are not the app's art; the workshop window holds print-plan renders that read as icons | Medium | For the real page, draw both in `look-art.js`'s own shapes (or have them drawn), and put photos of prints in the window |
+| Only one house from the app is used, so Math Hound's three sides are not shown here | Low | Fine for the hero; the Math Hound tile shows the three houses |
+
+*What works:* every link is a real sign with words; the decoration has empty `alt`; the page needs no motion; on a phone it stacks with no overflow; contrast holds everywhere.
+
+**B. Warm tiles**
+
+*Overall.* Reads as a careful small company that respects grown-ups, with Math Hound's street as proof of the craft. Faster to act: two buttons are above the fold on a desktop and close to it on a phone.
+
+| Finding | Severity | Recommendation |
+|---|---|---|
+| The hero shows only Math Hound, so the "family of things" idea (a map, a toy) is not seen until scrolling | Medium | Put a small Cornice phone and a clicker beside or over the street picture, or make the picture a strip of all three |
+| Title left, picture right is the most common hero there is | Medium | Accept for clarity, or take A's street as the picture |
+| The H1 runs five lines on a phone | Medium | Shorter headline ("Things to do together."), with the rest in the lead |
+| The theme signs repeat the nav | Low | Drop them, or make them the nav on a phone |
+
+**Shared (the tiles both directions use)**
+
+| Finding | Severity | Recommendation |
+|---|---|---|
+| Four grey "Coming soon" buttons in a row read as a wall of disabled things | Medium | One line under the heading, "Opening on Etsy soon", and no button until the listings are live |
+| The Collar Tag picture is wide, so its art band is shorter than its neighbours' and the row looks uneven | Low | Fixed art height for print tiles, or a square crop of one face |
+| The Cornice tile's dark moss band is the heaviest thing on the page | Low | A lighter tint of moss behind the phone, moss kept for the button |
+| The Cornice screenshot names Mammoth's runs and lodges; D3 says resorts are named only in the description | Low | Owner's call: fine as a real screen, or use a screen with the trail map style and fewer names |
+| The clicker pictures are renders on the print plans' grey | Medium (before launch) | Photos of real prints, as planned |
+
+#### Recommendation
+
+A hybrid: B's structure and fast path to the products, with a short version of A's street as the hero band (one street, three places, the H1 above it on the sky, no subtitle board), and the mountain and workshop drawn in the app's shapes. If the owner sees the brand mainly as for children and their families, A with the fixes above; if mainly as for parents, B.
+
+#### Owner, after round 1
+
+"Both options have pros and cons, but neither works well on a phone. I want a second round." (2026-12-06)
+
+#### Round 2 (2026-12-06): phone first
+
+Same artifact, new version. This round starts from a 390 by 664 phone window (an iPhone's height less Safari's bars) and widens from there; round 1 was drawn on a desktop and squeezed. Source and screenshots: `design/round-2/`. The phone frame is now the prototype's default.
+
+**Gates**, measured by `design/round-2/shots.cjs` in headless Chromium:
+
+| Gate | C | D |
+|---|---|---|
+| H1 and all three theme entry points fully in view on 390 by 664 | H1 yes; 1 of 3 places (the second peeks in) | Yes, at 390 and at 320 |
+| Page at most 4,500 px tall at 390 (round 1: about 7,700) | 3,353 px | 3,413 px |
+| No sideways page scroll at 320 or 390 | Pass | Pass |
+| Every control at least 44 by 44 px (links inside running text excepted) | Pass | Pass |
+| No console errors | Pass | Pass |
+
+**C. Swipe the street.** A short H1 ("Things to do together") and a one-line lead on the sky, then the street as three cards you swipe sideways: Leo's times house, the mountain, the workshop, each with its sign under the road. Previous and Next buttons and the arrow keys move it too. On a desktop the three cards stand side by side as one street.
+
+**D. Three doors.** A thin band of the real Math Hound street (houses, road, Leo) under the top bar, the H1 and lead, then three big rows like a list in an app: a small picture on the theme's color, the theme's name, what is in it, a chevron. On a desktop the rows become three columns.
+
+**Shared changes from round 1:** the top bar keeps only Support on a phone (the themes are in the hero); every tile picture has one fixed height (170 px on a phone); the Cornice picture sits on a light moss tint; the four "Coming soon" buttons are gone, replaced by one bold "Opening on Etsy soon." in the lead; the clickers swipe on a phone; the promises are a short list, not three cards.
+
+#### Critique, round 2 (design-critique skill)
+
+**C. Swipe the street**
+
+*Overall.* Keeps what people liked in A (the street is the brand) at a third of the height. The swipe is natural on a phone, but only one theme shows at a time.
+
+| Finding | Severity | Recommendation |
+|---|---|---|
+| Only Learn together is in the first screen; Get outside and Make and hold are behind a swipe many people never make | High | Accept only if the owner is happy for Math Hound to lead; else D |
+| A sideways scroller inside a page is easy to miss with VoiceOver and with a keyboard (it is one stop, then arrows) | Medium | Keep the labeled region and the buttons; on the real page, also link the three themes in the footer |
+| The mountain and workshop are still my drawings, not the app's art | Medium | Draw them in `look-art.js`'s shapes before step 4 |
+| On a desktop the three cards read well, and the street looks like one place | Positive | Keep for desktop either way |
+
+**D. Three doors**
+
+*Overall.* The fastest page: every theme is one tap from the first screen, at 320 too. The banner keeps Math Hound's warmth without the height. It reads more like an app than a storybook.
+
+| Finding | Severity | Recommendation |
+|---|---|---|
+| The banner is only the Math Hound street, so the brand still leans on one product at first sight | Medium | Fine if Math Hound is the flagship; the door pictures carry Cornice and the clickers |
+| Door pictures are small (64 px; 52 px at 320); the clicker render reads as an icon | Low | Photos of prints, cropped tight, before launch |
+| On a desktop three short doors under a tall banner leave the doors looking like buttons rather than places | Low | On desktop use C's three street cards; on a phone, D's doors |
+| Very clear: big targets, a chevron that says "go", words that say what is inside | Positive | Keep |
+
+**Shared**
+
+| Finding | Severity | Recommendation |
+|---|---|---|
+| The sections below the hero are still about 2,700 px on a phone: five tiles one under another | Medium | Accept for now (each tile is one product); later, a Math Hound tile with the worksheets as a link inside it would save about 400 px |
+| The clicker cards show a render, a name and one line; no price or link yet | Low (until D5, D6) | Price and an Etsy link per card when the shop opens |
+
+#### Recommendation, round 2
+
+D on a phone, and C's street cards on a desktop. They share the same three themes, words and links, so this is one page with a phone layout and a desktop layout, not a hybrid of two designs. If the owner wants the street to be the first thing on a phone too, C, accepting that two themes are a swipe away.
+
+#### Owner, after round 2
+
+"The animation for the math game is fine. I worry that the website itself is too childish in animation and design to have the cornice app on the homepage. Show a few options that strike a balance keeping the spirit of each app, while being more inclusive for the full website." (2026-12-06)
+
+#### Round 3 (2026-12-06): for the whole family
+
+Same artifact, new version. What made rounds 1 and 2 read as childish is not the colors (Cornice already uses the site's paper `#fff9f3`, ink, line, and ember) but four things borrowed from Math Hound for the whole site: the rounded type (Fredoka, Andika), the thick ink edge on everything, the lip under every button, and the cartoon street as the hero. Each option below changes those for the company frame and keeps them only where Math Hound itself is shown. None moves anything on its own: a card lifts 2 px on hover, and under reduced motion nothing moves. Source and screenshots: `design/round-3/`.
+
+**E. Quiet studio.** The company speaks in Cornice's type (Bricolage Grotesque headings, Figtree body), thin lines, soft card shadows, round flat buttons, no drawings. The hero is the headline and three rows, each with a real picture: Math Hound's street, Cornice's 3D map, a clicker. Math Hound's look lives only inside its pictures.
+
+**F. A room for each.** A neutral frame (Atkinson Hyperlegible, thin lines, flat buttons; the name keeps its rounded Fredoka). The hero's three doors are each dressed as their app: Math Hound's yellow with an ink edge, a lip and Leo; Cornice's moss with cream contour lines; the workshop's blue with a print. Below, each product's section is a full-width room in its own look: Math Hound's street and sky with its ink edges and lips, Cornice's moss tint with contour lines and its own type, the workshop's blue grid paper.
+
+**G. Field guide.** Like a printed guide: a serif headline (the system's serif, so no download), Atkinson for the words, thin ink lines, small corners, line drawings of a house, a mountain and a clicker. The hero's three places are stops on one dashed trail (down the side on a phone, across on a desktop). Cornice's contour lines are a faint mark behind its section; Leo appears only in Math Hound's own picture.
+
+**Gates** (`design/round-3/shots.cjs`):
+
+| Gate | E | F | G |
+|---|---|---|---|
+| H1 and all three themes fully in view on 390 by 664, and at 320 | Pass | Pass | Pass |
+| Page at most 4,500 px tall at 390 | 3,440 px | 3,744 px | 3,480 px |
+| No sideways page scroll at 320 or 390 | Pass | Pass | Pass |
+| Every control at least 44 by 44 px (links inside running text excepted) | Pass | Pass | Pass |
+| No console errors | Pass | Pass | Pass |
+
+#### Critique, round 3 (design-critique skill)
+
+**E. Quiet studio**
+
+*Overall.* The most grown-up and the most like a real small company: a parent who skis would trust it, and the real screens prove the products exist. It is also the plainest; the warmth comes only from the pictures.
+
+| Finding | Severity | Recommendation |
+|---|---|---|
+| With the drawings gone, the brand's personality is mostly the pictures; without good photos of prints, the clicker row is weak | Medium | Photos of real prints are now a must before launch, not a nice-to-have |
+| It borrows Cornice's type, so the company looks like Cornice's parent more than Math Hound's | Medium | Accept (it is the grown-up voice), or keep Fredoka for the name only, as F does |
+| Real screens in small thumbnails are busy (Cornice's search bar, run names) | Low | Crop each to one clear thing; on the real page, a picture made for the row |
+| Nothing childish; Math Hound still looks like itself inside its tile | Positive | Keep |
+
+**F. A room for each**
+
+*Overall.* The most faithful to each app: Math Hound is fully Math Hound, Cornice fully Cornice. The page reads as three products under one roof. The cost is three looks on one page.
+
+| Finding | Severity | Recommendation |
+|---|---|---|
+| Three looks on one page can read as three sites; the frame between them is thin | Medium | Keep the frame's parts (top bar, headings outside the rooms, footer, promises) strictly neutral, and the same in every room |
+| The Math Hound room still has the cartoon street at full width, so scrolling down still passes a children's scene before Cornice | Medium | Fine if the owner accepts it; or order the rooms Cornice, clickers, Math Hound, or shorten the street to a strip |
+| Tallest of the three (3,744 px) | Low | Inside the gate |
+| The doors say at a glance what each thing is, and in its own voice | Positive | Keep |
+
+**G. Field guide**
+
+*Overall.* Calm, warm and outdoorsy; the trail joins a game, a mountain and a toy into one idea ("things to do together") without picking one app's look. It needs care to avoid looking like a nature blog.
+
+| Finding | Severity | Recommendation |
+|---|---|---|
+| The serif and line drawings are a new look that neither app has, so neither app's spirit leads; the bright product tiles (Math Hound's yellow, worksheets' red) clash a little with the quiet frame | Medium | Soften the tile color bands to tints in G, keeping the full color for buttons |
+| The system serif differs by device (Iowan on Apple, Georgia on Windows) | Low | Accept, or ship one serif font file (about 25 KB) |
+| The stops are text links with an icon, less obviously tappable than E's rows or F's doors | Low | The whole row is the link and 76 px tall; keep the underline on the name |
+| The trail is the clearest picture of the brand's idea of the three | Positive | Keep |
+
+#### Recommendation, round 3
+
+F for the home page's top (its doors), on E's quiet frame. The doors give each app its own voice in the first screen, and the frame keeps the company grown-up. Below the top, E's plain sections with each product's own picture, not F's full rooms, so Cornice is not reached through a cartoon street. If the owner wants one look across everything, E. If the owner likes the "outings" idea best, G.
+
+#### Owner, after round 3
+
+"Let's see a few options of F doors, and E frame" (2026-12-06)
+
+#### Round 4 (2026-12-06): F's doors on E's frame
+
+Same artifact, new version. The frame in all three is E's: Cornice's Bricolage Grotesque and Figtree, thin lines, soft card shadows, flat round buttons, and plain sections with each product's real picture. Below the top, each app's icon now sits beside its name (Math Hound's dog icon, Cornice's mountain), as in an app store. The three variants differ only in how loud the doors are. Source and screenshots: `design/round-4/`.
+
+**H. Color doors.** Each door is a full panel in its app's look: Math Hound's yellow with its ink edge, lip, rounded type and Leo; Cornice's moss with cream contour lines and its icon; the workshop's blue with a print. The loudest.
+
+**I. Split doors.** White cards in the frame's style; only a picture panel is in the app's look (Leo on Math Hound's sky with an ink edge, Cornice's icon on moss and contours, a print on blue). Panel on the left on a phone, on top on a desktop.
+
+**J. Icon doors.** White rows led by each product's own app icon (a print for the clickers) and a thin stripe of its color down the left edge. The quietest.
+
+**Gates** (`design/round-4/shots.cjs`): all three pass every gate. All three themes are fully in view on 390 by 664 and at 320, no sideways scroll, every control at least 44 px, no console errors. Page heights at 390: H 3,515 px, I 3,411 px, J 3,483 px.
+
+#### Critique, round 4 (design-critique skill)
+
+| | H. Color doors | I. Split doors | J. Icon doors |
+|---|---|---|---|
+| First impression | Bright and confident; Math Hound's door, with its ink edge and lip, is the loudest thing on the page | Balanced: the frame is calm and each picture is clearly its app | Calm and grown-up, like an app store list |
+| Does each app keep its spirit? | Fully, in color, type and art | Yes, in the picture; the words are the company's | Only through the icons and a stripe |
+| Childish risk | Medium: one cartoon door out of three, and the biggest | Low | Very low |
+| Desktop | Three bold blocks; the strongest at 1280 | Three cards with art on top; the most polished | Three short rows under a big headline look sparse |
+| Weak spot | The three doors don't match each other (only Math Hound's has an edge and lip), on purpose but uneven | Cornice's panel is mostly contour lines with a small icon; it needs a better picture (a crop of the 3D map) | The clicker "icon" is a render, not an icon; the stripes are subtle enough to miss |
+| Accessibility | White on moss and on blue pass AA; ink on yellow passes AAA | All text on white, AAA | All text on white, AAA |
+
+#### Recommendation, round 4
+
+I. It keeps each app's look where it counts (the picture) and gives the company one calm voice, and it is the most finished on both phone and desktop. Before step 4: give Cornice's panel a crop of the real 3D map behind its icon, and use a photo of a print for the clickers. Choose H if the page should feel bolder and more playful, J if quieter.
+
+#### The choice (2026-12-06)
+
+The owner picked **I. Split doors** on E's quiet studio frame. Step 3 is done.
+
+What it changes for step 4 and the design system:
+
+- **Type.** The company frame uses Cornice's Bricolage Grotesque (headings, the name) and Figtree (words). Fredoka and Andika stay only inside Math Hound's own pictures and pages, so `tokens.css` moves them to Math Hound tokens. Atkinson Hyperlegible stays for the worksheets pages unless step 4 finds a reason to change.
+- **Edges and buttons.** No ink edge and no lip in the frame: thin lines (`--line`), soft card shadows, flat round buttons. The ink edge and the lip stay only in Math Hound's own art (its door panel, its pages). `components.css` and `DESIGN.md` change to match, and `tests/tokens.test.js` with them.
+- **The doors.** A white card per theme, with a picture panel in that app's look (left on a phone, on top on a desktop), the theme's name and contents, and an arrow. The whole card is the link.
+- **Below the doors.** Plain sections with each product's real picture, and each app's icon beside its name.
+- **Two picture fixes before the doors ship.** Cornice's panel gets a crop of the real 3D map behind its icon, not only contour lines. The clickers' panel and tiles get photos of real prints (already needed before the shop opens).
+- **Motion.** Nothing moves on its own; a card lifts 2 px on hover, and nothing moves under reduced motion.
+
+#### The promises (2026-12-06)
+
+The owner: the promises "read like AI slop, and not something thoughtful"; warmer language, revised with the writing-style skill. The old version was three bold slogans ("Better together", "Nothing to chase", "Yours stays yours"), each with a fragment under it, and one of its claims was wrong: "The apps collect nothing" is true of Math Hound but not of Cornice, which keeps on its server the notes and photos people choose to post (its privacy page, "What you post").
+
+A first rewrite, "How we make things", went to the owner with three other directions; the owner wrote the final words from the third, and they are now in the prototype under "How we make things":
+
+> The best part of a math game is who's sitting next to you. The best part of a ski map is who's skiing with you. We build for those moments, then step aside.
+>
+> So there are no ads, no streaks to keep alive, and no buzzing reminders. When you're done, put it down and go have fun.
+>
+> Your stuff stays yours. Math Hound never sends anything anywhere. Cornice keeps your location and ski days on your phone. Only the notes and photos you choose to share from your ski adventures ever leave it.
+
+Each claim was checked against the source: Math Hound's privacy page (nothing collected or sent), Cornice's privacy page (location and recorded days stay on the phone; posts go to its server), and both apps' code (no notifications in either; neither keeps a daily streak). If a later version of either app changes any of these, this section changes with it. Step 4.1 uses these words, and step 6 rereads them against both privacy pages.
+
 ### Step 4. Build the pages
 
-- 4.1 Home: the scene (or tiles), the three themes, the promises strip, About. **Check:** headless Chromium at 1280, 768, 390 and 320: no sideways overflow, H1 then H2s in order, one header, nav, main, footer; skip link first in Tab order.
+- 4.0 Design system to round 4's choice: Bricolage Grotesque and Figtree into `fonts/` (OFL, with their licenses), the frame tokens and components changed as "The choice" above lists, Math Hound's tokens kept for its own pages, `DESIGN.md` and `tests/tokens.test.js` updated. **Check:** `node --test tests/*.test.js` passes, and the contrast pairs include white text on each door panel color.
+- 4.1 Home: the headline, the three split doors (I, round 4), the product sections, the promises, About. **Check:** headless Chromium at 1280, 768, 390 and 320: no sideways overflow, H1 then H2s in order, one header, nav, main, footer; skip link first in Tab order.
 - 4.2 `/math-hound/` with the 2.1 picture and the clickers link; keep `#math-hound` and `#times-tables-games` anchors on Home working by linking them on. **Check:** old anchors land on the right content.
 - 4.3 `/cornice/`: icon from `mammoth-3d/design/icon-ideas/groomed/`, two or three screens from the Simulator, TestFlight link, unofficial line. The web map's link goes to cornice.hearthandwit.com (the owner's choice, 2026-12-06, from the ski map session), live and checked 2026-12-06 (HTTPS, 200). Link the map at https://cornice.hearthandwit.com/ and its privacy page at https://cornice.hearthandwit.com/privacy/. This site adds no page or redirect at that name. **Check:** the owner reads the words.
 - 4.4 `/clickers/`: one tile per design with photos (real prints, not only renders, before launch), price, colors, Buy link. Until the Etsy listings are up, the button reads "Coming soon" and links to email. **Check:** no request to etsy.com on page load (network log).
@@ -192,3 +424,4 @@ The prototype is for choosing only. React and Tailwind never ship: the site stay
 - D2, 2026-12-06: products only. No written activity ideas.
 - D3, 2026-12-06: "Cornice: 3D Ski Maps", resorts named only in the description, the unofficial line kept.
 - D4, 2026-12-06: Math Hound and printable worksheets stay. Flip Wits leaves the company page.
+- D7, 2026-12-06: the home page is round 4's I (split doors) on E's quiet studio frame, after four rounds (step 3). The company frame uses Cornice's type and no ink edge or lip; each app's look stays in its own pictures.
