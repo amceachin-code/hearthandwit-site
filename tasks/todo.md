@@ -21,6 +21,6 @@
 - [x] Step 3, round 4: H (color doors), I (split doors), J (icon doors), gates measured, critique in PROJECTPLAN.md; source in design/round-4/
 - [x] Step 3: the owner picked I (split doors) on E's frame (D7)
 - [x] Step 4.0: design system to the choice (fonts, frame tokens, components, DESIGN.md, tests); no line beside Leo
-- [ ] Step 4.1: home page on the new design system
+- [x] Step 4.1: home page on the new design system (branch redesign-4-1-home)
 - [x] Cornice's web link: https://cornice.hearthandwit.com/ is live (2026-12-06); privacy at /privacy/. Use both on the /cornice/ page in step 4
 - [ ] Clicker photos: real prints, not the print-plan mock-up sheets, before step 3's tiles

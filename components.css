@@ -67,6 +67,9 @@ a:hover { text-decoration-thickness: 2px; }
 .door:hover { transform: translateY(var(--lift)); }
 .door__panel { position: relative; align-self: stretch; overflow: hidden; }
 .door__panel img, .door__panel svg { position: absolute; }
+/* A picture keeps its own shape when a rule below sets only its height (its width and height attributes are there
+ * to hold its space while it loads, not to size it). */
+.door__panel img { width: auto; }
 .door__words { min-width: 0; padding: var(--space-2) 0; }
 .door__words b { display: block; font: 700 var(--step-1)/var(--leading-tight) var(--font-head); letter-spacing: var(--tracking-head); }
 .door__words span { display: block; font-size: var(--step--1); color: var(--ink-soft); }
