@@ -144,6 +144,10 @@ Done 2026-12-06 on branch `redesign-1-design-system`, not yet committed: `tokens
 
 ### Step 2. Art from Math Hound (times-tables-games repo)
 
+Done 2026-12-06 (times-tables-games issue #331, branch `331-site-art`; this repo's branch `redesign-2-math-hound-art`), not yet committed. `tools/site-art.js` writes `art/math-hound/`: six SVG files straight from `look-art.js` (tree, fence, cloud, flowers, bush, hills) and, from a 2.1 build in headless Chromium with nothing saved (so the dog is Leo in his first coat), `street.png` (2732 by 2048), `home-phone.png` (696 by 1513), `leo.png`, and `house-plus.png`, `house-times.png`, `house-div.png` on clear backgrounds. 220 KB in all.
+
+Changed from the steps below: the live page's `apps/math-hound-home.png` is not retaken. The 2.1 look is not in the App Store yet, and times-tables-games' WORKFLOW.md says the site never shows a screen the app does not have, so the redesign uses `art/math-hound/home-phone.png` and the live page keeps its picture until then. The SVGs are checked byte for byte against `look-art.js` by a test rather than by opening them in Safari.
+
 - 2.1 Write `tools/site-art.js` there: it loads `ios/look/look-art.js` in Node or headless Chromium and writes standalone SVG files (house in each side color, tree, hill, Leo standing and trotting, sign board, the street) into this repo's `art/`. Same pattern as `site-screenshot.js`: the files are never edited by hand. **Check:** a test in times-tables-games compares the SVGs to the drawing functions' output; the SVGs open in Safari.
 - 2.2 Retake `apps/math-hound-home.png` from a 2.1 build (the headless render worked on 2026-12-06 with `buildIOS(..., { version: "2.1.0", plusMinus: true })`), or from the Simulator with `site-screenshot.js` once it builds 2.1. **Check:** the picture shows the three houses and Leo, and its `alt` says so.
 - 2.3 Add the rule to times-tables-games' `WORKFLOW.md`, "The company site's picture": a change to the look's houses, Leo, or colors reruns `site-art.js`. **Check:** the line is there.
