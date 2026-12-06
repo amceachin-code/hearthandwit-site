@@ -20,37 +20,45 @@ a:hover { text-decoration-thickness: 2px; }
 .wordmark { font-family: var(--font-brand); font-weight: 600; text-transform: lowercase; letter-spacing: -0.01em; }
 .wordmark .amp { color: var(--ember); }
 
+/* ---------- The lip ----------
+ * Shared by the press button and a sign board that is a link: a darker band under the part that sinks when pressed,
+ * as Math Hound's keys do. Each part sets --lip to its color. A part marked not yet (aria-disabled) never sinks.
+ */
+.press, a.sign {
+  box-shadow: 0 var(--lip-size) 0 var(--lip);
+  transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out);
+  cursor: pointer;
+}
+:is(.press, a.sign):not([aria-disabled="true"]):active { transform: translateY(calc(var(--lip-size) - 1px)); box-shadow: 0 1px 0 var(--lip); }
+:is(.press, a.sign):focus-visible { box-shadow: 0 var(--lip-size) 0 var(--lip), var(--focus-ring); }
+
 /* ---------- Press button ----------
- * A link or button with a product's color, an ink edge, and a lip that sinks when pressed. The product is set by one
- * modifier class, which fills three custom properties; with none it is the brand's ink button.
+ * A link or button with a product's color, an ink edge, and the lip. The product is set by one modifier class, which
+ * fills three custom properties; with none it is the brand's ink button.
  */
 .press {
-  --press-bg: var(--brand); --press-lip: var(--brand-lip); --press-on: var(--on-brand);
+  --press-bg: var(--brand); --lip: var(--brand-lip); --press-on: var(--on-brand);
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
   min-height: 48px; padding: var(--space-2) var(--space-5);
   font: 700 var(--step-0)/1.2 var(--font-body); text-decoration: none;
   color: var(--press-on); background: var(--press-bg);
   border: var(--edge); border-radius: var(--radius-md);
-  box-shadow: 0 var(--lip-size) 0 var(--press-lip);
   margin-bottom: var(--lip-size);           /* room for the lip, so it never overlaps what is below */
-  transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out);
-  cursor: pointer;
 }
-.press:hover { filter: brightness(1.06); }
-.press:active { transform: translateY(calc(var(--lip-size) - 1px)); box-shadow: 0 1px 0 var(--press-lip); }
-.press:focus-visible { box-shadow: 0 var(--lip-size) 0 var(--press-lip), var(--focus-ring); }
-.press[aria-disabled="true"] { --press-bg: var(--band); --press-lip: var(--line); --press-on: var(--ink-soft); border-color: var(--control-edge); cursor: default; filter: none; transform: none; }
-.press--mh { --press-bg: var(--mh); --press-lip: var(--mh-lip); --press-on: var(--on-mh); }
-.press--ws { --press-bg: var(--ws); --press-lip: var(--ws-lip); --press-on: var(--on-ws); }
-.press--cn { --press-bg: var(--cn); --press-lip: var(--cn-lip); --press-on: var(--on-cn); }
-.press--ck { --press-bg: var(--ck); --press-lip: var(--ck-lip); --press-on: var(--on-ck); }
-/* A quiet second action beside a press: same size and edge, paper ground, no lip. */
-.press--quiet { --press-bg: var(--card); --press-lip: transparent; --press-on: var(--ink); }
+.press:not([aria-disabled="true"]):hover { filter: brightness(1.06); }
+.press[aria-disabled="true"] { --press-bg: var(--band); --lip: var(--line); --press-on: var(--ink-soft); border-color: var(--control-edge); cursor: default; }
+.press--mh { --press-bg: var(--mh); --lip: var(--mh-lip); --press-on: var(--on-mh); }
+.press--ws { --press-bg: var(--ws); --lip: var(--ws-lip); --press-on: var(--on-ws); }
+.press--cn { --press-bg: var(--cn); --lip: var(--cn-lip); --press-on: var(--on-cn); }
+.press--ck { --press-bg: var(--ck); --lip: var(--ck-lip); --press-on: var(--on-ck); }
+/* A quiet second action beside a press: same size and edge, white ground, no lip. */
+.press--quiet { --press-bg: var(--card); --lip: transparent; --press-on: var(--ink); }
 .press .arrow { width: 1em; height: 1em; flex: none; }
 
 /* ---------- Sign board ----------
  * Math Hound's board: white, ink edge, big round corners, Andika words. With .sign--posts it stands on two wooden posts
- * (purely drawn; the posts are pseudo-elements and carry no text). When the board is a link, it gets the press lip.
+ * (purely drawn; the posts are pseudo-elements and carry no text). When the board is a link, it gets the ink lip and
+ * lifts on hover.
  */
 .sign {
   display: inline-block; position: relative;
@@ -67,10 +75,8 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .sign--posts::before { left: 22%; }
 .sign--posts::after { right: 22%; }
-a.sign { box-shadow: 0 var(--lip-size) 0 var(--ink); transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out); }
-a.sign:hover { transform: translateY(-2px); box-shadow: 0 calc(var(--lip-size) + 2px) 0 var(--ink); }
-a.sign:active { transform: translateY(calc(var(--lip-size) - 1px)); box-shadow: 0 1px 0 var(--ink); }
-a.sign:focus-visible { box-shadow: 0 var(--lip-size) 0 var(--ink), var(--focus-ring); }
+a.sign { --lip: var(--ink); }
+a.sign:hover { transform: translateY(-2px); box-shadow: 0 calc(var(--lip-size) + 2px) 0 var(--lip); }
 
 /* ---------- Paper card ----------
  * A plain white card for text: the promises, About, a support block. No edge, a soft shadow, so it reads as paper and

@@ -15,14 +15,31 @@ const path = require("node:path");
 const CSS = fs.readFileSync(path.join(__dirname, "..", "tokens.css"), "utf8");
 
 /**
- * The custom properties in the first :root block, as a map of name to raw value, with comments removed.
- * Only that block is read, so the reduced-motion override further down does not replace the main values.
+ * The custom properties in the first :root block, as a map of name to raw value, with comments removed. The block's
+ * end is found by counting braces, so its layout does not matter. Only that block is read, so the reduced-motion
+ * override further down does not replace the main values.
  */
 function readTokens(css) {
-  const body = css.replace(/\/\*[\s\S]*?\*\//g, "").match(/:root\s*\{([\s\S]*?)\n\}/)[1];
+  const text = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  const open = text.search(/:root\s*\{/);
+  if (open < 0) throw new Error("tokens.css has no :root block");
+  let i = text.indexOf("{", open), depth = 0, end = -1;
+  for (; i < text.length; i++) {
+    if (text[i] === "{") depth++;
+    else if (text[i] === "}" && --depth === 0) { end = i; break; }
+  }
+  if (end < 0) throw new Error("the :root block in tokens.css is not closed");
+  const body = text.slice(text.indexOf("{", open) + 1, end);
   const tokens = {};
   for (const [, name, value] of body.matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/g)) tokens[name] = value.trim();
   return tokens;
+}
+
+/** The :root body inside the reduced-motion media query, where every duration is set to nothing. */
+function reducedMotionRoot(css) {
+  const m = css.match(/prefers-reduced-motion:\s*reduce\)\s*\{\s*:root\s*\{([^}]*)\}/);
+  if (!m) throw new Error("tokens.css has no reduced-motion :root block");
+  return m[1];
 }
 
 /** A token's value with any var() reference followed, so `--on-mh: var(--ink)` gives the ink's hex. */
@@ -106,8 +123,7 @@ test("fonts come only from the site's own fonts folder", () => {
 
 test("Less motion takes every duration to nothing", () => {
   const durations = Object.keys(tokens).filter((n) => n.startsWith("--dur-"));
-  const reduced = CSS.match(/prefers-reduced-motion: reduce\)\s*\{\s*:root\s*\{([^}]*)\}/)[1];
+  const reduced = reducedMotionRoot(CSS);
   for (const name of durations) assert.match(reduced, new RegExp(name + ":\\s*0ms"), name);
 });
 
-module.exports = { readTokens, resolve, contrast };
