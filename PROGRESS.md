@@ -2,9 +2,47 @@
 
 A dated log of the work, newest first.
 
+## 2026-12-06, Redesign steps 2 and 3: Math Hound's art and the choice
+
+Step 2 merged as pull request #4 (merge commit 9386388). Step 3 merged as pull request #5 (merge commit 6408d53). Both are published. The live pages are unchanged.
+
+### Changes
+
+- Step 2: `art/math-hound/` holds Math Hound's 2.1 art for the new pages. Six SVG drawings come straight from the app's `look-art.js`. Six PNG pictures (the street, Home on a phone, Leo, and the three houses) come from a 2.1 build in headless Chromium. `tools/site-art.js` in times-tables-games writes all of it (issue #331, pull request amceachin-code/timestables#332, still open). The live picture, `apps/math-hound-home.png`, stays the 2.0 screen until 2.1 is in the App Store.
+- Step 3: four design rounds, each a clickable prototype in one private claude.ai artifact (https://claude.ai/artifact/FBXcHgpHvGXDtjKF4M6TYL), each with a critique in `PROJECTPLAN.md`.
+  - Round 1: A, the street, and B, warm tiles. The owner: neither worked on a phone.
+  - Round 2, phone first: C, swipe the street, and D, three doors. The owner: too childish to put Cornice on the home page.
+  - Round 3, for the whole family: E, quiet studio; F, a room for each; G, field guide. The owner asked for F's doors on E's frame.
+  - Round 4: H, color doors; I, split doors; J, icon doors. The owner picked I.
+- From round 2 on, a script measured gates on a 390 by 664 phone: all three themes in the first screen (and at 320 wide), a page under 4,500 px, no sideways scroll, every control at least 44 px, no console errors. Every option passed them all but round 2's C, which showed one theme in the first screen.
+- `design/round-1/` to `design/round-4/`: each round's source, gate script, and screenshots.
+- The promises were rewritten in the owner's words, as "How we make things". The owner found the old slogans hollow. One old claim was wrong: "The apps collect nothing" is false for Cornice, which keeps the notes and photos people choose to post. Each new claim was checked against both apps' privacy pages and code.
+- `PROJECTPLAN.md`: the rounds, critiques, the choice, the promises, a new step 4.0, and D7.
+- `README.md`: a section on the design rounds, and a note that the design system changes in step 4.0.
+
+### Decisions
+
+- D7: the home page is round 4's I, split doors, on round 3's E, the quiet studio frame (the owner, 2026-12-06). Each door is a white card with a picture panel in its app's look. The whole card is the link.
+- The company frame uses Cornice's Bricolage Grotesque and Figtree, thin lines, soft card shadows, and flat round buttons. There is no ink edge or lip outside Math Hound's own art and pages. Fredoka and Andika stay inside Math Hound only.
+- A new step 4.0 brings the design system in line with D7 before any page is built.
+- Nothing moves on its own. A card lifts 2 px on hover, and nothing moves under reduced motion.
+- `design/` stays in the repository. It is public on the site, but no page loads it.
+
+### Files touched
+
+- Added: `art/math-hound/` (6 SVG, 6 PNG), `design/round-1/` to `design/round-4/`.
+- Changed: `PROJECTPLAN.md`, `README.md`, `PROGRESS.md`, `tasks/todo.md`.
+
+### Next steps
+
+- Step 4.0: the design system to D7. Bricolage Grotesque and Figtree into `fonts/` with their licenses, the frame tokens and components changed, Math Hound's tokens kept for its pages, `DESIGN.md` and the tests updated.
+- Step 4.1: the home page, with the headline, the three split doors, the product sections, the promises, and About.
+- Picture fixes before the doors ship: a crop of Cornice's real 3D map behind its icon, and photos of real clicker prints in place of the renders.
+- times-tables-games pull request #332 (the art tool) is still open.
+
 ## 2026-12-06, Redesign step 1: the design system
 
-Committed to branch `redesign-1-design-system` (commit 127387e) and opened as pull request #3. Not merged. The live pages are unchanged.
+Committed to branch `redesign-1-design-system` (commit 127387e) and opened as pull request #3, merged the same day (merge commit 521475d). The live pages are unchanged.
 
 ### Changes
 

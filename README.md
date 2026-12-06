@@ -71,6 +71,8 @@ The site is being redesigned as the home of a family brand. `PROJECTPLAN.md` is 
 
 The redesigned pages will use these files. The live `index.html` and `404.html` do not load them yet; they still use `style.css`.
 
+These files still carry step 1's look: Fredoka and Andika, an ink edge, and a lip under every button. Step 3 chose a quieter frame (see "The design rounds" below), so step 4.0 changes them first. The frame moves to Cornice's Bricolage Grotesque and Figtree, thin lines, soft card shadows, and flat round buttons. Fredoka, Andika, the ink edge, and the lip move to Math Hound's own tokens, for its art and pages only.
+
 The tests check the contrast of every text pair in `tokens.css` and that fonts come only from the site's `fonts/` folder:
 
 ```
@@ -85,6 +87,12 @@ node --test tests/*.test.js
 - `street.png` (Home on a big iPad held sideways, 2732 by 2048), `home-phone.png` (Home on an iPhone, 696 by 1513, the live picture's size), `leo.png`, and `house-plus.png`, `house-times.png`, `house-div.png` (Leo and each house on a clear background): Home in the app's 2.1 look, rendered in headless Chromium with nothing saved, so the dog is Leo.
 
 The live page does not use these yet, and `apps/math-hound-home.png` stays the 2.0 picture until the 2.1 look is in the App Store. times-tables-games' `WORKFLOW.md` asks any pull request that changes the look's houses, Leo, trees, or colors to rerun the tool.
+
+## The design rounds
+
+`design/round-1/` to `design/round-4/` hold the source and screenshots of step 3's four design rounds. Each was a clickable prototype in one private claude.ai artifact (https://claude.ai/artifact/FBXcHgpHvGXDtjKF4M6TYL), built in React and Vite only for choosing. None of it ships, and no page loads these files. They are public all the same, because GitHub Pages serves the whole repository. Each folder's `README.md` says how to rebuild it, and `PROJECTPLAN.md` holds every round, its gates, and its critique.
+
+The owner picked round 4's I, split doors, on round 3's E, the quiet studio frame (D7). Each door is a white card with a picture panel in that app's own look.
 
 ## Changing the stylesheet
 
