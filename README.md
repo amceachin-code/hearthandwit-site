@@ -77,6 +77,15 @@ The tests check the contrast of every text pair in `tokens.css` and that fonts c
 node --test tests/*.test.js
 ```
 
+## Math Hound's art for the redesign
+
+`art/math-hound/` holds the app's own drawings for the redesigned pages. Nothing in it is edited by hand: `node tools/site-art.js <path to this repository>`, run from the times-tables-games repository (issue #331), writes all of it.
+
+- `tree.svg`, `fence.svg`, `cloud.svg`, `flowers.svg`, `bush.svg`, `hills.svg`: drawings from the app's `ios/look/look-art.js`, unchanged but for the SVG namespace.
+- `street.png` (Home on a big iPad held sideways, 2732 by 2048), `home-phone.png` (Home on an iPhone, 696 by 1513, the live picture's size), `leo.png`, and `house-plus.png`, `house-times.png`, `house-div.png` (Leo and each house on a clear background): Home in the app's 2.1 look, rendered in headless Chromium with nothing saved, so the dog is Leo.
+
+The live page does not use these yet, and `apps/math-hound-home.png` stays the 2.0 picture until the 2.1 look is in the App Store. times-tables-games' `WORKFLOW.md` asks any pull request that changes the look's houses, Leo, trees, or colors to rerun the tool.
+
 ## Changing the stylesheet
 
 GitHub Pages lets browsers cache files for ten minutes, so a page change and a stylesheet change can arrive apart. When `style.css`, `favicon.svg`, or `logo.svg` changes, bump the `?v=` tag everywhere that file is linked in `index.html` and `404.html` so both pages load the new file at once. `logo.svg` is linked twice in `index.html`, in the top bar and in the hero.
