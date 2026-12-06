@@ -125,7 +125,7 @@ body { background: #d9d4cc; }
 /* ----- I. Split doors: a white card, only the picture panel in the app's look ----- */
 .i-door { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); min-height: 84px; padding-right: var(--space-4); background: var(--card); color: var(--ink); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-card); }
 .i-door__panel { position: relative; align-self: stretch; overflow: hidden; }
-.i-door.app--mh .i-door__panel { background: linear-gradient(var(--sky-top), var(--sky-low)); border-right: 2.5px solid var(--ink); }
+.i-door.app--mh .i-door__panel { background: linear-gradient(var(--sky-top), var(--sky-low)); }
 .i-door.app--mh .app-art__leo { right: 50%; translate: 50% 0; height: 66px; }
 .i-door.app--cn .i-door__panel { background: var(--cn); }
 .i-door.app--cn .app-art__icon { right: 50%; translate: 50% -50%; }
@@ -159,7 +159,6 @@ body { background: #d9d4cc; }
   .i-door .door__go { padding-right: var(--space-4); }
   .i-door .app-art__icon { width: 72px; height: 72px; border-radius: 16px; }
   .i-door__panel { grid-column: 1 / -1; }
-  .i-door.app--mh .i-door__panel { border-right: 0; border-bottom: 2.5px solid var(--ink); }
   .i-door.app--mh .app-art__leo { height: 110px; top: auto; bottom: 6px; }
   .i-door .door__words { padding-left: var(--space-4); }
   .j-door { grid-template-columns: 72px minmax(0, 1fr) auto; }

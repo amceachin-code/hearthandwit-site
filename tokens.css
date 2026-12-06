@@ -1,15 +1,24 @@
 /*
- * Hearth & Wit design tokens (PROJECTPLAN.md, step 1.1; the components that use them are in DESIGN.md).
+ * Hearth & Wit design tokens (PROJECTPLAN.md, steps 1.1 and 4.0; the components that use them are in DESIGN.md).
  *
  * One source for every color, type role, size, and motion value on the site, so the pages never write a raw hex or
- * a one-off size. The look is Math Hound's 2.1 street (flat shapes, a dark ink edge on anything built, a darker "lip"
- * under anything pressable) on Cornice's warm paper, with the logo's ember as the shared accent.
+ * a one-off size. Since step 4.0 (decision D7) the company's own frame is a quiet studio: Cornice's type (Bricolage
+ * Grotesque and Figtree), thin lines, soft card shadows, and flat round buttons, on Cornice's warm paper with the
+ * logo's ember as the shared accent. Math Hound's look (rounded type, the ink edge, the lip) is kept in its own tokens,
+ * the --mh-* group, and appears only in Math Hound's own pictures and pages, so the site reads as made for the whole
+ * family while each app keeps its spirit.
  *
  * Contrast: tests/tokens.test.js reads this file and checks every text pair named there. Change a color here and run
  * `node --test tests/` before using it. Light only, as the site has been since 2026-11-03.
  */
 
 /* Fonts are served from the site itself, never from a font service, so the page makes no outside requests. */
+/* The frame: Cornice's faces. */
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("fonts/figtree-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("fonts/figtree-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("fonts/figtree-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+/* Math Hound's faces, for its own pictures and pages only. */
 @font-face { font-family: "Fredoka"; src: url("fonts/fredoka-600-latin.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "Andika"; src: url("fonts/andika-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Andika"; src: url("fonts/andika-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
@@ -22,24 +31,38 @@
   /* ---- Ground and text ---- */
   --paper: #fff9f3;          /* the page: Cornice's warm paper */
   --band: #f7f0e6;           /* a quieter section, the footer */
-  --card: #ffffff;           /* paper cards and product tiles */
-  --ink: #17202b;            /* text, and the edge on anything built (Math Hound's INK) */
+  --card: #ffffff;           /* cards, doors, and product tiles */
+  --ink: #17202b;            /* text */
   --ink-soft: #465060;       /* secondary text; 7 to 1 or better on paper, band, and card */
-  --line: #eadfd3;           /* hairlines between sections; decoration only, never a control's only edge */
-  --control-edge: #7a6f62;   /* the edge of a control that has no ink edge (3 to 1 or better on paper) */
+  --line: #eadfd3;           /* hairlines and card edges; decoration only, never a control's only edge */
+  --control-edge: #7a6f62;   /* the edge of a control that needs one, such as a quiet button (3 to 1 or better on paper) */
 
   /* ---- The accent: the logo's ember ---- */
-  --ember: #c2481a;          /* the ampersand and large display text only (4.7 to 1 on paper) */
-  --ember-deep: #9a3510;     /* links and small ember text (about 7 to 1 on paper) */
+  --ember: #c2481a;          /* the ampersand, the doors' arrows, and large display text only (4.7 to 1 on paper) */
+  --ember-deep: #9a3510;     /* links, small ember text, the eyebrow line (about 7 to 1 on paper) */
 
-  /* ---- Product colors: each product's press button and tile band. Text color on each is fixed beside it. ---- */
-  --mh: #f5c13e;      --mh-lip: #c99a22;      --on-mh: var(--ink);    /* Math Hound: the yellow of "the one next thing" */
-  --ws: #b3261e;      --ws-lip: #7e1a15;      --on-ws: #ffffff;       /* Printable worksheets: answer-key red */
-  --cn: #4f5722;      --cn-lip: #343a1b;      --on-cn: #ffffff;       /* Cornice: the moss of its icon */
-  --ck: #2c5ba6;      --ck-lip: #1d3f78;      --on-ck: #ffffff;       /* The clickers: the times house's blue */
-  --brand: var(--ink); --brand-lip: #000000;  --on-brand: #ffffff;    /* a brand-wide action with no product */
+  /* ---- Product colors: each product's button and picture ground. Text color on each is fixed beside it. ----
+   * The deep shade is the button's hover and pressed ground, so a flat button still answers the hand. */
+  --mh: #f5c13e;      --mh-deep: #e0a91f;     --on-mh: var(--ink);    /* Math Hound: the yellow of "the one next thing" */
+  --ws: #b3261e;      --ws-deep: #8f1d17;     --on-ws: #ffffff;       /* Printable worksheets: answer-key red */
+  --cn: #4f5722;      --cn-deep: #3b4119;     --on-cn: #ffffff;       /* Cornice: the moss of its icon */
+  --ck: #2c5ba6;      --ck-deep: #21478a;     --on-ck: #ffffff;       /* The clickers: the times house's blue */
+  --brand: var(--ink); --brand-deep: #000000; --on-brand: #ffffff;    /* a brand-wide action with no product */
 
-  /* ---- Math Hound's scene palette (look-art.js), for drawings only, never for text ---- */
+  /* ---- Picture grounds: behind a product's picture in a tile, never behind text ---- */
+  --cn-tint: #e9ecd9;        /* a light moss, so Cornice's screen carries the color and not a heavy band */
+  --print-ground: #eef1f5;   /* the grey the clicker renders and photos sit on */
+  --cn-contour: rgba(255, 249, 243, 0.35);   /* the faint cream contour lines on Cornice's moss door panel; a drawing, never text */
+
+  /* ---- Math Hound's look, for its own pictures and pages only ---- */
+  --mh-edge: 2.5px solid var(--ink);   /* the ink edge on anything built, as in the app */
+  --mh-lip-size: 4px;                  /* how far the lip shows under a Math Hound sign board that is a link */
+  --mh-radius: 22px;                   /* the sign board's big round corners */
+  --mh-font-brand: "Fredoka", "Avenir Next Rounded", system-ui, sans-serif;
+  --mh-font-head: "Andika", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --mh-font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Math Hound's scene palette (look-art.js), for drawings only, never for text */
   --sky-top: #a9dcf7;
   --sky-mid: #cfe9f9;
   --sky-low: #e4f3fb;
@@ -52,20 +75,21 @@
   --roof-times: #2c5ba6;
   --roof-div: #6a4fa3;
 
-  /* ---- Type roles ---- */
-  --font-brand: "Fredoka", "Avenir Next Rounded", system-ui, sans-serif;          /* the name, and the hero line */
-  --font-head: "Andika", "Avenir Next", "Segoe UI", system-ui, sans-serif;        /* headings, sign boards, numbers */
-  --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;  /* everything else */
+  /* ---- Type roles: the frame speaks in Cornice's faces ---- */
+  --font-brand: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;   /* the name */
+  --font-head: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;    /* headings, door names */
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;    /* everything else */
 
-  /* A short scale, in rem so a browser's text size setting carries through. Six steps replace today's twenty sizes. */
-  --step--1: 0.875rem;                          /* small print: legal lines, captions */
-  --step-0: 1.0625rem;                          /* body, 17 px at the default size, as today */
-  --step-1: 1.25rem;                            /* lead paragraphs, tile names */
-  --step-2: 1.5rem;                             /* H3, sign board words */
+  /* A short scale, in rem so a browser's text size setting carries through. */
+  --step--1: 0.875rem;                          /* small print: legal lines, captions, a door's second line */
+  --step-0: 1.0625rem;                          /* body, 17 px at the default size */
+  --step-1: 1.25rem;                            /* lead paragraphs, door and tile names */
+  --step-2: 1.5rem;                             /* H3 */
   --step-3: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);   /* H2 */
   --step-4: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);     /* H1, the hero line */
   --leading-body: 1.6;
-  --leading-tight: 1.2;
+  --leading-tight: 1.15;
+  --tracking-head: -0.02em;                     /* Bricolage sets wide at large sizes; headings pull in a little */
 
   /* ---- Space: one scale, 4 px based ---- */
   --space-1: 4px;
@@ -81,24 +105,23 @@
   --page-max: 1120px;        /* the widest the content column gets */
 
   /* ---- Shape ---- */
-  --radius-sm: 8px;          /* tags, small chips */
-  --radius-md: 14px;         /* press buttons, inputs */
-  --radius-lg: 22px;         /* cards, tiles, sign boards */
-  --radius-pill: 999px;      /* round buttons */
-  --edge: 2.5px solid var(--ink);   /* the ink edge on anything built, as in the app */
-  --lip-size: 4px;           /* how far a press button's lip shows; it drops to 1 px when pressed */
+  --radius-sm: 8px;          /* tags, small chips, icons beside a name */
+  --radius-md: 12px;         /* pictures inside a card */
+  --radius-lg: 16px;         /* cards, doors, tiles */
+  --radius-pill: 999px;      /* buttons */
+  --hairline: 1px solid var(--line);   /* the edge of a card or tile, and the line under a picture */
   --shadow-card: 0 1px 2px rgba(23, 32, 43, 0.06), 0 8px 24px rgba(23, 32, 43, 0.08);
+  --lift: -2px;              /* how far a door lifts on hover */
 
-  /* ---- Focus: a ring that shows on every ground, ink inside, paper outside ---- */
+  /* ---- Focus: a ring that shows on every ground, paper inside, ink outside ---- */
   --focus-ring: 0 0 0 3px var(--paper), 0 0 0 6px var(--ink);
 
-  /* ---- Motion ---- */
-  --dur-quick: 120ms;        /* a press */
-  --dur-calm: 320ms;         /* a tile lifting, a scene element settling */
+  /* ---- Motion: nothing moves on its own; only a hover lift and a button's color ---- */
+  --dur-quick: 120ms;        /* a button's color, a door's lift */
   --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
 /* Less motion: every duration goes to nothing, so anything built on these tokens stands still. */
 @media (prefers-reduced-motion: reduce) {
-  :root { --dur-quick: 0ms; --dur-calm: 0ms; }
+  :root { --dur-quick: 0ms; --lift: 0px; }
 }

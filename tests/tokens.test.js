@@ -1,5 +1,5 @@
 /*
- * Checks tokens.css (PROJECTPLAN.md, step 1.1): every pair of colors the site sets text in meets its contrast floor,
+ * Checks tokens.css (PROJECTPLAN.md, steps 1.1 and 4.0): every pair of colors the site sets text in meets its contrast floor,
  * and the file keeps the promises DESIGN.md makes about it. Run with `node --test tests/` from the repository root.
  *
  * The floors: 7 to 1 for body and secondary text (WCAG AAA, close to the 6.9 the old page reached), 4.5 to 1 for
@@ -75,13 +75,13 @@ const PAIRS = [
   ...["--paper", "--band", "--card"].flatMap((g) => [["--ink", g, 7], ["--ink-soft", g, 7]]),
   // Links and small ember text: 4.5 to 1 on every ground (it reaches about 6.6 to 7).
   ...["--paper", "--band", "--card"].map((g) => ["--ember-deep", g, 4.5]),
-  // Button labels on each product's color: 4.5 to 1.
-  ["--on-mh", "--mh", 4.5], ["--on-ws", "--ws", 4.5], ["--on-cn", "--cn", 4.5], ["--on-ck", "--ck", 4.5], ["--on-brand", "--brand", 4.5],
-  // Large display text (the ampersand, a hero line in ember): 3 to 1.
+  // Button labels on each product's color, and on its deep shade (hover and pressed): 4.5 to 1.
+  ...["mh", "ws", "cn", "ck", "brand"].flatMap((p) => [[`--on-${p}`, `--${p}`, 4.5], [`--on-${p}`, `--${p}-deep`, 4.5]]),
+  // Large display text and the doors' arrows (the ampersand, a hero line in ember, the arrow on a white door): 3 to 1.
   ["--ember", "--paper", 3], ["--ember", "--card", 3],
   // A control's edge with no ink edge: 3 to 1.
   ["--control-edge", "--paper", 3], ["--control-edge", "--card", 3],
-  // Ink on the sky, for words on a sign board's posts or the scene: 7 to 1.
+  // Ink on Math Hound's sky and grass, for words in its scenes: 7 to 1.
   ["--ink", "--sky-top", 7], ["--ink", "--grass", 7],
 ];
 
@@ -99,16 +99,48 @@ test("every color token is a #rrggbb color or a reference to one", () => {
   }
 });
 
-test("every product has a color, a lip, and a fixed text color", () => {
+test("every product has a color, a deep shade, and a fixed text color", () => {
   for (const p of ["mh", "ws", "cn", "ck", "brand"]) {
-    for (const suffix of ["", "-lip"]) assert.ok(tokens[`--${p}${suffix}`], `--${p}${suffix}`);
+    for (const suffix of ["", "-deep"]) assert.ok(tokens[`--${p}${suffix}`], `--${p}${suffix}`);
     assert.ok(tokens[`--on-${p}`], `--on-${p}`);
   }
 });
 
-test("a product's lip is darker than its color, so the press reads as raised", () => {
+test("a product's deep shade is darker than its color, so hover and press read as a change", () => {
   for (const p of ["mh", "ws", "cn", "ck", "brand"]) {
-    assert.ok(luminance(resolve(tokens, `--${p}-lip`)) < luminance(resolve(tokens, `--${p}`)), p);
+    assert.ok(luminance(resolve(tokens, `--${p}-deep`)) < luminance(resolve(tokens, `--${p}`)), p);
+  }
+});
+
+// Decision D7: the company frame speaks in Cornice's faces; Math Hound's rounded faces belong to its own tokens.
+test("the frame's type roles use Bricolage Grotesque and Figtree, never Math Hound's faces", () => {
+  assert.match(tokens["--font-brand"], /^"Bricolage Grotesque"/);
+  assert.match(tokens["--font-head"], /^"Bricolage Grotesque"/);
+  assert.match(tokens["--font-body"], /^"Figtree"/);
+  for (const role of ["--font-brand", "--font-head", "--font-body"]) {
+    assert.doesNotMatch(tokens[role], /Fredoka|Andika|Atkinson/, role);
+  }
+});
+
+test("Math Hound keeps its own faces, edge, and lip in the --mh-* tokens", () => {
+  assert.match(tokens["--mh-font-brand"], /^"Fredoka"/);
+  assert.match(tokens["--mh-font-head"], /^"Andika"/);
+  assert.match(tokens["--mh-font-body"], /^"Atkinson Hyperlegible"/);
+  assert.match(tokens["--mh-edge"], /solid var\(--ink\)/);
+  assert.ok(tokens["--mh-lip-size"]);
+  // The frame has no ink edge or lip of its own any more.
+  assert.equal(tokens["--edge"], undefined);
+  assert.equal(tokens["--lip-size"], undefined);
+});
+
+test("every font file has its license beside it", () => {
+  const dir = path.join(__dirname, "..", "fonts");
+  const files = fs.readdirSync(dir);
+  const licenses = { "bricolage-grotesque": "OFL-BricolageGrotesque.txt", figtree: "OFL-Figtree.txt", fredoka: "OFL.txt", andika: "OFL-Andika.txt", "atkinson-hyperlegible": "OFL-AtkinsonHyperlegible.txt" };
+  for (const f of files.filter((n) => n.endsWith(".woff2"))) {
+    const family = Object.keys(licenses).find((k) => f.startsWith(k));
+    assert.ok(family, "no license listed for " + f);
+    assert.ok(files.includes(licenses[family]), "missing " + licenses[family]);
   }
 });
 
@@ -121,9 +153,10 @@ test("fonts come only from the site's own fonts folder", () => {
   }
 });
 
-test("Less motion takes every duration to nothing", () => {
+test("Less motion takes every duration to nothing, and the hover lift too", () => {
   const durations = Object.keys(tokens).filter((n) => n.startsWith("--dur-"));
   const reduced = reducedMotionRoot(CSS);
   for (const name of durations) assert.match(reduced, new RegExp(name + ":\\s*0ms"), name);
+  assert.match(reduced, /--lift:\s*0px/);
 });
 
