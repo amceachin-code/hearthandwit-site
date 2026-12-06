@@ -1,15 +1,16 @@
 /*
- * Hearth & Wit components (PROJECTPLAN.md, step 1.3; documented in DESIGN.md): the sign board, the press button, the
- * product tile, and the paper card. They use only tokens.css, which must load first. Page layout is not here: each
- * page's own stylesheet places these parts.
+ * Hearth & Wit components (PROJECTPLAN.md, steps 1.3 and 4.0; documented in DESIGN.md): the button, the door, the
+ * product tile, the paper card, and Math Hound's sign board. They use only tokens.css, which must load first. Page
+ * layout is not here: each page's own stylesheet places these parts.
  *
- * The shapes come from Math Hound's 2.1 look (ios/look in times-tables-games): flat color, an ink edge on anything
- * built, and a darker lip under anything pressable, so a family who knows the app knows what can be pressed here.
+ * The frame is a quiet studio (decision D7): thin lines, soft shadows, flat round buttons, Cornice's type. Math
+ * Hound's ink edge and lip appear only on its sign board (for Math Hound's own pages), so the app keeps its look
+ * where it is shown and the rest of the site reads as made for grown-ups too. tests/components.test.js holds that.
  */
 
 /* ---------- Base: the few element rules every page shares ---------- */
 body { margin: 0; background: var(--paper); color: var(--ink); font: var(--step-0)/var(--leading-body) var(--font-body); }
-h1, h2, h3 { font-family: var(--font-head); font-weight: 700; line-height: var(--leading-tight); margin: 0 0 var(--space-3); }
+h1, h2, h3 { font-family: var(--font-head); font-weight: 700; line-height: var(--leading-tight); letter-spacing: var(--tracking-head); margin: 0 0 var(--space-3); }
 h1 { font-size: var(--step-4); }
 h2 { font-size: var(--step-3); }
 h3 { font-size: var(--step-2); }
@@ -17,55 +18,127 @@ p { margin: 0 0 var(--space-4); max-width: var(--measure); }
 a { color: var(--ember-deep); text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: none; box-shadow: var(--focus-ring); }
-.wordmark { font-family: var(--font-brand); font-weight: 600; text-transform: lowercase; letter-spacing: -0.01em; }
+.wordmark { font-family: var(--font-brand); font-weight: 700; text-transform: lowercase; letter-spacing: var(--tracking-head); }
 .wordmark .amp { color: var(--ember); }
+/* A short line above a headline that says what kind of page this is ("A family of small things"). */
+.eyebrow { margin: 0 0 var(--space-2); font-size: var(--step--1); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ember-deep); }
 
-/* ---------- The lip ----------
- * Shared by the press button and a sign board that is a link: a darker band under the part that sinks when pressed,
- * as Math Hound's keys do. Each part sets --lip to its color. A part marked not yet (aria-disabled) never sinks.
- */
-.press, a.sign {
-  box-shadow: 0 var(--lip-size) 0 var(--lip);
-  transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out);
-  cursor: pointer;
-}
-:is(.press, a.sign):not([aria-disabled="true"]):active { transform: translateY(calc(var(--lip-size) - 1px)); box-shadow: 0 1px 0 var(--lip); }
-:is(.press, a.sign):focus-visible { box-shadow: 0 var(--lip-size) 0 var(--lip), var(--focus-ring); }
-
-/* ---------- Press button ----------
- * A link or button with a product's color, an ink edge, and the lip. The product is set by one modifier class, which
- * fills three custom properties; with none it is the brand's ink button.
+/* ---------- Button ----------
+ * A link or button in a product's color: flat, round, no edge. Hover and press darken it to the product's deep
+ * shade, so it answers the hand without moving. The product is set by one modifier class, which fills three custom
+ * properties; with none it is the brand's ink button.
  */
 .press {
-  --press-bg: var(--brand); --lip: var(--brand-lip); --press-on: var(--on-brand);
+  --press-bg: var(--brand); --press-deep: var(--brand-deep); --press-on: var(--on-brand);
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
   min-height: 48px; padding: var(--space-2) var(--space-5);
-  font: 700 var(--step-0)/1.2 var(--font-body); text-decoration: none;
+  font: 600 var(--step-0)/1.2 var(--font-body); text-decoration: none;
   color: var(--press-on); background: var(--press-bg);
-  border: var(--edge); border-radius: var(--radius-md);
-  margin-bottom: var(--lip-size);           /* room for the lip, so it never overlaps what is below */
+  border: 1.5px solid transparent; border-radius: var(--radius-pill);
+  cursor: pointer; transition: background-color var(--dur-quick) var(--ease-out);
 }
-.press:not([aria-disabled="true"]):hover { filter: brightness(1.06); }
-.press[aria-disabled="true"] { --press-bg: var(--band); --lip: var(--line); --press-on: var(--ink-soft); border-color: var(--control-edge); cursor: default; }
-.press--mh { --press-bg: var(--mh); --lip: var(--mh-lip); --press-on: var(--on-mh); }
-.press--ws { --press-bg: var(--ws); --lip: var(--ws-lip); --press-on: var(--on-ws); }
-.press--cn { --press-bg: var(--cn); --lip: var(--cn-lip); --press-on: var(--on-cn); }
-.press--ck { --press-bg: var(--ck); --lip: var(--ck-lip); --press-on: var(--on-ck); }
-/* A quiet second action beside a press: same size and edge, white ground, no lip. */
-.press--quiet { --press-bg: var(--card); --lip: transparent; --press-on: var(--ink); }
+.press:not([aria-disabled="true"]):is(:hover, :active) { background: var(--press-deep); }
+.press[aria-disabled="true"] { --press-bg: var(--band); --press-on: var(--ink-soft); border-color: var(--control-edge); cursor: default; }
+.press--mh { --press-bg: var(--mh); --press-deep: var(--mh-deep); --press-on: var(--on-mh); }
+.press--ws { --press-bg: var(--ws); --press-deep: var(--ws-deep); --press-on: var(--on-ws); }
+.press--cn { --press-bg: var(--cn); --press-deep: var(--cn-deep); --press-on: var(--on-cn); }
+.press--ck { --press-bg: var(--ck); --press-deep: var(--ck-deep); --press-on: var(--on-ck); }
+/* A quiet second action beside a button: white, with an edge a low-vision visitor can see. */
+.press--quiet { --press-bg: var(--card); --press-deep: var(--band); --press-on: var(--ink); border-color: var(--control-edge); }
 .press .arrow { width: 1em; height: 1em; flex: none; }
 
-/* ---------- Sign board ----------
- * Math Hound's board: white, ink edge, big round corners, Andika words. With .sign--posts it stands on two wooden posts
- * (purely drawn; the posts are pseudo-elements and carry no text). When the board is a link, it gets the ink lip and
- * lifts on hover.
+/* ---------- Doors ----------
+ * The home page's way in: one white card per theme, the whole card a link. A picture panel in that product's own look
+ * (Math Hound's sky and Leo, Cornice's moss, the workshop's blue), then the theme's name, what is in
+ * it, and an arrow. The list is a size container, so the doors lay themselves out by the room the list has: stacked
+ * with the panel at the left when it is narrow, three across with the panel on top when it is wide. (A container
+ * cannot restyle itself, only what is inside it, so the list is a wrapping flex row and its items change width.)
+ */
+.doors { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); container-type: inline-size; }
+.doors > li { flex: 1 1 100%; min-width: 0; display: flex; }
+.doors > li > .door { flex: 1; }
+.door {
+  display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; align-items: center; gap: var(--space-3);
+  min-height: 84px; padding-right: var(--space-4);
+  background: var(--card); color: var(--ink); text-decoration: none;
+  border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card);
+  transition: transform var(--dur-quick) var(--ease-out);
+}
+.door:hover { transform: translateY(var(--lift)); }
+.door__panel { position: relative; align-self: stretch; overflow: hidden; }
+.door__panel img, .door__panel svg { position: absolute; }
+.door__words { min-width: 0; padding: var(--space-2) 0; }
+.door__words b { display: block; font: 700 var(--step-1)/var(--leading-tight) var(--font-head); letter-spacing: var(--tracking-head); }
+.door__words span { display: block; font-size: var(--step--1); color: var(--ink-soft); }
+.door__go { font-size: var(--step-1); color: var(--ember); }
+/* Math Hound's panel: its sky, with Leo standing on the panel's floor. No edge between picture and words: the owner
+ * found that a line there left Leo staring at a wall (2026-12-06), and the other two panels have none. */
+.door--mh .door__panel { background: linear-gradient(var(--sky-top), var(--sky-low)); }
+.door--mh .door__panel img { left: 50%; bottom: 6px; translate: -50% 0; height: 66px; }
+/* Cornice's panel: moss, faint cream contour lines (an svg filling the panel), and the app icon in the middle. */
+.door--cn .door__panel { background: var(--cn); color: var(--cn-contour); }
+.door--cn .door__panel svg { inset: 0; width: 100%; height: 100%; }
+.door--cn .door__panel img { left: 50%; top: 50%; translate: -50% -50%; width: 52px; height: 52px; border-radius: var(--radius-md); }
+/* The workshop's panel: blue, with a print on its grey card in the middle. */
+.door--ck .door__panel { background: var(--ck); }
+.door--ck .door__panel img { left: 50%; top: 8px; translate: -50% 0; height: calc(100% - 16px); border-radius: var(--radius-sm); background: var(--print-ground); padding: 3px; }
+/* Wide enough for three doors side by side: each door stands up, picture on top. */
+@container (min-width: 700px) {
+  .doors > li { flex-basis: 0; }
+  .door { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 150px auto; row-gap: var(--space-3); padding: 0 0 var(--space-4); }
+  .door__panel { grid-column: 1 / -1; }
+  .door__words { padding: 0 0 0 var(--space-4); }
+  .door__go { padding-right: var(--space-4); }
+  .door--mh .door__panel img { height: 110px; }
+  .door--cn .door__panel img { width: 72px; height: 72px; border-radius: var(--radius-lg); }
+}
+
+/* ---------- Paper card ----------
+ * A plain white card for text: About, a support block. No edge, a soft shadow, so it reads as paper and not as
+ * something to press.
+ */
+.paper { background: var(--card); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: var(--space-6); }
+.paper > :last-child { margin-bottom: 0; }
+
+/* ---------- Product tile ----------
+ * One product: a picture on its product's ground (a screen, a map, a photo of a print), its name with the app's icon,
+ * two or three lines, and its actions. The tile itself is not a link, so its buttons and small links never nest
+ * inside one. The picture keeps one height whatever it holds, so tiles in a row line up.
+ */
+.tile {
+  --tile-bg: var(--band);
+  display: flex; flex-direction: column;
+  background: var(--card); border: var(--hairline); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card);
+}
+/* A flex box of a fixed height, so a picture's max-height of 100% has a definite height to resolve against. */
+.tile__art { box-sizing: border-box; background: var(--tile-bg); border-bottom: var(--hairline); height: 260px; display: flex; align-items: center; justify-content: center; padding: var(--space-5); }
+.tile__art img, .tile__art svg { max-width: 100%; max-height: 100%; width: auto; height: auto; min-height: 0; object-fit: contain; display: block; }
+.tile__body { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); flex: 1; }
+.tile__body h3 { margin: 0; display: flex; align-items: center; gap: var(--space-3); }
+.tile__body p { margin: 0; color: var(--ink-soft); }
+.tile__actions { margin-top: auto; padding-top: var(--space-2); display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.tile__links { display: flex; flex-wrap: wrap; gap: var(--space-4); font-size: var(--step--1); }
+/* Small links still get a 44 px tall target without looking bigger. */
+.tile__links a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.tile__note { font-size: var(--step--1); color: var(--ink-soft); }
+.tile--mh { --tile-bg: linear-gradient(var(--sky-top), var(--sky-low)); }
+.tile--ws { --tile-bg: var(--ws); }
+.tile--cn { --tile-bg: var(--cn-tint); }
+.tile--ck { --tile-bg: var(--print-ground); }
+/* An app's icon beside its name, as in an app store. Decorative: the name is the words beside it. */
+.name-icon { width: 32px; height: 32px; border-radius: var(--radius-sm); flex: none; }
+
+/* ---------- Sign board (Math Hound's pages only) ----------
+ * Math Hound's board: white, its ink edge, big round corners, Andika words. With .sign--posts it stands on two wooden
+ * posts (purely drawn; the posts are pseudo-elements and carry no text). When the board is a link, it gets the ink
+ * lip and lifts on hover. Not for the company frame: there, the door is the way in.
  */
 .sign {
   display: inline-block; position: relative;
   padding: var(--space-3) var(--space-5);
   background: var(--card); color: var(--ink);
-  border: var(--edge); border-radius: var(--radius-lg);
-  font: 700 var(--step-2)/var(--leading-tight) var(--font-head); text-align: center; text-decoration: none;
+  border: var(--mh-edge); border-radius: var(--mh-radius);
+  font: 700 var(--step-2)/1.2 var(--mh-font-head); text-align: center; text-decoration: none;
 }
 .sign small { display: block; font-weight: 400; font-size: var(--step--1); color: var(--ink-soft); margin-top: var(--space-1); }
 .sign--posts { margin-bottom: var(--space-7); }
@@ -75,44 +148,23 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .sign--posts::before { left: 22%; }
 .sign--posts::after { right: 22%; }
-a.sign { --lip: var(--ink); }
-a.sign:hover { transform: translateY(-2px); box-shadow: 0 calc(var(--lip-size) + 2px) 0 var(--lip); }
-
-/* ---------- Paper card ----------
- * A plain white card for text: the promises, About, a support block. No edge, a soft shadow, so it reads as paper and
- * not as something to press.
- */
-.paper { background: var(--card); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: var(--space-6); }
-.paper > :last-child { margin-bottom: 0; }
-
-/* ---------- Product tile ----------
- * One product: a picture on its product's color (a screen, a map, a photo of a print), its name, two or three lines,
- * and its actions. The tile itself is not a link, so its buttons and small links never nest inside one.
- */
-.tile {
-  --tile-bg: var(--brand); --tile-lip: var(--brand-lip);
-  display: flex; flex-direction: column;
-  background: var(--card); border: var(--edge); border-radius: var(--radius-lg); overflow: hidden;
+a.sign {
+  box-shadow: 0 var(--mh-lip-size) 0 var(--ink);
+  transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out);
 }
-.tile__art { background: var(--tile-bg); border-bottom: var(--edge); aspect-ratio: 4 / 3; display: grid; place-items: center; padding: var(--space-5); }
-.tile__art img, .tile__art svg { max-width: 100%; max-height: 100%; height: auto; display: block; }
-.tile__body { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); flex: 1; }
-.tile__body h3 { margin: 0; display: flex; align-items: center; gap: var(--space-3); }
-.tile__body p { margin: 0; color: var(--ink-soft); }
-.tile__actions { margin-top: auto; padding-top: var(--space-2); display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
-.tile__links { display: flex; flex-wrap: wrap; gap: var(--space-4); font-size: var(--step--1); }
-.tile__note { font-size: var(--step--1); color: var(--ink-soft); }
-.tile--mh { --tile-bg: var(--mh); }
-.tile--ws { --tile-bg: var(--ws); }
-.tile--cn { --tile-bg: var(--cn); }
-.tile--ck { --tile-bg: var(--ck); }
+/* Room for the lip under a link board; a board on posts already leaves more room for its posts. */
+a.sign:not(.sign--posts) { margin-bottom: var(--mh-lip-size); }
+a.sign:hover { transform: translateY(var(--lift)); box-shadow: 0 calc(var(--mh-lip-size) - var(--lift)) 0 var(--ink); }
+a.sign:active { transform: translateY(calc(var(--mh-lip-size) - 1px)); box-shadow: 0 1px 0 var(--ink); }
+a.sign:focus-visible { box-shadow: 0 var(--mh-lip-size) 0 var(--ink), var(--focus-ring); }
 
 /* ---------- Forced colors (Windows High Contrast and similar) ----------
- * Lips and color bands vanish there, so give every pressable part a real border in the system's colors.
+ * Shadows and color grounds vanish there, so give every pressable part and every card a real border in the
+ * system's colors.
  */
 @media (forced-colors: active) {
-  .press, a.sign { border: 2px solid ButtonText; box-shadow: none; }
+  .press, a.sign, .door { border: 2px solid ButtonText; box-shadow: none; }
   .press[aria-disabled="true"] { border-color: GrayText; color: GrayText; }
-  .tile, .sign { border: 2px solid CanvasText; }
+  .tile, .sign, .paper { border: 2px solid CanvasText; }
   :focus-visible { outline: 3px solid Highlight; outline-offset: 3px; }
 }

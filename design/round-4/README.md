@@ -8,4 +8,4 @@ Three ways to put a door for each product, in that product's own look, on round 
 
 Besides round 3's files, it uses Math Hound's app icon (times-tables-games `ios/App/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png`, scaled to 256 px as `src/assets/mh-icon.png`). To rebuild, follow `../round-1/README.md` and `../round-3/README.md`.
 
-After the owner picked I, the prototype opens on I, and its promises section was rewritten as "How we make things" (PROJECTPLAN.md, "The promises"). The screenshots above still show the earlier promises.
+After the owner picked I, the prototype opens on I, and its promises section was rewritten as "How we make things" (PROJECTPLAN.md, "The promises"). The screenshots above still show the earlier promises, and the ink line beside Leo on the Math Hound door, which the owner later asked to remove (the prototype and the artifact no longer have it).
