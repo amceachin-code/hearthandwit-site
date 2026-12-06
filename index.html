@@ -3,186 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hearth &amp; Wit</title>
-<meta name="description" content="Wholesome games for families and classrooms: Math Hound, printable worksheets, and Flip Wits. Built with intention, with no ads, no accounts, and nothing collected.">
-<meta property="og:title" content="Hearth &amp; Wit">
-<meta property="og:description" content="Wholesome games for families and classrooms: Math Hound, printable worksheets, and Flip Wits. Built with intention, with no ads, no accounts, and nothing collected.">
+<title>Hearth &amp; Wit: things to do together</title>
+<meta name="description" content="Games for the table, a map for the mountain, clickers to hold. Math Hound, printable worksheets, Cornice: 3D Ski Maps, and Math Hound clickers, from a small studio with no ads and nothing to chase.">
+<meta property="og:title" content="Hearth &amp; Wit: things to do together">
+<meta property="og:description" content="Games for the table, a map for the mountain, clickers to hold. From a small studio with no ads and nothing to chase.">
 <meta property="og:url" content="https://hearthandwit.com/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#fff9f3">
 <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=5">
+<!-- The design system (DESIGN.md) loads first, then this page's layout. Raise each ?v= when its file changes:
+     GitHub Pages lets browsers keep a copy for ten minutes. -->
+<link rel="stylesheet" href="tokens.css?v=1">
+<link rel="stylesheet" href="components.css?v=2">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to the content</a>
 <header class="top">
-  <!-- The logo: the four tiles beside the name. The image is decorative (empty alt) because the name is right next to it. -->
-  <a class="brand" href="#main"><img src="logo.svg?v=4" alt="" width="28" height="28">Hearth &amp; Wit</a>
+  <!-- The logo: the four tiles beside the name. The image is decorative (empty alt) because the name is right next to it.
+       The name is written with capitals and shown lowercase by the stylesheet, so readers and copied text keep it. -->
+  <a class="brand" href="#main"><img src="logo.svg?v=4" alt="" width="30" height="30"><span class="wordmark">Hearth <span class="amp">&amp;</span> Wit</span></a>
   <nav aria-label="Sections">
-    <a href="#math-hound">Math Hound</a>
-    <a href="#worksheets">Worksheets</a>
-    <a href="#flip-wits">Flip Wits</a>
+    <a class="top__theme" href="#learn">Learn</a>
+    <a class="top__theme" href="#outside">Get outside</a>
+    <a class="top__theme" href="#make">Make</a>
     <a href="#support">Support</a>
   </nav>
 </header>
 
-<!-- A faint line drawing behind the hero, in place of a photo backdrop. Decorative, so hidden from screen readers.
-     The wrapper clips it at the right edge, so it never widens the page. -->
-<div class="backdrop" aria-hidden="true"><svg viewBox="0 0 720 720" fill="none" stroke="currentColor" stroke-width="1.5">
-  <circle cx="360" cy="360" r="340"/><circle cx="360" cy="360" r="280"/><circle cx="360" cy="360" r="220"/><circle cx="360" cy="360" r="160"/><circle cx="360" cy="360" r="100"/>
-  <path d="M360 300c30 40 60 60 60 110a60 60 0 0 1-120 0c0-25 10-45 30-60 0 25 8 35 18 45 10-20 12-55 12-95z"/>
-</svg></div>
-
 <main id="main">
+  <!-- The hero: a short headline, then a door for each theme (PROJECTPLAN.md, round 4's I, decision D7). Each door's
+       picture is in its own product's look and is decoration; the words are the link's name. -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="mark" aria-hidden="true"><img src="logo.svg?v=4" alt="" width="200" height="200"></div>
-    <div class="intro">
-      <!-- The name is written with capitals here and shown lowercase by the stylesheet, so screen readers and copied text keep the proper name. -->
-      <h1 id="hero-title" class="wordmark">Hearth <span class="amp">&amp;</span> Wit</h1>
-      <p class="tagline">Wholesome games for families and classrooms.</p>
-      <p>Each app is built with intention. The games ask for a few minutes of mindful focus, and they are at their best played with someone else: a friend, a parent, a classmate. The content is made for the ages who use it.</p>
-      <p>There are no ads, no accounts, and nothing designed to be hard to put down: no notifications, no rewards for coming back every day. Progress is there when you want to look, not something to chase. Nothing about you or your children is collected, and what an app saves stays on your own device.</p>
-      <p class="cta"><a class="button" href="mailto:support@hearthandwit.com"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email support@hearthandwit.com</a></p>
-    </div>
-  </section>
-
-  <!-- The apps: each one is a phone showing the app's real first screen (a screenshot for Math Hound, a drawing for the other two), so a visitor sees what
-       they will get, and under it the app's mark and name, the description, an Open button in the app's color,
-       and the small links. The bezels are one neutral grey; each app's color lives on its own screen. The two
-       websites carry a browser address strip, since they run in a phone's browser. Flip Wits, the one iPhone app,
-       is held sideways, as it is played. Each drawing is one picture for screen readers (role="img" with a label),
-       so its tiny screen text is not read out, and every real link sits outside the drawings. The parts inside each
-       drawing also carry aria-hidden="true", because Chromium does not hide the children of a role="img" element
-       by itself, and TalkBack or Chrome's browse mode would otherwise step through every bit of screen text.
-       The drawings copy the live screens by hand: when an app's first screen changes, redraw it here (see README). -->
-  <section class="apps" aria-labelledby="apps-title">
-    <h2 id="apps-title">The apps</h2>
-    <p class="sub">Each one lives at its own address. Nothing to sign up for.</p>
-    <!-- role="list" because Safari drops the list semantics of a list drawn without bullets. -->
-    <ul class="app-list" role="list">
-
-      <!-- Math Hound: a real screenshot of the app's first screen (Leo home), not a drawing like the other two.
-           It is taken from the iOS Simulator by tools/site-screenshot.js in the times-tables-games repository, and
-           that repository's WORKFLOW.md has it retaken whenever the home screen changes (see README). The picture
-           is an <img> with its own alt text, so the phone needs no role="img". Raise ?v= when the picture changes.
-           The empty span keeps old links to #times-tables-games, this section's name until 2026-11-17, working. -->
-      <li id="math-hound" class="app app-ttg">
-        <span id="times-tables-games"></span>
-        <div class="stage">
-          <div class="phone">
-            <div class="screen mh">
-              <img src="apps/math-hound-home.png?v=1" width="696" height="1513" alt="Math Hound on an iPhone, on its first screen. A brown dog named Ruby wants to go to the park, and each right answer is one more step there. Below are three houses to pick from: Plus and Minus for ages 5 to 7, Times tables, and Division.">
-            </div>
-          </div>
-        </div>
-        <div class="app-body">
-          <div class="app-head">
-            <!-- The app marks are inline SVG, not image files: each is a few shapes, and inline they cost no extra requests and no cache-busting tags. -->
-            <svg class="app-mark" aria-hidden="true" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#F5C13E"/><path d="M22 22L42 42M42 22L22 42" stroke="#2A2206" stroke-width="7" stroke-linecap="round"/></svg>
-            <h3>Math Hound</h3>
-          </div>
-          <p class="app-desc">Math practice you can play: adding and subtracting, times tables, and division, with a dog to walk to the park. On the web it is called Times Tables Games. Progress and diplomas stay in the browser, and the games keep working offline.</p>
-          <a class="open" href="https://timestables.hearthandwit.com/">Open Times Tables Games<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <p class="more"><a href="https://timestables.hearthandwit.com/privacy/">Privacy</a><a href="https://timestables.hearthandwit.com/accessibility/">Accessibility</a></p>
-        </div>
-      </li>
-
-      <!-- Printable worksheets: the form in its answer-key red, shortened so the Print worksheet button sits just
-           above a printed sheet that slides out at the bottom of the screen. -->
-      <li id="worksheets" class="app app-ws">
-        <div class="stage">
-          <div class="phone" role="img" aria-label="The worksheets site open in a phone's browser, on its form for the 4 times table, with a printed sheet of stacked 4 times problems coming out at the bottom.">
-            <div class="screen ws" aria-hidden="true">
-              <div class="browser"><span class="url">worksheets.hearthandwit.com</span></div>
-              <div class="ws-page">
-                <div class="ws-title">Times Table Worksheets</div>
-                <div class="ws-hint">Pick the times tables, then click Print worksheet. The sheet updates as you type.</div>
-                <div class="ws-hint"><span class="ws-link">Division worksheets</span> · <span class="ws-link">Color by number</span> · <span class="ws-link">Practice online</span></div>
-                <div class="ws-label">Facts</div>
-                <div>Times tables</div>
-                <div class="ws-field">4</div>
-                <div class="ws-pair"><span>Multiply by, from</span><span>to</span><span class="ws-field">1</span><span class="ws-field">10</span></div>
-                <div class="ws-label">Sheet</div>
-                <div>Layout</div>
-                <div class="ws-seg"><span class="on">Stacked</span><span>One line</span></div>
-                <div>Times-table number goes</div>
-                <div class="ws-seg ws-seg-3"><span class="on">On top</span><span>On bottom</span><span>Mixed</span></div>
-                <div class="ws-print">Print worksheet</div>
-              </div>
-            </div>
-            <!-- The printed sheet, in front of the phone and tilted a little, as if just out of the printer. -->
-            <div class="ws-sheet" aria-hidden="true">
-              <div class="ws-sheet-lines"><span>Name</span><span>Date</span></div>
-              <div class="ws-sheet-title">Multiplication: 4s</div>
-              <div class="ws-probs">
-                <span><span>4</span><span>× 3</span></span><span><span>4</span><span>× 7</span></span><span><span>4</span><span>× 1</span></span><span><span>4</span><span>× 9</span></span><span><span>4</span><span>× 6</span></span>
-                <span><span>4</span><span>× 10</span></span><span><span>4</span><span>× 2</span></span><span><span>4</span><span>× 8</span></span><span><span>4</span><span>× 5</span></span><span><span>4</span><span>× 4</span></span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="app-body">
-          <div class="app-head">
-            <!-- A red tile holding a cream sheet with a problem row and the answer key's check. -->
-            <svg class="app-mark" aria-hidden="true" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#B3261E"/><rect x="14" y="10" width="36" height="44" rx="4" fill="#FFF9EE"/><path d="M21 18L29 26M29 18L21 26M34 26H43" stroke="#3B352D" stroke-width="3.5" stroke-linecap="round"/><path d="M21 39L27.5 45.5L43 32" fill="none" stroke="#B3261E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <h3>Printable worksheets</h3>
-          </div>
-          <p class="app-desc">Free printable times table, division, and color-by-number worksheets. Pick the facts, then print, with an answer key if you want one.</p>
-          <a class="open" href="https://worksheets.hearthandwit.com/">Open the worksheets<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <p class="more"><a href="https://worksheets.hearthandwit.com/division/">Division</a><a href="https://worksheets.hearthandwit.com/color-by-number/">Color by number</a><a href="https://worksheets.hearthandwit.com/privacy/">Privacy</a></p>
-        </div>
-      </li>
-
-      <!-- Flip Wits: an iPhone held sideways on its turn screen (a big number to guess, the got-it count in green,
-           the pass count in orange), on a pale disc with two turning arcs, after the drawing on the Flip Wits site. -->
-      <li id="flip-wits" class="app app-fw">
-        <div class="stage fw-stage">
-          <svg class="fw-disc" aria-hidden="true" viewBox="0 0 280 280" fill="none" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"><circle cx="140" cy="140" r="140" fill="#EEF2F7" stroke="none"/><path d="M46.7 46.7A132 132 0 0 1 121.6 9.3M233.3 233.3A132 132 0 0 1 158.4 270.7"/></svg>
-          <div class="phone phone-side" role="img" aria-label="Flip Wits on an iPhone held sideways, on a turn: the number 42 to guess, with 4 got it in green and 1 pass in orange.">
-            <div class="screen fw" aria-hidden="true">
-              <div class="fw-top">
-                <span class="fw-team">Reds · Round 2/3</span>
-                <span class="fw-deck">Numbers · × −</span>
-                <span class="fw-score">
-                  <span class="fw-got"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>4</span>
-                  <span class="fw-pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17A8 8 0 0 1 19 11M14 11.5h5.5V6"/></svg>1</span>
-                </span>
-              </div>
-              <div class="fw-timer"><span class="fw-track"><span></span></span><span>0:37</span></div>
-              <div class="fw-number">42</div>
-              <div class="fw-foot">
-                <span class="fw-last">last 18<svg viewBox="0 0 24 24" fill="none" stroke="#1FB889" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-                <!-- The four operation chips: minus and times are on, plus and divide are off and struck through. -->
-                <span class="fw-ops"><span class="off">+</span><span>−</span><span>×</span><span class="off">÷</span></span>
-                <span class="fw-end">hold to End</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="app-body">
-          <div class="app-head">
-            <!-- After the iOS icon: a rounded 42 drawn as strokes, with the green "got it" bar below. -->
-            <svg class="app-mark" aria-hidden="true" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0B0B0F"/><path d="M24 38V16L11 32H28M35 22Q36 15.5 43.5 15.5Q51.5 15.5 51.5 23Q51.5 27.5 46.5 31.5L35.5 38H53" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="46" width="28" height="5" rx="2.5" fill="#1FB889"/></svg>
-            <h3>Flip Wits</h3>
-          </div>
-          <p class="app-desc">A family party game for the phone on your forehead. Your team shouts clues, you say the answer, and you flip the phone to score. In testing, not yet on the App Store.</p>
-          <a class="open" href="https://flipwits.hearthandwit.com/">Open Flip Wits<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <p class="more"><a href="https://flipwits.hearthandwit.com/support/">Support</a><a href="https://flipwits.hearthandwit.com/privacy/">Privacy</a></p>
-        </div>
-      </li>
+    <p class="eyebrow">A family of small things</p>
+    <h1 id="hero-title">Things to do together</h1>
+    <p class="lead">Games for the table, a map for the mountain, clickers to hold. Made by a small studio, with no ads and nothing to chase.</p>
+    <ul class="doors">
+      <li><a class="door door--mh" href="#learn">
+        <span class="door__panel"><img src="art/math-hound/leo.png?v=1" alt="" width="783" height="549"></span>
+        <span class="door__words"><b>Learn together</b><span>Math Hound and printable worksheets</span></span>
+        <span class="door__go" aria-hidden="true">→</span>
+      </a></li>
+      <li><a class="door door--cn" href="#outside">
+        <span class="door__panel">
+          <!-- Cornice's contour lines, drawn in the panel's current color (a faint cream). -->
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"><path d="M290 92C318 90 336 106 332 124C328 142 304 150 284 146C262 142 250 128 256 112C261 99 274 93 290 92Z"/><path d="M290 80C330 77 356 100 350 126C344 152 310 163 281 157C250 151 233 131 241 108C248 89 267 81 290 80Z"/><path d="M290 68C342 64 376 94 368 128C360 162 316 176 278 168C238 160 216 134 226 104C235 79 260 69 290 68Z"/><path d="M290 56C354 51 396 88 386 130C376 172 322 189 275 179C226 169 199 137 211 100C222 69 253 57 290 56Z"/><path d="M290 44C366 38 416 82 404 132C392 182 328 202 272 190C214 178 182 140 196 96C209 59 246 45 290 44Z"/><path d="M80 214C96 213 106 222 103 232C100 242 86 246 74 243C62 240 56 232 60 223C63 217 70 214 80 214Z"/><path d="M80 202C104 200 119 214 115 229C111 244 90 251 72 246C54 241 45 229 51 216C55 207 66 202 80 202Z"/><path d="M80 190C112 188 132 206 127 226C122 246 94 256 70 249C46 242 34 226 42 209C47 197 62 190 80 190Z"/></g></svg>
+          <img src="apps/cornice-icon.svg?v=1" alt="" width="52" height="52">
+        </span>
+        <span class="door__words"><b>Get outside</b><span>Cornice: 3D Ski Maps</span></span>
+        <span class="door__go" aria-hidden="true">→</span>
+      </a></li>
+      <li><a class="door door--ck" href="#make">
+        <span class="door__panel"><img src="apps/clicker-leos-house.jpg?v=1" alt="" width="560" height="700"></span>
+        <span class="door__words"><b>Make and hold</b><span>Math Hound clickers</span></span>
+        <span class="door__go" aria-hidden="true">→</span>
+      </a></li>
     </ul>
   </section>
 
-  <section id="support" class="support" aria-labelledby="support-title">
-    <h2 id="support-title">Support</h2>
-    <p>Questions, bugs, or ideas about any of the apps? Email <a href="mailto:support@hearthandwit.com">support@hearthandwit.com</a>. Each app's privacy page says exactly what it saves and where.</p>
+  <!-- Learn together. The old page's anchors (#math-hound, #worksheets, #times-tables-games) still land here, so
+       links shared before the redesign keep working. -->
+  <section id="learn" class="theme" aria-labelledby="learn-title">
+    <h2 id="learn-title">Learn together</h2>
+    <div class="theme__tiles">
+      <article id="math-hound" class="tile tile--mh">
+        <span id="times-tables-games"></span>
+        <div class="tile__art"><img class="tile__phone" src="art/math-hound/home-phone.png?v=1" width="696" height="1513" alt="Math Hound's home screen: three houses on a street, Plus and Minus for ages 5 to 7, Times tables, and Division, with Leo the dog on the sidewalk."></div>
+        <div class="tile__body">
+          <h3><img class="name-icon" src="apps/math-hound-icon.png?v=1" alt="" width="256" height="256">Math Hound</h3>
+          <p>Math practice you can play: adding and taking away, times tables, and division, with a dog to walk to the park. On the web it is called Times Tables Games, and it keeps working offline.</p>
+          <div class="tile__actions"><a class="press press--mh" href="https://timestables.hearthandwit.com/">Play on the website</a></div>
+          <div class="tile__links"><a href="https://timestables.hearthandwit.com/privacy/">Privacy</a><a href="https://timestables.hearthandwit.com/accessibility/">Accessibility</a></div>
+        </div>
+      </article>
+      <article id="worksheets" class="tile tile--ws">
+        <!-- A drawn worksheet, one picture for screen readers, so its numbers are not read out one by one. -->
+        <div class="tile__art"><div class="sheet" role="img" aria-label="A printed worksheet of the 4 times table."><b aria-hidden="true">Multiplication: 4s</b><span aria-hidden="true">4 × 3</span><span aria-hidden="true">4 × 7</span><span aria-hidden="true">4 × 1</span><span aria-hidden="true">4 × 9</span><span aria-hidden="true">4 × 6</span><span aria-hidden="true">4 × 10</span><span aria-hidden="true">4 × 2</span><span aria-hidden="true">4 × 8</span></div></div>
+        <div class="tile__body">
+          <h3>Printable worksheets</h3>
+          <p>Free times table, division, and color-by-number sheets. Pick the facts, then print, with an answer key if you want one.</p>
+          <div class="tile__actions"><a class="press press--ws" href="https://worksheets.hearthandwit.com/">Open the worksheets</a></div>
+          <div class="tile__links"><a href="https://worksheets.hearthandwit.com/division/">Division</a><a href="https://worksheets.hearthandwit.com/color-by-number/">Color by number</a><a href="https://worksheets.hearthandwit.com/privacy/">Privacy</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="outside" class="theme" aria-labelledby="outside-title">
+    <h2 id="outside-title">Get outside</h2>
+    <article id="cornice" class="tile tile--cn tile--wide">
+      <div class="tile__art"><img class="tile__phone" src="apps/cornice-mountain.jpg?v=1" width="402" height="874" alt="Cornice on a phone, showing a ski mountain in 3D with its runs, lifts, and their names."></div>
+      <div class="tile__body">
+        <h3><img class="name-icon" src="apps/cornice-icon.svg?v=1" alt="" width="32" height="32">Cornice: 3D Ski Maps</h3>
+        <p>The mountain in 3D, every run and lift, and routes that only go down. For a day on skis together.</p>
+        <div class="tile__actions"><a class="press press--cn" href="https://testflight.apple.com/join/MHu7Kes2">Join the TestFlight</a><a class="press press--quiet" href="https://cornice.hearthandwit.com/">Use it in a browser</a></div>
+        <div class="tile__links"><a href="https://cornice.hearthandwit.com/privacy/">Privacy</a></div>
+        <p class="tile__note">An unofficial map. It is not connected with, or approved by, any resort.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="make" class="theme" aria-labelledby="make-title">
+    <h2 id="make-title">Make and hold</h2>
+    <p class="lead">Math Hound clickers: real clicky keys with Leo and the four signs, printed in our workshop. <b class="soon">Opening on Etsy soon.</b></p>
+    <!-- On a phone the clickers scroll sideways: the row is a labeled region that takes focus, so the arrow keys
+         scroll it too. On a wide screen it is a plain row of four. No script. -->
+    <div class="clickers" role="region" aria-label="Clickers" tabindex="0">
+      <article class="tile tile--ck">
+        <div class="tile__art"><img src="apps/clicker-leos-house.jpg?v=1" width="560" height="700" alt="A blue doghouse clicker with a green roof, a round window key, Leo in the door, and plus, minus, times, and divide keys."></div>
+        <div class="tile__body"><h3>Leo's House</h3><p>A desk clicker shaped like the app's doghouse. Six keys.</p></div>
+      </article>
+      <article class="tile tile--ck">
+        <div class="tile__art"><img src="apps/clicker-leos-walk.jpg?v=1" width="174" height="700" alt="A tall keychain clicker: Leo in a doghouse at the top and four sign keys below."></div>
+        <div class="tile__body"><h3>Leo's Walk</h3><p>A keychain: the doghouse and the four signs as stepping stones.</p></div>
+      </article>
+      <article class="tile tile--ck">
+        <div class="tile__art"><img src="apps/clicker-collar-tag.jpg?v=1" width="700" height="354" alt="A round golden tag with a 6 times 7 key, and its back showing 42."></div>
+        <div class="tile__body"><h3>Collar Tag</h3><p>One round key: 6 × 7 on the front, 42 on the back.</p></div>
+      </article>
+      <article class="tile tile--ck">
+        <div class="tile__art"><img src="apps/clicker-up-and-away.jpg?v=1" width="458" height="700" alt="An orange striped balloon clicker with four sign keys and Leo in the basket."></div>
+        <div class="tile__body"><h3>Up and Away</h3><p>The app's hot air balloon, with Leo in the basket.</p></div>
+      </article>
+    </div>
+    <p class="note">Pictures are renders of the print models. Photos of real prints come before the shop opens.</p>
+  </section>
+
+  <!-- The promises, in the owner's words (PROJECTPLAN.md, "The promises"). Every claim matches both apps' privacy
+       pages; if either app changes, change these words with it. -->
+  <section class="promises" aria-labelledby="promises-title">
+    <h2 id="promises-title">How we make things</h2>
+    <p>The best part of a math game is who's sitting next to you. The best part of a ski map is who's skiing with you. We build for those moments, then step aside.</p>
+    <p>So there are no ads, no streaks to keep alive, and no buzzing reminders. When you're done, put it down and go have fun.</p>
+    <p>Your stuff stays yours. Math Hound never sends anything anywhere. Cornice keeps your location and ski days on your phone. Only the notes and photos you choose to share from your ski adventures ever leave it.</p>
   </section>
 </main>
 
-<footer>
-  <div class="inner">
-    <span>Hearth &amp; Wit</span>
-    <a href="mailto:support@hearthandwit.com">support@hearthandwit.com</a>
+<footer id="support" class="foot">
+  <div class="foot__inner">
+    <div>
+      <h2>Support</h2>
+      <p>Questions, bugs, or ideas? Email <a href="mailto:support@hearthandwit.com">support@hearthandwit.com</a>. Each app's privacy page says exactly what it saves and where.</p>
+    </div>
+    <p class="wordmark foot__mark">Hearth <span class="amp">&amp;</span> Wit</p>
   </div>
 </footer>
 </body>
