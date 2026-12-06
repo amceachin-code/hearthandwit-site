@@ -1,0 +1,104 @@
+/*
+ * Hearth & Wit design tokens (PROJECTPLAN.md, step 1.1; the components that use them are in DESIGN.md).
+ *
+ * One source for every color, type role, size, and motion value on the site, so the pages never write a raw hex or
+ * a one-off size. The look is Math Hound's 2.1 street (flat shapes, a dark ink edge on anything built, a darker "lip"
+ * under anything pressable) on Cornice's warm paper, with the logo's ember as the shared accent.
+ *
+ * Contrast: tests/tokens.test.js reads this file and checks every text pair named there. Change a color here and run
+ * `node --test tests/` before using it. Light only, as the site has been since 2026-11-03.
+ */
+
+/* Fonts are served from the site itself, never from a font service, so the page makes no outside requests. */
+@font-face { font-family: "Fredoka"; src: url("fonts/fredoka-600-latin.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Andika"; src: url("fonts/andika-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Andika"; src: url("fonts/andika-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-hyperlegible-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-hyperlegible-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  color-scheme: light;
+
+  /* ---- Ground and text ---- */
+  --paper: #fff9f3;          /* the page: Cornice's warm paper */
+  --band: #f7f0e6;           /* a quieter section, the footer */
+  --card: #ffffff;           /* paper cards and product tiles */
+  --ink: #17202b;            /* text, and the edge on anything built (Math Hound's INK) */
+  --ink-soft: #465060;       /* secondary text; 7 to 1 or better on paper, band, and card */
+  --line: #eadfd3;           /* hairlines between sections; decoration only, never a control's only edge */
+  --control-edge: #7a6f62;   /* the edge of a control that has no ink edge (3 to 1 or better on paper) */
+
+  /* ---- The accent: the logo's ember ---- */
+  --ember: #c2481a;          /* the ampersand and large display text only (4.7 to 1 on paper) */
+  --ember-deep: #9a3510;     /* links and small ember text (about 7 to 1 on paper) */
+
+  /* ---- Product colors: each product's press button and tile band. Text color on each is fixed beside it. ---- */
+  --mh: #f5c13e;      --mh-lip: #c99a22;      --on-mh: var(--ink);    /* Math Hound: the yellow of "the one next thing" */
+  --ws: #b3261e;      --ws-lip: #7e1a15;      --on-ws: #ffffff;       /* Printable worksheets: answer-key red */
+  --cn: #4f5722;      --cn-lip: #343a1b;      --on-cn: #ffffff;       /* Cornice: the moss of its icon */
+  --ck: #2c5ba6;      --ck-lip: #1d3f78;      --on-ck: #ffffff;       /* The clickers: the times house's blue */
+  --brand: var(--ink); --brand-lip: #000000;  --on-brand: #ffffff;    /* a brand-wide action with no product */
+
+  /* ---- Math Hound's scene palette (look-art.js), for drawings only, never for text ---- */
+  --sky-top: #a9dcf7;
+  --sky-mid: #cfe9f9;
+  --sky-low: #e4f3fb;
+  --grass: #9fd196;
+  --hedge: #5fa657;
+  --tree: #2f8a4c;
+  --trunk: #8b5e3c;
+  --wood: #a9784f;
+  --roof-plus: #16733d;
+  --roof-times: #2c5ba6;
+  --roof-div: #6a4fa3;
+
+  /* ---- Type roles ---- */
+  --font-brand: "Fredoka", "Avenir Next Rounded", system-ui, sans-serif;          /* the name, and the hero line */
+  --font-head: "Andika", "Avenir Next", "Segoe UI", system-ui, sans-serif;        /* headings, sign boards, numbers */
+  --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;  /* everything else */
+
+  /* A short scale, in rem so a browser's text size setting carries through. Six steps replace today's twenty sizes. */
+  --step--1: 0.875rem;                          /* small print: legal lines, captions */
+  --step-0: 1.0625rem;                          /* body, 17 px at the default size, as today */
+  --step-1: 1.25rem;                            /* lead paragraphs, tile names */
+  --step-2: 1.5rem;                             /* H3, sign board words */
+  --step-3: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);   /* H2 */
+  --step-4: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);     /* H1, the hero line */
+  --leading-body: 1.6;
+  --leading-tight: 1.2;
+
+  /* ---- Space: one scale, 4 px based ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --measure: 62ch;           /* the longest line of running text */
+  --page-max: 1120px;        /* the widest the content column gets */
+
+  /* ---- Shape ---- */
+  --radius-sm: 8px;          /* tags, small chips */
+  --radius-md: 14px;         /* press buttons, inputs */
+  --radius-lg: 22px;         /* cards, tiles, sign boards */
+  --radius-pill: 999px;      /* round buttons */
+  --edge: 2.5px solid var(--ink);   /* the ink edge on anything built, as in the app */
+  --lip-size: 4px;           /* how far a press button's lip shows; it drops to 1 px when pressed */
+  --shadow-card: 0 1px 2px rgba(23, 32, 43, 0.06), 0 8px 24px rgba(23, 32, 43, 0.08);
+
+  /* ---- Focus: a ring that shows on every ground, ink inside, paper outside ---- */
+  --focus-ring: 0 0 0 3px var(--paper), 0 0 0 6px var(--ink);
+
+  /* ---- Motion ---- */
+  --dur-quick: 120ms;        /* a press */
+  --dur-calm: 320ms;         /* a tile lifting, a scene element settling */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+/* Less motion: every duration goes to nothing, so anything built on these tokens stands still. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-quick: 0ms; --dur-calm: 0ms; }
+}
