@@ -12,6 +12,14 @@
 
 - [x] Step 2: `tools/site-art.js` in times-tables-games (#331) wrote `art/math-hound/` (6 SVG, 6 PNG); live picture left as it is until 2.1 is in the App Store
 - [ ] Step 2: commit and pull requests in both repos (waits on the owner's yes)
-- [ ] Step 3: two prototypes (street scene, warm tiles) with web-artifacts-builder, then design-critique
+- [x] Step 3, round 1: artifact with A (street) and B (warm tiles), critique in PROJECTPLAN.md; source in design/round-1/
+- [x] Step 3: owner asked for round 2 (neither worked on a phone)
+- [x] Step 3, round 2: phone-first C (swipe the street) and D (three doors), gates measured, critique in PROJECTPLAN.md; source in design/round-2/
+- [x] Step 3: owner said the site is too childish for Cornice; asked for options for the whole family
+- [x] Step 3, round 3: E (quiet studio), F (a room for each), G (field guide), gates measured, critique in PROJECTPLAN.md; source in design/round-3/
+- [x] Step 3: owner asked to see F's doors on E's frame
+- [x] Step 3, round 4: H (color doors), I (split doors), J (icon doors), gates measured, critique in PROJECTPLAN.md; source in design/round-4/
+- [x] Step 3: the owner picked I (split doors) on E's frame (D7)
+- [ ] Step 4.0: design system to the choice (fonts, frame tokens, components, DESIGN.md, tests)
 - [x] Cornice's web link: https://cornice.hearthandwit.com/ is live (2026-12-06); privacy at /privacy/. Use both on the /cornice/ page in step 4
 - [ ] Clicker photos: real prints, not the print-plan mock-up sheets, before step 3's tiles

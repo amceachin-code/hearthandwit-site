@@ -1,0 +1,169 @@
+/*
+ * The prototype's layout, round 2 (phone first). Tokens and components come from the site's tokens.css and
+ * components.css; this file only places them. Rules are written for the phone first; the @container rule at the end
+ * widens them. The page is a size container, so the phone frame gets the phone layout even in a wide window (a media
+ * query would read the window, not the frame).
+ */
+
+/* ---------- The prototype's own bar and stage (not part of the design) ---------- */
+body { background: #d9d4cc; }
+.proto-bar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; padding: 10px 16px; background: #17202b; color: #fff; font: 600 14px/1.2 system-ui, sans-serif; }
+.proto-bar__title { margin-right: auto; }
+.proto-bar__group { display: inline-flex; border: 1px solid #5d6876; border-radius: 8px; overflow: hidden; }
+.proto-bar button { font: inherit; color: #fff; background: transparent; border: 0; padding: 8px 12px; cursor: pointer; min-height: 36px; }
+.proto-bar button[aria-pressed="true"] { background: #f5c13e; color: #17202b; }
+.proto-bar button:focus-visible { outline: 3px solid #f5c13e; outline-offset: -3px; }
+.proto-stage { padding: 24px 0 48px; }
+/* The frame is 390 by 844 on the outside, like a recent iPhone; the border eats 20 px of the width. */
+.proto-stage--phone .page { width: 390px; border: 10px solid #17202b; border-radius: 44px; height: 844px; overflow-x: hidden; overflow-y: auto; }
+.page { container-type: inline-size; margin: 0 auto; max-width: 1280px; background: var(--paper); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2); }
+
+/* ---------- Shared, phone first ---------- */
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: var(--space-4); top: var(--space-4); z-index: 5; background: var(--card); padding: var(--space-2) var(--space-4); border: var(--edge); border-radius: var(--radius-md); }
+.hw-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) var(--space-4); background: var(--paper); border-bottom: 1px solid var(--line); }
+.hw-brand { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; text-decoration: none; color: var(--ink); font-size: var(--step-1); }
+.hw-top nav { display: flex; gap: var(--space-5); }
+.hw-top nav a { color: var(--ink); text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; }
+.hw-top nav a:hover { text-decoration: underline; text-decoration-color: var(--ember); text-decoration-thickness: 3px; }
+/* On a phone the themes are in the hero itself, so the bar keeps only Support. */
+.hw-top__theme { display: none !important; }
+.hw-lead { font-size: var(--step-0); color: var(--ink-soft); margin: 0; }
+h1 { font-size: var(--step-3); margin: 0 0 var(--space-2); line-height: var(--leading-tight); }
+
+/* The sideways scroller: native scroll with snap points; its buttons sit under the track. */
+.scroller__track { display: grid; grid-auto-flow: column; grid-auto-columns: 82%; gap: var(--space-4); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--space-4); padding: var(--space-2) var(--space-4) var(--space-3); scrollbar-width: none; }
+.scroller__track::-webkit-scrollbar { display: none; }
+.scroller__track > * { scroll-snap-align: start; min-width: 0; }
+.scroller__track:focus-visible { outline: 3px solid var(--ember); outline-offset: -3px; }
+.scroller__buttons { display: flex; justify-content: flex-end; gap: var(--space-2); padding: 0 var(--space-4); }
+.round-btn { width: 44px; height: 44px; border-radius: 50%; border: var(--edge); background: var(--card); color: var(--ink); font: 700 1.5rem/1 var(--font-head); cursor: pointer; box-shadow: 0 3px 0 var(--ink); }
+.round-btn:active { transform: translateY(3px); box-shadow: none; }
+.round-btn:focus-visible { outline: 3px solid var(--ember); outline-offset: 2px; }
+
+/* ---------- Direction C: swipe the street ---------- */
+.c-hero { background: linear-gradient(var(--sky-top), var(--sky-low) 70%, var(--paper)); padding-bottom: var(--space-3); }
+.c-hero__words { padding: var(--space-4) var(--space-4) var(--space-2); }
+.place { position: relative; border: var(--edge); border-radius: var(--radius-lg); overflow: hidden; background: linear-gradient(var(--sky-mid), var(--sky-low)); display: grid; grid-template-rows: 170px 48px auto; justify-items: center; }
+.place__cloud { position: absolute; top: 14px; right: 12px; width: 70px; }
+.place__tree { position: absolute; left: -10px; top: 60px; height: 130px; }
+.place__art { display: grid; place-items: end center; width: 100%; padding: 0 var(--space-4); z-index: 1; }
+.place__house { height: 150px; width: auto; display: block; }
+.place__road { position: relative; width: 100%; background: #8e99a6; border-top: 8px solid #f4f6f8; z-index: 2; }
+.place__road::after { content: ""; position: absolute; left: 0; right: 0; top: 20px; border-top: 4px dashed #fff; }
+.place__leo { position: absolute; right: 12px; bottom: 6px; height: 74px; }
+/* The sign sits under the road on a white strip, so it never covers the road or Leo. */
+.place__sign { position: relative; z-index: 3; margin: var(--space-3) 0; font-size: var(--step-1); padding: var(--space-2) var(--space-4); }
+.place::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: 218px; background: var(--card); border-top: var(--edge); z-index: 0; }
+.art-mountain { width: 210px; height: 140px; display: block; }
+.art-workshop { width: 160px; }
+.art-workshop__roof { height: 40px; margin: 0 -10px -2px; background: linear-gradient(var(--ink), var(--ink)) bottom / 100% 2.5px no-repeat, var(--ck); clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+.art-workshop__wall { height: 104px; background: #fdf0c9; border: var(--edge); border-bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2); padding: var(--space-2); align-items: end; }
+.art-workshop__window { display: flex; gap: 4px; align-items: end; justify-content: center; background: #cfe9f9; border: var(--edge); border-radius: 8px; padding: 4px; height: 70px; min-width: 0; overflow: hidden; }
+.art-workshop__window img { height: 58px; min-width: 0; object-fit: contain; mix-blend-mode: multiply; }
+.art-workshop__door { width: 34px; height: 54px; background: var(--ck); border: var(--edge); border-bottom: 0; border-radius: 17px 17px 0 0; }
+
+/* ---------- Direction D: three doors ---------- */
+/* Thinner on the narrowest phones, so all three doors still fit in the first screen. */
+.d-banner { height: clamp(80px, 30cqi, 120px); overflow: hidden; border-bottom: var(--edge); background: var(--sky-low); }
+/* The street picture is 4:3; showing its lower band keeps the houses, the road and Leo in a thin strip. */
+.d-banner img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 78%; display: block; }
+.d-hero__words { padding: var(--space-4) var(--space-4) var(--space-3); }
+.doors { list-style: none; margin: 0; padding: 0 var(--space-4); display: grid; gap: var(--space-3); }
+.door { --lip: var(--ink); display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); min-height: 80px; padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2); background: var(--card); color: var(--ink); text-decoration: none; border: var(--edge); border-radius: var(--radius-lg); box-shadow: 0 var(--lip-size) 0 var(--lip); transition: transform var(--dur-quick); }
+.door:active { transform: translateY(var(--lip-size)); box-shadow: none; }
+.door:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
+.door__thumb { width: 64px; height: 64px; border-radius: var(--radius-md); border: var(--edge); display: grid; place-items: center; overflow: hidden; }
+.door__thumb img { max-width: 90%; max-height: 90%; }
+.door--mh .door__thumb { background: var(--mh); }
+.door--cn .door__thumb { background: var(--cn); }
+.door--cn .door__thumb img { max-width: 100%; max-height: 100%; }
+.door--ck .door__thumb { background: #eef1f5; }
+.door--ck .door__thumb img { mix-blend-mode: multiply; }
+.door__words b { display: block; font: 700 var(--step-1)/var(--leading-tight) var(--font-head); }
+.door__words span { display: block; color: var(--ink-soft); font-size: var(--step--1); }
+.door__go { font: 700 2rem/1 var(--font-head); color: var(--ink-soft); }
+
+/* ---------- The shared sections, shorter on a phone ---------- */
+.hw-theme { padding: var(--space-6) var(--space-4) 0; max-width: var(--page-max); margin: 0 auto; }
+.hw-theme > h2 { font-size: var(--step-2); margin: 0 0 var(--space-3); }
+.hw-theme > .hw-lead { margin-bottom: var(--space-3); }
+.hw-tiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+/* A fixed picture height on a phone, so every tile's picture is the same and none runs tall. */
+.tile__art { aspect-ratio: auto; height: 170px; padding: var(--space-3); }
+.tile__body { padding: var(--space-4); gap: var(--space-2); }
+.tile__art .art-phone { height: 150px; width: auto; max-width: 100%; border: 4px solid var(--ink); border-radius: 18px; object-fit: cover; object-position: top; background: #fff; }
+.tile--mh .tile__art { background: linear-gradient(var(--sky-top), var(--sky-low)); }
+/* Cornice's tile: a light moss tint, not the full moss band, so the screenshot carries the color. */
+.tile--cn .tile__art { background: #e9ecd9; }
+.art-pair { display: flex !important; gap: var(--space-4); align-items: center; justify-content: center; }
+.art-icon { width: 64px; border-radius: 16px; border: var(--edge); }
+.art-print { background: #eef1f5 !important; }
+.tile__art.art-print img { max-height: 140px; mix-blend-mode: multiply; }
+.art-sheet { background: #fffdf7; border: var(--edge); border-radius: 6px; padding: var(--space-3); width: 72%; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); font: 700 var(--step--1)/1 var(--font-head); white-space: nowrap; color: var(--ink); transform: rotate(-3deg); box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.2); }
+.art-sheet b { grid-column: 1 / -1; }
+.soon { color: var(--ink); white-space: nowrap; }
+.hw-clickers { margin: 0 calc(-1 * var(--space-4)); }
+.hw-clickers .tile__body h3 { font-size: var(--step-1); }
+.hw-make-note { margin-top: var(--space-2); }
+
+.hw-promises { padding: var(--space-6) var(--space-4) 0; max-width: var(--page-max); margin: 0 auto; }
+.hw-promises h2 { font-size: var(--step-2); margin: 0 0 var(--space-3); }
+.hw-promises ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-2); }
+
+.hw-foot { display: flex; flex-direction: column; align-items: start; gap: var(--space-4); margin-top: var(--space-7); padding: var(--space-6) var(--space-4); background: var(--band); border-top: 1px solid var(--line); }
+.hw-foot h2 { font-size: var(--step-2); margin: 0 0 var(--space-2); }
+.hw-foot p { margin: 0; }
+.hw-foot__mark { font-size: var(--step-2); }
+
+/* ---------- Wider than a phone ---------- */
+@container (min-width: 761px) {
+  .hw-top { padding: var(--space-3) var(--space-6); }
+  .hw-top__theme { display: inline-flex !important; }
+  h1 { font-size: var(--step-4); }
+  .hw-lead { font-size: var(--step-1); }
+
+  /* The scroller turns into a plain row: no snapping, no buttons. */
+  .scroller__track { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); overflow: visible; padding: var(--space-2) var(--space-6) var(--space-3); }
+  .scroller__buttons { display: none; }
+
+  .c-hero__words { padding: var(--space-7) var(--space-6) var(--space-4); max-width: var(--page-max); margin: 0 auto; }
+  .c-street .scroller__track { max-width: var(--page-max); margin: 0 auto; }
+  .place { grid-template-rows: 220px 48px auto; }
+  .place::after { top: 268px; }
+  .place__house { height: 190px; }
+  .art-mountain { width: 260px; height: 175px; }
+  .art-workshop { width: 190px; }
+
+  .d-banner { height: 260px; }
+  .d-banner img { object-position: 30% 70%; }
+  .d-hero__words, .doors { max-width: var(--page-max); margin-left: auto; margin-right: auto; }
+  .d-hero__words { padding: var(--space-7) var(--space-6) var(--space-4); }
+  .doors { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 var(--space-6); }
+
+  .hw-theme { padding: var(--space-8) var(--space-6) 0; }
+  .hw-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+  .tile__art { height: 260px; padding: var(--space-5); }
+  .tile__art .art-phone { height: 230px; }
+  .tile--wide { display: grid; grid-template-columns: 1.1fr 1fr; }
+  .tile--wide .tile__art { height: auto; min-height: 300px; border-bottom: 0; border-right: var(--edge); }
+  .art-icon { width: 110px; border-radius: 26px; }
+  .hw-clickers { margin: 0 calc(-1 * var(--space-6)); --cols: 4; }
+  .tile__art.art-print img { max-height: 200px; }
+  .hw-promises { padding: var(--space-8) var(--space-6) 0; }
+  .hw-promises ul { grid-template-columns: repeat(3, 1fr); gap: var(--space-5); padding: 0; list-style: none; }
+  .hw-foot { flex-direction: row; justify-content: space-between; align-items: end; padding: var(--space-7) var(--space-6); }
+}
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* The small links under a tile get a 44 px tall box without looking bigger. */
+.tile__links a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+
+/* The narrowest phones (320 px): smaller door pictures and tighter words, so the third door stays in the first screen. */
+@container (max-width: 360px) {
+  .door { grid-template-columns: 52px minmax(0, 1fr) auto; min-height: 68px; }
+  .door__thumb { width: 52px; height: 52px; }
+  .d-hero__words { padding-top: var(--space-3); padding-bottom: var(--space-2); }
+  .doors { gap: var(--space-2); }
+}
