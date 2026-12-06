@@ -55,10 +55,27 @@ The picture is a real `<img>` with its own `alt`, so its phone has no `role="img
 The fonts are served from the site, never from Google:
 
 - `fonts/andika-400.woff2` and `fonts/andika-700.woff2` are Andika, the typeface of Times Tables Games, copied from the `fonts/` folder of the times-tables-games repository, with its license in `fonts/OFL-Andika.txt`. The worksheets screen uses it (Math Hound's screen did too while it was a drawing). A browser fetches a weight only when the page uses it, so today only the bold one loads.
+- `fonts/atkinson-hyperlegible-400.woff2` and `fonts/atkinson-hyperlegible-700.woff2` are Atkinson Hyperlegible, Math Hound's UI face, copied from the times-tables-games repository, with its license in `fonts/OFL-AtkinsonHyperlegible.txt`. It is the body face of the redesign's design system (see below); the live pages do not use it yet.
 - Flip Wits' rounded numerals use the site's Fredoka. The design drew them in a heavier rounded face (Nunito), but the site serves only Fredoka 600, so the drawing is set at 600 to avoid a faked bold.
 - The small screen text uses the page's system sans.
 
 Three phones sit in a row on a wide screen. At 1020 pixels and narrower they stack one per row, each held to a 480 pixel column.
+
+## The redesign's design system
+
+The site is being redesigned as the home of a family brand. `PROJECTPLAN.md` is the plan. Its first step is a design system for the new pages:
+
+- `tokens.css` holds every color, type role, size, space, radius, and duration, taken from Math Hound's 2.1 look on warm paper with the logo's ember as the accent.
+- `components.css` builds four parts from those tokens: the press button, the sign board, the product tile, and the paper card.
+- `DESIGN.md` documents the tokens and each component, with its states and accessibility notes.
+
+The redesigned pages will use these files. The live `index.html` and `404.html` do not load them yet; they still use `style.css`.
+
+The tests check the contrast of every text pair in `tokens.css` and that fonts come only from the site's `fonts/` folder:
+
+```
+node --test tests/*.test.js
+```
 
 ## Changing the stylesheet
 

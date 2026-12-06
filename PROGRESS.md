@@ -2,6 +2,53 @@
 
 A dated log of the work, newest first.
 
+## 2026-12-06, Redesign step 1: the design system
+
+Committed to branch `redesign-1-design-system` (commit 127387e) and opened as pull request #3. Not merged. The live pages are unchanged.
+
+### Changes
+
+- `PROJECTPLAN.md`: the plan for a redesign. The goal is to turn the page of three app cards into the home of a small family brand, wholesome things to do together at the table and outside. It carries Math Hound's 2.1 street art (the houses, Leo, the sky, the sign boards) in place of the old screenshot, brings in Cornice as the brand's outdoor app, and sells the 3D-printed Math Hound clickers on Etsy. The site stays plain HTML and CSS on GitHub Pages with no build step and no outside requests from its own pages.
+- The plan's design-system audit found three products with three looks and one shared thread, the ember orange (the site's ampersand and Cornice's accent). The site had about 25 raw hex values outside its custom properties, 20 font sizes, and 10 radii, in a cool slate and navy. It proposed one token file, three type roles (Fredoka, Andika, Atkinson Hyperlegible; Inter goes), and four components.
+- The plan's critique of today's page found it clean and accessible but reading as a software company's page. The high findings: the hero's main button is "Email support", Math Hound's phone shows the old Ruby screen, and only one shape of product fits (an app in a phone), with nowhere for a map or a toy. The logo, the promises, no outside requests, focus rings, reduced motion, and the contrast stay.
+- `tokens.css`: every color, type role, size, space, radius, and duration for the new pages. Math Hound's ink and flat palette on Cornice's warm paper, with the logo's ember as the accent, one color, lip, and text color per product, and `@font-face` rules for the five font files.
+- `components.css`: the press button, sign board, product tile, and paper card, built only from the tokens.
+- `DESIGN.md`: the tokens and the four components, each with its states (default, hover, focus, active, forced colors) and keyboard and screen reader notes.
+- `tests/tokens.test.js`: checks the contrast of every text pair (7 to 1 for body text, 4.5 for button labels and links, 3 for display text and control edges), that fonts come only from `fonts/`, and that Less motion stops every duration.
+- `fonts/`: Atkinson Hyperlegible 400 and 700 and its license, copied from times-tables-games.
+- `tasks/todo.md`: the redesign's to-do list.
+- `README.md`: a section on the design system, and Atkinson Hyperlegible in the fonts list.
+
+### Decisions
+
+- D1: sell the clickers on Etsy, with product pages on this site linking to the listings (the owner, 2026-12-06).
+- D2: products only, with no written activity ideas (the owner, 2026-12-06).
+- D3: Cornice is named "Cornice: 3D Ski Maps", with resorts named only in the description and the unofficial line kept (the owner, 2026-12-06).
+- D4: Math Hound and the printable worksheets stay. Flip Wits leaves the company page; its own site is not touched (the owner, 2026-12-06).
+- The live `index.html` and `404.html` do not load the new files yet. They switch over when the pages are rebuilt in step 4.
+- `PROJECTPLAN.md` and `DESIGN.md` will be public on hearthandwit.com once merged, as `README.md` and `PROGRESS.md` are.
+
+### Files touched
+
+- Added: `PROJECTPLAN.md`, `DESIGN.md`, `tokens.css`, `components.css`, `tests/tokens.test.js`, `tasks/todo.md`, `fonts/atkinson-hyperlegible-400.woff2`, `fonts/atkinson-hyperlegible-700.woff2`, `fonts/OFL-AtkinsonHyperlegible.txt`.
+- Changed: `README.md`, `PROGRESS.md`.
+
+### Checks
+
+- `node --test tests/*.test.js`: 25 tests pass.
+- A swatch page of the tokens and components rendered in headless Chromium at 1280 and 390 wide: all five fonts load from the site, no horizontal overflow, no console errors.
+
+### Also on 2026-12-06
+
+- cornice.hearthandwit.com went live: the owner added a CNAME to Railway at Squarespace. This repository has no page or redirect at that name; the planned `/cornice/` page will link to it.
+
+### Next steps
+
+- Step 2: `tools/site-art.js` in times-tables-games, to write Math Hound's art as SVG files into this repo, and retake Math Hound's picture from a 2.1 build.
+- Step 3: two clickable prototypes (the street scene and warm paper tiles), then a critique, for the owner to choose.
+- Before the Etsy listings: the owner decides D5 (whether the clickers are children's products under US law) and D6 (prices, colors, and who prints and ships).
+- Real photos of printed clickers, not only the mock-ups, before the product tiles.
+
 ## 2026-11-06, Each app as a phone
 
 Pushed to `main` on 2026-11-06 on the user's go-ahead, after they saw screenshots of a local preview.
