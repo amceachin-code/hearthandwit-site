@@ -186,3 +186,12 @@ test("tools/check-links.sh reads every page", () => {
   const script = read("tools/check-links.sh");
   for (const name of Object.keys(PAGES)) assert.ok(script.includes(name), "check-links.sh misses " + name);
 });
+
+test("an email address may break anywhere, so 200% text on a phone never scrolls sideways (step 6.2)", () => {
+  assert.match(PAGE_CSS, /a\[href\^="mailto:"\] \{ overflow-wrap: anywhere; \}/);
+});
+
+test("no grid column has a fixed rem minimum, which grows past a phone's width at 200% text (step 6.2)", () => {
+  // A rem minimum must be capped by the container, as minmax(min(100%, 14rem), 1fr) is.
+  assert.doesNotMatch(PAGE_CSS, /minmax\(\d+(?:\.\d+)?rem/);
+});

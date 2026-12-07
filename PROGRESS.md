@@ -2,6 +2,40 @@
 
 A dated log of the work, newest first.
 
+## 2026-12-06, Redesign step 6.2: contrast, forced colors, reduced motion, 200% text
+
+Branch `redesign-6-2-checks`. Checked all five pages (`/`, `/math-hound/`, `/clickers/`, `/support/`, `404.html`) in headless Chromium with a script that is not in the repository (it uses the machine's cached Playwright).
+
+### Results
+
+| Check | How | Result |
+|---|---|---|
+| Contrast | Every visible text run's color against the first solid ground behind it; 4.5:1, or 3:1 for large text | 218 text runs, none below the bar. The one line on a gradient (the Math Hound page's App Store line, `--ink-soft` on the sky) was worked out by hand: 5.54:1 at the top of the sky, 7.18:1 at the bottom |
+| Forced colors | `forced-colors: active`; every link and button keeps text and does not match its ground; screenshots looked at | Passes on every page. Doors, tiles, and buttons get real borders from `components.css`'s forced-colors rules |
+| Reduced motion | `prefers-reduced-motion: reduce`; any transition or animation longer than 0 s, and smooth scrolling | Nothing moves, and scrolling to an anchor jumps |
+| 200% text | The root font size doubled at 390 and 1280 px; sideways overflow, and text cut off inside its box | Passed at 1280. At 390 every page scrolled sideways: the email address is one long word, and the Math Hound page's house cards had a 14rem column minimum (448 px at 200%). Both fixed, then every page passed |
+
+### Changes
+
+- `style.css` (now `?v=10` on all five pages): `a[href^="mailto:"]` may break anywhere, the footer's text column may shrink, and the house cards' column minimum is capped at the container's width (`minmax(min(100%, 14rem), 1fr)`).
+- `tests/home.test.js`: two tests, one for the email rule and one that refuses a grid column with a bare rem minimum. 62 tests pass.
+
+### Not checked
+
+- axe-core is not installed; downloading it needs the owner's OK (the plan says so).
+- Real devices: VoiceOver, Larger Text, and Safari on the iPad and iPhone are step 6.1, on the owner's devices.
+
+### Files touched
+
+`style.css`, the five pages (the `?v=` tag only), `tests/home.test.js`, `PROJECTPLAN.md`, `README.md`, `PROGRESS.md`.
+
+### Next steps
+
+- 6.1 Safari on the owner's iPad and iPhone, with VoiceOver and Larger Text.
+- 6.4 Scan the printed QR codes.
+- Step 5 (Etsy) after D5 and D6.
+- 7.3 when Math Hound 2.0 is in the App Store.
+
 ## 2026-12-06, Redesign step 4.5: the support page
 
 Merged as pull request #11 (commit 5267442, merge commit b022f1b). It is live at https://hearthandwit.com/support/.

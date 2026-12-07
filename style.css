@@ -152,7 +152,7 @@ html { scroll-padding-top: var(--space-8); } /* an anchor lands below the sticky
 
 /* The three houses, as cards topped with each house's roof color (the street above already shows the houses
  * themselves): one column on a phone, three across when there is room. */
-.houses { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.houses { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
 /* The houses and the walk share one card: white, a hairline, round corners, a soft shadow. */
 .houses li, .walk { padding: var(--space-5); background: var(--card); border: var(--hairline); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
 .houses li { border-top: var(--space-2) solid var(--house-roof); }
@@ -216,3 +216,10 @@ html { scroll-padding-top: var(--space-8); } /* an anchor lands below the sticky
 .help--ck { --help-color: var(--ck); }
 /* The nav marks the page you are on. */
 .top nav a[aria-current="page"] { background: var(--band); }
+
+/* ---------- Long addresses (step 6.2) ----------
+ * An email address is one long word. At 200% text on a phone it ran past the screen's edge and made the page
+ * scroll sideways, so it may break anywhere, and the footer's text column may shrink below its content's width.
+ */
+a[href^="mailto:"] { overflow-wrap: anywhere; }
+.foot__inner > div { min-width: 0; }
