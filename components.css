@@ -9,8 +9,17 @@
  */
 
 /* ---------- Base: the few element rules every page shares ---------- */
-body { margin: 0; background: var(--paper); color: var(--ink); font: var(--step-0)/var(--leading-body) var(--font-body); }
-h1, h2, h3 { font-family: var(--font-head); font-weight: 700; line-height: var(--leading-tight); letter-spacing: var(--tracking-head); margin: 0 0 var(--space-3); }
+/* Larger Text (step 6.1). On an iPhone or iPad, Safari sizes -apple-system-body from the device's text size setting,
+ * so taking the root size from it makes every rem on the site follow that setting. Only where touch callouts exist
+ * (iOS and iPadOS): on a Mac the same keyword is a fixed 13 px, smaller than the site's 16. */
+@supports (font: -apple-system-body) and (-webkit-touch-callout: none) { html { font: -apple-system-body; } }
+/* A word longer than its line breaks rather than running past a card's edge (the largest text sizes), and the body is
+ * the container the page layout measures in rem (style.css), so columns give way as the text grows. */
+body { margin: 0; background: var(--paper); color: var(--ink); font: var(--step-0)/var(--leading-body) var(--font-body);
+  overflow-wrap: break-word; container: page / inline-size; }
+/* A heading's word may break anywhere when it is wider than the line. Several headings are flex boxes (an icon beside
+ * the name), and break-word alone cannot shrink a flex item's text, so at the largest text sizes it ran past the card. */
+h1, h2, h3 { overflow-wrap: anywhere; font-family: var(--font-head); font-weight: 700; line-height: var(--leading-tight); letter-spacing: var(--tracking-head); margin: 0 0 var(--space-3); }
 h1 { font-size: var(--step-4); }
 h2 { font-size: var(--step-3); }
 h3 { font-size: var(--step-2); }
@@ -32,6 +41,7 @@ a:hover { text-decoration-thickness: 2px; }
   --press-bg: var(--brand); --press-deep: var(--brand-deep); --press-on: var(--on-brand);
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
   min-height: 48px; padding: var(--space-2) var(--space-5);
+  overflow-wrap: anywhere; /* a flex box: its text may only shrink to fit if a word can break (largest text sizes) */
   font: 600 var(--step-0)/1.2 var(--font-body); text-decoration: none;
   color: var(--press-on); background: var(--press-bg);
   border: 1.5px solid transparent; border-radius: var(--radius-pill);

@@ -195,3 +195,13 @@ test("no grid column has a fixed rem minimum, which grows past a phone's width a
   // A rem minimum must be capped by the container, as minmax(min(100%, 14rem), 1fr) is.
   assert.doesNotMatch(PAGE_CSS, /minmax\(\d+(?:\.\d+)?rem/);
 });
+
+// ---------- Larger Text (step 6.1) ----------
+// The base-style and token parts are in components.test.js and tokens.test.js.
+
+test("breakpoints are container queries in rem, so they move with the text size; no layout media query in px (step 6.1)", () => {
+  // A px media query ignores Larger Text, so a big size kept four narrow columns and words spilled out of them.
+  assert.doesNotMatch(PAGE_CSS, /@media \((?:min|max)-width/);
+  for (const q of PAGE_CSS.match(/@container [^{]+/g) || []) assert.match(q, /^@container page \(min-width: [\d.]+rem\) $/, q);
+  assert.doesNotMatch(PAGE_CSS, /hyphens: auto/); // hyphens split words at the default size too ("togeth-er")
+});

@@ -2,6 +2,40 @@
 
 A dated log of the work, newest first.
 
+## 2026-12-06, Redesign step 6.1, part one: Larger Text
+
+Branch `redesign-6-1-larger-text`, waiting on review. In Safari on a simulated iPad (iOS 27) the live site looked right, but the device's Larger Text setting did not change it at all: at the largest size Safari's own toolbar grew and the page stayed the same. A website follows that setting only if it asks to, and the site did not.
+
+### Changes
+
+- `components.css`: on iOS and iPadOS only, `html` takes its font from `-apple-system-body`, so the root size, and every rem, follows Larger Text (17 px at the default setting, 53 px at the largest). Limited by `-webkit-touch-callout`, because on a Mac the keyword is a fixed 13 px. The body is the layout's container (`container: page / inline-size`) and lets an overlong word break; headings and buttons, which are flex boxes, may break a word anywhere.
+- `style.css`: the nine px media queries are now rem container queries on the body (the old width over 16), because a px media query ignores the text size and kept four narrow columns at large sizes. One-column grids say `minmax(0, 1fr)`; the Math Hound hero holds its parts to the column; the header wraps and stays pinned only while it fits (22rem). The worksheet drawing uses a fixed `--art-label` size, as a picture.
+- `tokens.css`: `--radius-pill` is 1.5em instead of 999px, so a button that wraps is a rounded box, not an oval. New: `--art-label` and `--art-sheet` (the drawn worksheet's text and width, fixed in px as a picture) and `--header-room` (4rem, the room a jumped-to section leaves for the pinned header, growing with the text).
+- Version tags: `tokens.css?v=2`, `components.css?v=4`, `style.css?v=11` on all five pages.
+- Tests: one in `tests/home.test.js` (rem container queries, no hyphens), two in `tests/components.test.js` (the iOS-only rule, the body container and word breaks), one in `tests/tokens.test.js` (button corners in em, the picture sizes, the header room) (66 pass).
+
+### Results
+
+| Check | How | Result |
+|---|---|---|
+| Layout at Apple's sizes | Headless Chromium with the root at 17, 23 and 53 px, on 390x844, 820x1180 and 1180x820, all five pages; sideways scroll and text spilling out of its box | 15 failing page views before (all at 53 px), none after |
+| Larger Text in Safari | iPhone 17 Simulator (iOS 27), the branch served locally, at the default and the largest accessibility size | The page follows the setting; at the largest size the header wraps and unpins, and nothing runs off the screen |
+| Default size | Same Simulator | Text is about 6% larger than before (17 px root, not 16); the hero line wraps to two lines on a phone |
+
+A first try also set `hyphens: auto`; at the default size it split "togeth-er" and "stu-dio", so it was removed and a test keeps it out.
+
+### Not checked
+
+VoiceOver (the Simulator has none) and Safari's aA page zoom, both on the owner's iPad and iPhone. At the largest size some long words break mid-word ("Printabl / e"), and headings are very large; nothing is cut off.
+
+### Files touched
+
+`components.css`, `style.css`, `tokens.css`, the five pages, `tests/home.test.js`, `tests/components.test.js`, `tests/tokens.test.js`, `DESIGN.md`, `README.md`, `PROJECTPLAN.md`, `PROGRESS.md`, `tasks/todo.md`.
+
+### Next steps
+
+The owner's walk of step 6.1 on real devices with VoiceOver and page zoom; then the log here.
+
 ## 2026-12-06, Redesign step 6.2: contrast, forced colors, reduced motion, 200% text
 
 Branch `redesign-6-2-checks`, merged as PR #12 (merge commit 60b32c1) and live; all five live pages load `style.css?v=10`. Checked all five pages (`/`, `/math-hound/`, `/clickers/`, `/support/`, `404.html`) in headless Chromium with a script that is not in the repository (it uses the machine's cached Playwright).

@@ -90,6 +90,10 @@
   --leading-body: 1.6;
   --leading-tight: 1.15;
   --tracking-head: -0.02em;                     /* Bricolage sets wide at large sizes; headings pull in a little */
+  /* Outside the scale, in px on purpose: words drawn inside a picture (the worksheet) are part of the picture and do
+   * not grow with Larger Text. */
+  --art-label: 14px;
+  --art-sheet: 240px;        /* the drawn worksheet's width, a picture too */
 
   /* ---- Space: one scale, 4 px based ---- */
   --space-1: 4px;
@@ -103,12 +107,13 @@
   --space-9: 96px;
   --measure: 62ch;           /* the longest line of running text */
   --page-max: 1120px;        /* the widest the content column gets */
+  --header-room: 4rem;       /* room an anchor leaves for the pinned header; in rem, so it grows as the header does */
 
   /* ---- Shape ---- */
   --radius-sm: 8px;          /* tags, small chips, icons beside a name */
   --radius-md: 12px;         /* pictures inside a card */
   --radius-lg: 16px;         /* cards, doors, tiles */
-  --radius-pill: 999px;      /* buttons */
+  --radius-pill: 1.5em;      /* buttons: round ends on one line; a rounded box, not an oval, when large text wraps it */
   --hairline: 1px solid var(--line);   /* the edge of a card or tile, and the line under a picture */
   --shadow-card: 0 1px 2px rgba(23, 32, 43, 0.06), 0 8px 24px rgba(23, 32, 43, 0.08);
   --lift: -2px;              /* how far a door lifts on hover */

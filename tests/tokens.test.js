@@ -160,3 +160,10 @@ test("Less motion takes every duration to nothing, and the hover lift too", () =
   assert.match(reduced, /--lift:\s*0px/);
 });
 
+test("a wrapped button is a rounded box, not an oval, and drawn words stay picture-sized (step 6.1)", () => {
+  // In em, the corners stay round-ended on one line and stop short of an oval when Larger Text wraps the words.
+  assert.match(CSS, /--radius-pill: 1\.5em;/);
+  assert.match(CSS, /--art-label: \d+px;/);
+  assert.match(CSS, /--header-room: [\d.]+rem;/);
+});
+

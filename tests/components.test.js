@@ -67,3 +67,19 @@ test("buttons and doors are at least 44 px tall", () => {
   assert.ok(min(".door") >= 44);
   assert.ok(min(".tile__links a") >= 44);
 });
+
+test("on iPhone and iPad the root size follows the device's Larger Text setting, and never on a Mac (step 6.1)", () => {
+  // -apple-system-body is 13 px on a Mac, so the rule must be limited to iOS, which alone has touch callouts.
+  assert.match(CSS, /@supports \(font: -apple-system-body\) and \(-webkit-touch-callout: none\) \{ html \{ font: -apple-system-body; \} \}/);
+  assert.doesNotMatch(CSS.replace(/@supports[^{]*\{ html \{ font: -apple-system-body; \} \}/, ""), /-apple-system-body/);
+});
+
+test("the body is the rem container the page layout measures, and long words may break (step 6.1)", () => {
+  assert.match(CSS, /body \{[^}]*container: page \/ inline-size;/);
+  assert.match(CSS, /body \{[^}]*overflow-wrap: break-word;/);
+  // Headings and buttons are flex boxes; their text can only shrink to fit if a word may break anywhere.
+  assert.match(CSS, /h1, h2, h3 \{ overflow-wrap: anywhere;/);
+  assert.match(CSS, /\.press \{[^}]*overflow-wrap: anywhere;/);
+  assert.doesNotMatch(CSS, /hyphens: auto/);
+});
+

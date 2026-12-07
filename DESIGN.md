@@ -62,7 +62,7 @@ All nine font files are in `fonts/`, each family with its license: `OFL-Bricolag
 ### Space, shape, motion
 
 - Space: `--space-1` to `--space-9` (4, 8, 12, 16, 24, 32, 48, 64, 96 px). Content is at most `--page-max` (1120 px) wide.
-- Radius: `--radius-sm` 8 (icons beside a name), `--radius-md` 12 (pictures inside a card), `--radius-lg` 16 (cards, doors, tiles), `--radius-pill` (buttons).
+- Radius: `--radius-sm` 8 (icons beside a name), `--radius-md` 12 (pictures inside a card), `--radius-lg` 16 (cards, doors, tiles), `--radius-pill` 1.5em (buttons: round ends on one line, a rounded box when Larger Text wraps the words).
 - Edge: `--hairline`, 1 px of `--line`, on cards and tiles, with `--shadow-card` under them. Math Hound's `--mh-edge` (2.5 px of ink), `--mh-lip-size` (4 px), and `--mh-radius` (22 px) are for its sign board only.
 - Focus: `--focus-ring`, a paper gap then an ink ring, so it shows on every ground including the product colors.
 - Motion: `--dur-quick` 120 ms (a button's color, a door's lift) and `--lift` (-2 px). With Less motion both are 0, so nothing moves.
@@ -204,3 +204,7 @@ The tile itself is not a link and has no hover state, so its button and small li
 - Math Hound's tokens (`--mh-*`) only on Math Hound's own pictures and pages.
 - No outside requests: fonts, art, and scripts come from this site. A link to Etsy, the App Store, or TestFlight is a plain link and loads nothing until pressed.
 - Every page keeps a skip link first in the Tab order, one `main`, and headings in order.
+
+## Larger Text (step 6.1)
+
+On an iPhone or iPad the root size comes from the device's Larger Text setting (`font: -apple-system-body` on `html`, only where `-webkit-touch-callout` exists, because the same keyword is a fixed 13 px on a Mac). Every rem follows it: 17 px at the default setting, up to 53 px at the largest accessibility size. So the layout never measures in px: breakpoints are container queries on the body in rem (`@container page (min-width: 47.5rem)`), a one-column grid says `minmax(0, 1fr)` so its track cannot outgrow the page, a long word may break (`overflow-wrap`), and a button's corners are in em. Words drawn inside a picture (the worksheet) use `--art-label`, a fixed 14 px, because they are part of the picture.
