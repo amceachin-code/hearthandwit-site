@@ -1,8 +1,8 @@
 # hearthandwit-site
 
-The home page of Hearth & Wit, served by GitHub Pages at https://hearthandwit.com, and a page for Math Hound at https://hearthandwit.com/math-hound/. Plain HTML, three stylesheets (`tokens.css`, `components.css`, `style.css`), and a few font files, with no build step and no outside requests.
+The home page of Hearth & Wit, served by GitHub Pages at https://hearthandwit.com, a page for Math Hound at https://hearthandwit.com/math-hound/, and a page for the clickers at https://hearthandwit.com/clickers/. Plain HTML, three stylesheets (`tokens.css`, `components.css`, `style.css`), and a few font files, with no build step and no outside requests.
 
-The page is the home of a family brand: the headline "Things to do together", two doors to two themes (Learn together, Make and hold), a short tile for each product, the owner's promises, and the support address. It also serves as the App Store support and marketing page. See "The home page" and "The Math Hound page" below.
+The page is the home of a family brand: the headline "Things to do together", two doors to two themes (Learn together, Make and hold), a short tile for each product, the owner's promises, and the support address. It also serves as the App Store support and marketing page. See "The home page", "The Math Hound page", and "The clickers page" below.
 
 The products themselves live in their own repositories and subdomains:
 
@@ -32,7 +32,7 @@ Step 4.1 of the redesign (pull request #7, 2026-12-06) rebuilt `index.html` on t
 - A sticky header with the logo and name and links to the two themes and Support. On a phone only Support shows, since the doors lead to the themes.
 - The headline, "Things to do together", then a lead that opens with "Games for the table, sheets to print, clickers to hold." (the page description opens with the same line), then two doors. Each door is a white card whose picture panel is in that product's own look (Leo for Math Hound, a clicker render for the clickers). The whole card links to its theme.
 - Learn together (`#learn`): a tile for Math Hound, with its 2.1 home screen (`art/math-hound/home-phone.png`), "Play on the website", and a quiet "More about Math Hound" button that opens `/math-hound/`, and a tile for the printable worksheets, with a drawn sheet of the 4 times table.
-- Make and hold (`#make`): four clicker tiles (Leo's House, Leo's Walk, Collar Tag, Up and Away), "Opening on Etsy soon", and a note that the pictures are renders of the print models. On a phone the row scrolls sideways; it is a labeled region that takes focus, so the arrow keys scroll it too.
+- Make and hold (`#make`): four clicker tiles (Leo's House, Leo's Walk, Collar Tag, Up and Away), "Opening on Etsy soon", a "See the clickers" button that opens `/clickers/`, and a note that the pictures are renders of the print models. Since step 4.4 each clicker's name links to its design on `/clickers/` (for example `/clickers/#leos-house`), and the link's target is stretched over the whole tile, so a tap anywhere on the tile opens that design. On a phone the row scrolls sideways; it is a labeled region that takes focus, so the arrow keys scroll it too.
 - How we make things: the owner's promises, word for word as the latest promises section of `PROJECTPLAN.md` records them ("The promises without skiing", D8). They took the place of a separate About section. The owner chose them from three revisions of their own draft:
 
   > We make things to be used with care, a little at a time, alongside someone you like. So there are no ads, no streaks to keep alive, and no buzzing reminders. When you're done, put it down and go have fun.
@@ -48,7 +48,7 @@ The worksheet is a drawing in HTML and CSS (`.sheet` in `style.css`), one elemen
 
 `404.html` moved to the new look in the same pull request, since it loaded `style.css`: a paper card under the same header, linking Math Hound and the worksheets (Cornice's link went with D8).
 
-New pictures for the page are in `apps/`: `math-hound-icon.png` and the four clicker renders `clicker-leos-house.jpg`, `clicker-leos-walk.jpg`, `clicker-collar-tag.jpg`, `clicker-up-and-away.jpg`. The renders stand in until there are photos of real prints. Cornice's two pictures, `apps/cornice-icon.svg` and `apps/cornice-mountain.jpg`, were deleted under D8.
+New pictures for the page are in `apps/`: `math-hound-icon.png` and the four clicker renders `clicker-leos-house.jpg`, `clicker-leos-walk.jpg`, `clicker-collar-tag.jpg`, `clicker-up-and-away.jpg`. The clickers page uses the same four renders. They stand in until there are photos of real prints. Cornice's two pictures, `apps/cornice-icon.svg` and `apps/cornice-mountain.jpg`, were deleted under D8.
 
 ## The Math Hound page
 
@@ -57,11 +57,25 @@ Step 4.2 of the redesign (pull request #9, 2026-12-06) added `math-hound/index.h
 - Math Hound's own look, with its sky, the name on its sign board on posts, and the 2.1 street (`art/math-hound/street.png`). The H1 is the name alone, and the tagline is a paragraph on the same board. Under it are "Play on the website" and a line that the iPhone and iPad app is on its way to the App Store. Version 2.0 waits at Apple, so there is no store link yet. Step 7.3 of `PROJECTPLAN.md` swaps the line for an App Store button on release and adds the button to Home's tile.
 - What a child does, with the three sides as cards in their roof colors, and Walk with Leo.
 - What a grown-up sees, with the chart of every fact, the diplomas, misses that are never shown in red, and nothing collected, plus links to the privacy and accessibility pages.
-- Hold it in your hand, a door to the clickers on Home (`/#make`) until step 4.4 gives them a page of their own.
+- Hold it in your hand, a door to the clickers page (`/clickers/`). Until step 4.4 it led to the clickers on Home (`/#make`).
 
 Every claim on the page was checked against the Times Tables Games README and code. If the app changes, the page changes with it.
 
 The page's styles are a section of `style.css`, and the houses and the walk share one card rule. The house pictures in `art/math-hound/` (`house-plus.png`, `house-times.png`, `house-div.png`) are not used, because the street at the top already shows the houses.
+
+## The clickers page
+
+Step 4.4 of the redesign (pull request #10, 2026-12-06) added `clickers/index.html`, served at https://hearthandwit.com/clickers/. It keeps the site's header and footer. From top to bottom:
+
+- The headline, "Math Hound clickers", and a line that the shop opens on Etsy soon.
+- The designs: one tile each for Leo's House (`#leos-house`), Leo's Walk (`#leos-walk`), Collar Tag (`#collar-tag`), and Up and Away (`#up-and-away`). Each tile has its render from `apps/`, a line on what it is, and its keys and size, taken from the print plans in times-tables-games `docs/clicker/`. If a print plan changes, the tile changes with it. The grid shows one, two, or four columns, so no tile is left alone on a row.
+- Each tile's button reads "Coming soon" and opens an email to support with the design in the subject. Hidden words in a `.visually-hidden` span finish the link's name for screen readers ("Coming soon: email us about Leo's House"). Step 5.3 of `PROJECTPLAN.md` swaps the buttons for the Etsy listings.
+- How they're made: designed from the app's drawings, printed in PLA on our own printer, real mechanical keyboard switches, a QR code that leads home, and a line that Etsy shares a buyer's name and address with us only so we can ship. The QR line says each clicker "is designed to carry" the code. Step 6.4 scans a printed code on each design, and only then can the page say "carries".
+- The game they come from, a door to `/math-hound/` with Leo (`art/math-hound/leo.png`).
+
+The page names no price, colors, or age until decisions D5 and D6. Park Path is left out until its keys are ready. The note under the tiles says the pictures are renders and that photos of real prints, prices, and colors come before the shop opens.
+
+The Math Hound page's door and this page's door stand alone in their sections, so they share `.door--solo` in `style.css`.
 
 ### Math Hound's old screenshot
 
@@ -78,10 +92,10 @@ The fonts are served from the site, never from Google. The home page uses only t
 The site is being redesigned as the home of a family brand. `PROJECTPLAN.md` is the plan. Step 1 made a design system for the new pages, and step 4.0 brought it in line with the owner's choice (decision D7, 2026-12-06):
 
 - `tokens.css` holds every color, type role, size, space, radius, and duration. The frame is a quiet studio on warm paper, with the logo's ember as the accent.
-- `components.css` builds the parts from those tokens: flat pill buttons, the doors, the product tile, the paper card, and Math Hound's sign board.
+- `components.css` builds the parts from those tokens: flat pill buttons, the doors, the product tile, the paper card, Math Hound's sign board, and `.visually-hidden` for words that only screen readers read (moved from `style.css` in step 4.4).
 - `DESIGN.md` documents the tokens and each component, with its states and accessibility notes.
 
-Since step 4.1 `index.html` and `404.html` load them, in that order, then `style.css`, and since step 4.2 so does `math-hound/index.html`. `style.css` is layout only: it places the parts on the page and takes every color and space from the tokens.
+Since step 4.1 `index.html` and `404.html` load them, in that order, then `style.css`, since step 4.2 so does `math-hound/index.html`, and since step 4.4 so does `clickers/index.html`. `style.css` is layout only: it places the parts on the page and takes every color and space from the tokens.
 
 Step 4.0 is done (pull request #6). The frame now uses Cornice's Bricolage Grotesque and Figtree, thin lines, soft card shadows, and flat round buttons that turn a deep shade on hover. Fredoka, Andika, the ink edge, the lip, and Math Hound's corners moved to `--mh-*` tokens, and only Math Hound's sign board uses them. The doors stack on a phone and stand side by side when there is room. At the owner's word, the Math Hound door has no line beside Leo. Tiles have a fixed 260 px picture.
 
@@ -90,7 +104,7 @@ The font files are in `fonts/`, served from the site:
 - `fonts/bricolage-grotesque-700.woff2`, with its license in `fonts/OFL-BricolageGrotesque.txt`.
 - `fonts/figtree-400.woff2`, `fonts/figtree-600.woff2`, and `fonts/figtree-700.woff2`, with their license in `fonts/OFL-Figtree.txt`.
 
-Three tests hold the rules. `tests/tokens.test.js` checks the contrast of every text pair, the type roles, the deep shades, the font licenses, and that fonts come only from the site's `fonts/` folder. `tests/components.test.js` checks that the components use no raw colors, that Math Hound's tokens stay on its sign board, that buttons are flat, and that every pressable part is at least 44 px tall. `tests/home.test.js` checks the three pages: every local file they load exists, the old anchors still land, every in-page link has a target, Flip Wits is gone, neither page mentions Cornice or skiing (D8), the promises match the latest "#### The promises" section of `PROJECTPLAN.md` word for word and paragraph for paragraph, all three pages load the same `?v=` tags, `style.css` has no raw colors, there are no inline styles, and each page has one H1 with the skip link first. For the Math Hound page it also checks that the H1 is the name alone, that Home's tile links to it and it links back to the clickers, and that it never has both the "on its way" line and a store link. Run them with Node, no install needed (50 tests pass):
+Three tests hold the rules. `tests/tokens.test.js` checks the contrast of every text pair, the type roles, the deep shades, the font licenses, and that fonts come only from the site's `fonts/` folder. `tests/components.test.js` checks that the components use no raw colors, that Math Hound's tokens stay on its sign board, that buttons are flat, and that every pressable part is at least 44 px tall. `tests/home.test.js` checks the four pages: every local file they load exists, the old anchors still land, every in-page link has a target, Flip Wits is gone, neither page mentions Cornice or skiing (D8), the promises match the latest "#### The promises" section of `PROJECTPLAN.md` word for word and paragraph for paragraph, all four pages load the same `?v=` tags, `style.css` has no raw colors and no comment inside a selector list, there are no inline styles, and each page has one H1 with the skip link first. For the Math Hound page it also checks that the H1 is the name alone, that Home's tile links to it and it links back to the clickers, and that it never has both the "on its way" line and a store link. For the clickers page it checks that there is one tile per design and Home leads to it, that every button is Coming soon and opens an email, that no page loads anything from Etsy, that the page names no price or age, and that each clicker named on Home is a link whose target covers its whole tile. Run them with Node, no install needed (56 tests pass):
 
 ```
 node --test tests/*.test.js
@@ -103,7 +117,7 @@ node --test tests/*.test.js
 - `tree.svg`, `fence.svg`, `cloud.svg`, `flowers.svg`, `bush.svg`, `hills.svg`: drawings from the app's `ios/look/look-art.js`, unchanged but for the SVG namespace.
 - `street.png` (Home on a big iPad held sideways, 2732 by 2048), `home-phone.png` (Home on an iPhone, 696 by 1513, the live picture's size), `leo.png`, and `house-plus.png`, `house-times.png`, `house-div.png` (Leo and each house on a clear background): Home in the app's 2.1 look, rendered in headless Chromium with nothing saved, so the dog is Leo.
 
-The home page uses two of them, `leo.png` on the Learn together door and `home-phone.png` in the Math Hound tile. The Math Hound page uses `street.png` at the top. The three house pictures are not used. times-tables-games' `WORKFLOW.md` asks any pull request that changes the look's houses, Leo, trees, or colors to rerun the tool.
+The home page uses two of them, `leo.png` on the Learn together door and `home-phone.png` in the Math Hound tile. The Math Hound page uses `street.png` at the top, and the clickers page uses `leo.png` on its door to the Math Hound page. The three house pictures are not used. times-tables-games' `WORKFLOW.md` asks any pull request that changes the look's houses, Leo, trees, or colors to rerun the tool.
 
 ## The design rounds
 
@@ -113,7 +127,7 @@ The owner picked round 4's I, split doors, on round 3's E, the quiet studio fram
 
 ## Changing the stylesheet
 
-GitHub Pages lets browsers cache files for ten minutes, so a page change and a stylesheet change can arrive apart. When `tokens.css`, `components.css`, `style.css`, `favicon.svg`, or `logo.svg` changes, bump the `?v=` tag everywhere that file is linked in `index.html`, `404.html`, and `math-hound/index.html` so all three pages load the new file at once. `tests/home.test.js` fails if the pages' tags differ. `style.css` is at `?v=7` since step 4.2. Pictures carry a `?v=` tag too; raise it when a picture is replaced.
+GitHub Pages lets browsers cache files for ten minutes, so a page change and a stylesheet change can arrive apart. When `tokens.css`, `components.css`, `style.css`, `favicon.svg`, or `logo.svg` changes, bump the `?v=` tag everywhere that file is linked in `index.html`, `404.html`, `math-hound/index.html`, and `clickers/index.html` so all four pages load the new file at once. `tests/home.test.js` fails if the pages' tags differ. `style.css` is at `?v=8` and `components.css` at `?v=3` since step 4.4. Pictures carry a `?v=` tag too; raise it when a picture is replaced.
 
 ## Checking a change
 

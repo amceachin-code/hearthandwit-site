@@ -2,6 +2,54 @@
 
 A dated log of the work, newest first.
 
+## 2026-12-06, Redesign step 4.4: the clickers page
+
+Merged as pull request #10 (commit f402893, merge commit dde4d46). It is live at https://hearthandwit.com/clickers/.
+
+### Changes
+
+- New page `clickers/index.html`.
+  - One tile per design: Leo's House, Leo's Walk, Collar Tag, and Up and Away. Each has its render, a line on what it is, and its keys and size, taken from the print plans in times-tables-games `docs/clicker/`.
+  - Each tile's button reads "Coming soon" and opens an email to support with the design in the subject. Hidden words (`.visually-hidden`) finish the link's name for screen readers, so it reads as "Coming soon: email us about Leo's House".
+  - How they're made says each clicker is designed from the app's drawings, printed in PLA on our own printer, and built on real keyboard switches. It says each clicker "is designed to carry" a QR code that leads home, and that Etsy shares a buyer's name and address only so we can ship.
+  - A door at the bottom leads to `/math-hound/`.
+- Home's Make and hold has a "See the clickers" button. Each clicker's name on Home links to `/clickers/#<design>`, and the link's target is stretched over the whole tile, so a tap anywhere on the tile opens that design.
+- The Math Hound page's door now leads to `/clickers/` instead of `/#make`.
+- A doorway standing alone (the Math Hound page's and the clickers page's) shares one class, `.door--solo`.
+- `.visually-hidden` moved from `style.css` to `components.css`, which went to `?v=3`, and is documented in `DESIGN.md`. `style.css` went to `?v=8` on all four pages (`index.html`, `404.html`, `math-hound/index.html`, `clickers/index.html`).
+- `PROJECTPLAN.md` adds step 6.4. Once a printed QR code on each design has been scanned, the page can say "carries" instead of "is designed to carry".
+- A review pass before the merge softened the QR wording, set the design grid to one, two, or four columns so no tile is left alone on a row, shared the doorway and clicker heading rules, linked Home's clicker tiles to their designs, and moved the hidden-text helper to `components.css`. One of those edits put a comment inside a selector list and cut a rule in two. A click test caught it, and a new test refuses a comment inside a selector list.
+- `tests/home.test.js` adds six tests: one tile per design and Home leads to the page; every button is Coming soon and opens an email; no page loads anything from Etsy; no price or age; no comment inside a selector list; each clicker named on Home is a link whose target covers its tile.
+- `README.md` describes the new page, the four pages that share `?v=` tags, the new tests, and the count of 56.
+
+### Decisions
+
+- No price, colors, or age on the page until decisions D5 and D6.
+- Park Path is left out until its keys are ready.
+- The buttons stay "Coming soon" email links until the Etsy listings are up. Step 5.3 swaps them for listing links, and a plain link makes no request until it is pressed.
+- The QR code is worded as a design intent until a printed one has been scanned (step 6.4).
+
+### Files touched
+
+- Added: `clickers/index.html`.
+- Changed: `index.html`, `404.html`, `math-hound/index.html`, `style.css`, `components.css`, `DESIGN.md`, `tests/home.test.js`, `PROJECTPLAN.md`, `tasks/todo.md`, `README.md`, `PROGRESS.md`.
+
+### Checks
+
+- `node --test tests/*.test.js`: 56 tests pass.
+- Headless Chromium at 1280, 768, 390, and 320 on Home, the Math Hound page, and the clickers page, with a network log, passed. There was no overflow, headings and landmarks were in order, the skip link came first, there were no small targets, every image loaded, there were no console errors, and no request went to any outside host. A click on a clicker tile on Home opened that design on `/clickers/`.
+- Not checked on a real iPad in Safari.
+
+### Next steps
+
+- 4.5 the support page and footer, and 4.6 the new pages' `?v=` tags.
+- Step 4.3 `/cornice/` is on hold under D8.
+- Step 5, the Etsy shop, after D5 and D6. Then step 5.3 swaps the Coming soon buttons for the listings.
+- Step 6.4, scan the printed QR codes.
+- Photos of real clicker prints, prices, and colors.
+- Step 7.3 when Math Hound 2.0 is released.
+- Check the live site in Safari on an iPad.
+
 ## 2026-12-06, Redesign step 4.2: the Math Hound page
 
 Merged as pull request #9 (commit 7746c5c, merge commit c0b41dc). It is live at https://hearthandwit.com/math-hound/.
