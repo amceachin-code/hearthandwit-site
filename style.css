@@ -4,7 +4,10 @@
  * the header, the hero, the three theme sections, the promises, and the footer. It uses tokens for every color and
  * space, so a change to the design system reaches this page without edits here.
  *
- * Phone first: the rules outside a media query are for a narrow screen, and the wide rules add columns.
+ * Phone first: the rules outside a container query are for a narrow screen, and the wide rules add columns. The
+ * breakpoints are container queries on the body in rem (step 6.1), not media queries in px: a rem grows with the
+ * device's Larger Text setting, so a big text size gets the narrow layout instead of words spilling out of columns.
+ * Each is the old px width over 16 (45rem was 720px).
  */
 
 html { scroll-padding-top: var(--space-8); } /* an anchor lands below the sticky header, not under it */
@@ -30,29 +33,31 @@ html { scroll-padding-top: var(--space-8); } /* an anchor lands below the sticky
  * crowd the name.
  */
 .top {
-  position: sticky; top: 0; z-index: 5;
-  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  position: relative; z-index: 5;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4);
   padding-block: var(--space-2);
   padding-inline: max(var(--space-4), calc((100% - var(--page-max)) / 2 + var(--space-4)));
   background: var(--paper); border-bottom: var(--hairline);
 }
 .brand { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; color: var(--ink); text-decoration: none; font-size: var(--step-1); }
 .brand img { flex: none; }
-.top nav { display: flex; gap: var(--space-1); }
+.top nav { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+/* The header stays in view only while it fits on one line; at the largest text sizes it would cover the page. */
+@container page (min-width: 22rem) { .top { position: sticky; top: 0; } }
 .top nav a {
   display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--space-3);
   color: var(--ink); text-decoration: none; font-weight: 600; border-radius: var(--radius-pill);
 }
 .top nav a:hover { background: var(--band); }
 .top nav a.top__theme { display: none; }
-@media (min-width: 720px) { .top nav a.top__theme { display: inline-flex; } }
+@container page (min-width: 45rem) { .top nav a.top__theme { display: inline-flex; } }
 
 /* ---------- Hero: the headline, one line under it, then the doors ---------- */
 .hero { padding-block: var(--space-5) var(--space-6); }
 .hero h1 { margin-bottom: var(--space-3); }
 .lead { font-size: var(--step-1); color: var(--ink-soft); }
 .hero .lead { margin-bottom: var(--space-5); }
-@media (min-width: 720px) { .hero { padding-block: var(--space-8); } }
+@container page (min-width: 45rem) { .hero { padding-block: var(--space-8); } }
 
 /* ---------- Theme sections ----------
  * Rooms divided by hairlines. Learn holds two tiles, side by side when there is room.
@@ -62,8 +67,8 @@ html { scroll-padding-top: var(--space-8); } /* an anchor lands below the sticky
  * gates). Only the tiles in a theme's grid: the clickers set their own height below. */
 .theme__tiles .tile__art { height: 210px; }
 .theme > h2 { margin-bottom: var(--space-5); }
-.theme__tiles { display: grid; gap: var(--space-5); }
-@media (min-width: 760px) {
+.theme__tiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+@container page (min-width: 47.5rem) {
   .theme { padding-block: var(--space-8); }
   .theme__tiles .tile__art { height: 260px; }
   .theme__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -77,7 +82,7 @@ html { scroll-padding-top: var(--space-8); } /* an anchor lands below the sticky
   box-sizing: border-box; width: min(100%, 15rem); padding: var(--space-4);
   display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3) var(--space-2);
   background: var(--card); color: var(--ink); border-radius: var(--radius-sm); box-shadow: var(--shadow-card);
-  font: 700 var(--step--1)/1 var(--font-body); white-space: nowrap; rotate: -2deg;
+  font: 700 var(--art-label)/1 var(--font-body); white-space: nowrap; rotate: -2deg;
 }
 .sheet b { grid-column: 1 / -1; font-family: var(--font-head); }
 
@@ -104,7 +109,7 @@ html { scroll-padding-top: var(--space-8); } /* an anchor lands below the sticky
 .clickers .tile__body h3 a:focus-visible { box-shadow: none; }
 .clickers .tile__body h3 a:focus-visible::after { box-shadow: var(--focus-ring); }
 .clickers:focus-visible { box-shadow: var(--focus-ring); border-radius: var(--radius-lg); }
-@media (min-width: 900px) {
+@container page (min-width: 56.25rem) {
   .clickers { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding-inline: 0; }
 }
 .note { font-size: var(--step--1); color: var(--ink-soft); margin: var(--space-3) 0 0; }
@@ -116,7 +121,7 @@ html { scroll-padding-top: var(--space-8); } /* an anchor lands below the sticky
 .promises { padding-block: var(--space-6); border-top: var(--hairline); }
 .promises p { font-size: var(--step-1); }
 .promises p:last-child { margin-bottom: 0; }
-@media (min-width: 760px) {
+@container page (min-width: 47.5rem) {
   .promises { padding-block: var(--space-8); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--space-7); align-items: start; }
   .promises h2 { grid-row: 1 / span 2; }
 }
@@ -139,11 +144,13 @@ html { scroll-padding-top: var(--space-8); } /* an anchor lands below the sticky
 .mh-hero { background: linear-gradient(var(--sky-top), var(--sky-low)); border-bottom: var(--hairline); }
 .mh-hero__inner {
   box-sizing: border-box; max-width: var(--page-max); margin-inline: auto; padding: var(--space-6) var(--space-4) var(--space-6);
-  display: grid; justify-items: center; gap: var(--space-5); text-align: center;
+  display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-5); text-align: center;
 }
+/* Centered items keep their own width, so at the largest text sizes each is held to the column and wraps. */
+.mh-hero__inner > * { max-width: 100%; box-sizing: border-box; }
 /* The sign board holds the H1 (Math Hound's own face at the H1 size, the app icon beside the name) and the tagline. */
 .mh-sign { margin-bottom: var(--space-7); }
-.mh-sign h1 { display: flex; justify-content: center; align-items: center; gap: var(--space-3); margin: 0; font: inherit; font-size: var(--step-4); letter-spacing: 0; }
+.mh-sign h1 { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-3); margin: 0; font: inherit; font-size: var(--step-4); letter-spacing: 0; }
 .mh-sign p { margin: var(--space-1) auto 0; font: 400 var(--step-0)/var(--leading-body) var(--mh-font-body); color: var(--ink-soft); }
 .mh-sign .name-icon { width: 1em; height: 1em; }
 .mh-hero__street { width: 100%; max-width: 760px; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
@@ -162,15 +169,16 @@ html { scroll-padding-top: var(--space-8); } /* an anchor lands below the sticky
 .house--times { --house-roof: var(--roof-times); }
 .house--div { --house-roof: var(--roof-div); }
 
-/* Walk with Leo: Leo beside the words when there is room, above them on a phone. */
+/* Walk with Leo: Leo beside the words when there is room, above them on a phone. A one-column grid's track may not
+ * grow past the page, so here and in the grids below the narrow layout says minmax(0, 1fr) rather than leaving it auto. */
 .walk { margin-top: var(--space-7); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); }
-.walk img { width: 10rem; height: auto; flex: none; }
+.walk img { width: 10rem; max-width: 100%; height: auto; flex: none; }
 .walk > div { flex: 1 1 18rem; }
 .walk p { margin: 0; color: var(--ink-soft); }
 
 /* What a grown-up sees: four short facts, two across when there is room. */
-.facts { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; gap: var(--space-5) var(--space-7); }
-@media (min-width: 760px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.facts { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5) var(--space-7); }
+@container page (min-width: 47.5rem) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .facts h3 { font-size: var(--step-1); margin-bottom: var(--space-2); }
 .facts p { color: var(--ink-soft); margin: 0; }
 
@@ -181,12 +189,12 @@ html { scroll-padding-top: var(--space-8); } /* an anchor lands below the sticky
 .theme__more { margin-top: var(--space-5); }
 
 /* ---------- The clickers page (/clickers/, step 4.4) ----------
- * One tile per design: one column on a phone, two across from 600 px, four from 1000 px, so the four designs never
+ * One tile per design: one column on a phone, two across from 37.5rem (600 px at the default size), four from 62.5rem, so the four designs never
  * leave one alone on a row. Each tile lists its keys and size as a short definition list, then its button.
  */
-.designs { display: grid; gap: var(--space-5); }
-@media (min-width: 600px) { .designs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1000px) { .designs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.designs { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+@container page (min-width: 37.5rem) { .designs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container page (min-width: 62.5rem) { .designs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .designs .tile__art { height: 240px; }
 .specs { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-3); font-size: var(--step--1); }
 .specs dt { font-weight: 700; }
@@ -205,8 +213,8 @@ html { scroll-padding-top: var(--space-8); } /* an anchor lands below the sticky
  * One paper card per product, each topped with its product's color, side by side when there is room. The links at
  * the foot of each card share the footer's link row above.
  */
-.help { display: grid; gap: var(--space-5); }
-@media (min-width: 900px) { .help { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; } }
+.help { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); } /* one column that may not grow past the page */
+@container page (min-width: 56.25rem) { .help { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; } }
 .help__block { border-top: var(--space-2) solid var(--help-color); padding: var(--space-5); }
 .help__block h2 { font-size: var(--step-2); }
 .help__block h3 { font-size: var(--step-0); margin: var(--space-4) 0 var(--space-2); }

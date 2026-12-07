@@ -81,6 +81,7 @@
   --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;    /* everything else */
 
   /* A short scale, in rem so a browser's text size setting carries through. */
+  --art-label: 14px;                            /* words drawn inside a picture (the worksheet): stay put under Larger Text */
   --step--1: 0.875rem;                          /* small print: legal lines, captions, a door's second line */
   --step-0: 1.0625rem;                          /* body, 17 px at the default size */
   --step-1: 1.25rem;                            /* lead paragraphs, door and tile names */
@@ -108,7 +109,7 @@
   --radius-sm: 8px;          /* tags, small chips, icons beside a name */
   --radius-md: 12px;         /* pictures inside a card */
   --radius-lg: 16px;         /* cards, doors, tiles */
-  --radius-pill: 999px;      /* buttons */
+  --radius-pill: 1.5em;      /* buttons: round ends on one line; a rounded box, not an oval, when large text wraps it */
   --hairline: 1px solid var(--line);   /* the edge of a card or tile, and the line under a picture */
   --shadow-card: 0 1px 2px rgba(23, 32, 43, 0.06), 0 8px 24px rgba(23, 32, 43, 0.08);
   --lift: -2px;              /* how far a door lifts on hover */
