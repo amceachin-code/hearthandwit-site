@@ -52,13 +52,21 @@ test("Flip Wits has left both pages (decision D4)", () => {
   assert.doesNotMatch(HOME + LOST, /flip ?wits/i);
 });
 
-test("the promises are the owner's words, exactly as PROJECTPLAN.md records them", () => {
+test("the promises are the owner's words, exactly as PROJECTPLAN.md last records them", () => {
+  // The latest "#### The promises" section is the one on the page; its quoted paragraphs run to the next heading.
   const plan = read("PROJECTPLAN.md");
-  const block = plan.slice(plan.indexOf("#### The promises"));
-  const quoted = [...block.matchAll(/^> (.+)$/gm)].map((m) => m[1].trim()).slice(0, 3);
-  assert.strictEqual(quoted.length, 3);
-  const page = text(HOME);
+  const start = plan.lastIndexOf("#### The promises");
+  const end = plan.indexOf("\n#", start + 1);
+  const quoted = [...plan.slice(start, end).matchAll(/^> (.+)$/gm)].map((m) => m[1].trim());
+  assert.ok(quoted.length >= 1, "no quoted promises in the plan");
+  const section = HOME.slice(HOME.indexOf('class="promises"'), HOME.indexOf("</section>", HOME.indexOf('class="promises"')));
+  assert.strictEqual((section.match(/<p>/g) || []).length, quoted.length, "the page has a paragraph the plan does not");
+  const page = text(section);
   for (const para of quoted) assert.ok(page.includes(para), "missing or changed: " + para);
+});
+
+test("skiing has left the company site (decision D8)", () => {
+  assert.doesNotMatch(text(HOME) + text(LOST), /\b(?:ski|skis|skiing|cornice)\b/i);
 });
 
 test("both pages load the same stylesheet versions, so a raised ?v= is raised on both", () => {

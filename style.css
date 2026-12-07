@@ -55,13 +55,12 @@ html { scroll-padding-top: var(--space-8); } /* an anchor lands below the sticky
 @media (min-width: 720px) { .hero { padding-block: var(--space-8); } }
 
 /* ---------- Theme sections ----------
- * Three rooms divided by hairlines. Learn holds two tiles, side by side when there is room; Get outside holds one
- * wide tile, its picture beside the words when there is room.
+ * Rooms divided by hairlines. Learn holds two tiles, side by side when there is room.
  */
 .theme { padding-block: var(--space-6); border-top: var(--hairline); }
 /* On a phone the product pictures are shorter, so the page stays within its length budget (PROJECTPLAN.md, round 4
- * gates). Only the tiles in a theme's grid or the wide tile: the clickers set their own height below. */
-.theme__tiles .tile__art, .tile--wide .tile__art { height: 210px; }
+ * gates). Only the tiles in a theme's grid: the clickers set their own height below. */
+.theme__tiles .tile__art { height: 210px; }
 .theme > h2 { margin-bottom: var(--space-5); }
 .theme__tiles { display: grid; gap: var(--space-5); }
 @media (min-width: 760px) {
@@ -81,15 +80,6 @@ html { scroll-padding-top: var(--space-8); } /* an anchor lands below the sticky
   font: 700 var(--step--1)/1 var(--font-body); white-space: nowrap; rotate: -2deg;
 }
 .sheet b { grid-column: 1 / -1; font-family: var(--font-head); }
-
-/* Cornice's wide tile: the phone beside the words when there is room, the picture box as tall as the words. */
-@media (min-width: 760px) {
-  .tile--wide { flex-direction: row; }
-  .tile--wide .tile__art { flex: 0 0 40%; height: auto; min-height: 340px; border-bottom: 0; border-right: var(--hairline); }
-  .tile--wide .tile__art img { max-height: 300px; }
-  .tile--wide .tile__body { justify-content: center; padding: var(--space-6); }
-  .tile--wide .tile__actions { margin-top: 0; }
-}
 
 /* ---------- Make and hold: the clickers ----------
  * On a phone, a row that scrolls sideways and snaps to each clicker, with the next one peeking in so the row reads as
@@ -112,7 +102,7 @@ html { scroll-padding-top: var(--space-8); } /* an anchor lands below the sticky
 .note { font-size: var(--step--1); color: var(--ink-soft); margin: var(--space-3) 0 0; }
 
 /* ---------- The promises ----------
- * The owner's words, set as reading text: the heading, then three paragraphs at a readable width. On a wide screen
+ * The owner's words, set as reading text: the heading, then the paragraphs at a readable width. On a wide screen
  * the heading sits at the left of the words.
  */
 .promises { padding-block: var(--space-6); border-top: var(--hairline); }
@@ -120,7 +110,7 @@ html { scroll-padding-top: var(--space-8); } /* an anchor lands below the sticky
 .promises p:last-child { margin-bottom: 0; }
 @media (min-width: 760px) {
   .promises { padding-block: var(--space-8); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--space-7); align-items: start; }
-  .promises h2 { grid-row: 1 / span 3; }
+  .promises h2 { grid-row: 1 / span 2; }
 }
 
 /* ---------- Footer: support, and the name once more ---------- */
