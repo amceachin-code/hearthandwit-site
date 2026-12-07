@@ -26,6 +26,6 @@
 - [x] Step 4.4: the clickers page (branch redesign-4-4-clickers)
 - [x] Step 4.5: the support page and footer (branch redesign-4-5-support)
 - [x] Step 6.2: contrast, forced colors, reduced motion, 200% text (branch redesign-6-2-checks)
-- [ ] Step 6.1: Safari on iPad and iPhone. Larger Text done in the Simulator (branch redesign-6-1-larger-text); VoiceOver and page zoom on the owner's devices still owed
+- [ ] Step 6.1: Safari on iPad and iPhone. Larger Text done in the Simulator (PR #13, merged and live); VoiceOver and page zoom on the owner's devices still owed
 - [x] Cornice's web link: https://cornice.hearthandwit.com/ is live (2026-12-06); privacy at /privacy/. Use both on the /cornice/ page in step 4
 - [ ] Clicker photos: real prints, not the print-plan mock-up sheets, before step 3's tiles

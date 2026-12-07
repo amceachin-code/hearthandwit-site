@@ -4,7 +4,7 @@ A dated log of the work, newest first.
 
 ## 2026-12-06, Redesign step 6.1, part one: Larger Text
 
-Branch `redesign-6-1-larger-text`, waiting on review. In Safari on a simulated iPad (iOS 27) the live site looked right, but the device's Larger Text setting did not change it at all: at the largest size Safari's own toolbar grew and the page stayed the same. A website follows that setting only if it asks to, and the site did not.
+Branch `redesign-6-1-larger-text`, merged as PR #13 (merge commit b1f5cc3) and live; all five live pages load `style.css?v=11`. In Safari on a simulated iPad (iOS 27) the live site looked right, but the device's Larger Text setting did not change it at all: at the largest size Safari's own toolbar grew and the page stayed the same. A website follows that setting only if it asks to, and the site did not.
 
 ### Changes
 
