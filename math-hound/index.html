@@ -15,7 +15,7 @@
      them together (tests/home.test.js holds that). -->
 <link rel="stylesheet" href="/tokens.css?v=1">
 <link rel="stylesheet" href="/components.css?v=3">
-<link rel="stylesheet" href="/style.css?v=8">
+<link rel="stylesheet" href="/style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -24,7 +24,7 @@
   <nav aria-label="Sections">
     <a class="top__theme" href="/#learn">Learn</a>
     <a class="top__theme" href="/#make">Make</a>
-    <a href="#support">Support</a>
+    <a href="/support/">Support</a>
   </nav>
 </header>
 
@@ -84,10 +84,17 @@
 </main>
 
 <footer id="support" class="foot">
+  <!-- The same footer on every page. Its id stays "support": the home page is the App Store's support address, and
+       links to /#support from before the support page still land here. -->
   <div class="foot__inner">
     <div>
       <h2>Support</h2>
       <p>Questions, bugs, or ideas? Email <a href="mailto:support@hearthandwit.com">support@hearthandwit.com</a>.</p>
+      <ul class="foot__links">
+        <li><a href="/support/">Help and questions</a></li>
+        <li><a href="https://timestables.hearthandwit.com/privacy/">Math Hound privacy</a></li>
+        <li><a href="https://worksheets.hearthandwit.com/privacy/">Worksheets privacy</a></li>
+      </ul>
     </div>
     <p class="wordmark foot__mark">Hearth <span class="amp">&amp;</span> Wit</p>
   </div>
