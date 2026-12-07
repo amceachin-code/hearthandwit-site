@@ -23,5 +23,6 @@
 - [x] Step 4.0: design system to the choice (fonts, frame tokens, components, DESIGN.md, tests); no line beside Leo
 - [x] Step 4.1: home page on the new design system (branch redesign-4-1-home)
 - [x] Step 4.2: the Math Hound page (branch redesign-4-2-math-hound)
+- [x] Step 4.4: the clickers page (branch redesign-4-4-clickers)
 - [x] Cornice's web link: https://cornice.hearthandwit.com/ is live (2026-12-06); privacy at /privacy/. Use both on the /cornice/ page in step 4
 - [ ] Clicker photos: real prints, not the print-plan mock-up sheets, before step 3's tiles
