@@ -195,3 +195,24 @@ html { scroll-padding-top: var(--space-8); } /* an anchor lands below the sticky
 .made { display: grid; gap: var(--space-4) var(--space-7); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
 .made p { margin: 0; }
 
+
+/* ---------- The footer's links and the support cards' links (step 4.5) ---------- */
+/* A row of small links (the footer's, and those at the foot of each support card), each with a 44 px tall target. */
+.foot__links, .help__links { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-4); font-size: var(--step--1); }
+.foot__links a, .help__links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------- The support page (/support/, step 4.5) ----------
+ * One paper card per product, each topped with its product's color, side by side when there is room. The links at
+ * the foot of each card share the footer's link row above.
+ */
+.help { display: grid; gap: var(--space-5); }
+@media (min-width: 900px) { .help { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; } }
+.help__block { border-top: var(--space-2) solid var(--help-color); padding: var(--space-5); }
+.help__block h2 { font-size: var(--step-2); }
+.help__block h3 { font-size: var(--step-0); margin: var(--space-4) 0 var(--space-2); }
+.help__block p { color: var(--ink-soft); margin-bottom: var(--space-3); }
+.help--mh { --help-color: var(--mh); }
+.help--ws { --help-color: var(--ws); }
+.help--ck { --help-color: var(--ck); }
+/* The nav marks the page you are on. */
+.top nav a[aria-current="page"] { background: var(--band); }

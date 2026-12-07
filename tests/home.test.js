@@ -16,6 +16,8 @@ const HOME = read("index.html");
 const LOST = read("404.html");
 const MH = read("math-hound/index.html");
 const CK = read("clickers/index.html");
+const SUP = read("support/index.html");
+const PAGES = { "index.html": HOME, "404.html": LOST, "math-hound/index.html": MH, "clickers/index.html": CK, "support/index.html": SUP };
 const PAGE_CSS = read("style.css").replace(/\/\*[\s\S]*?\*\//g, "");
 
 /**
@@ -33,7 +35,7 @@ function localFiles(html) {
 const text = (html) => html.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
 
 test("every local file the home page and the 404 page load exists", () => {
-  for (const [name, html] of [["index.html", HOME], ["404.html", LOST], ["math-hound/index.html", MH], ["clickers/index.html", CK]]) {
+  for (const [name, html] of [["index.html", HOME], ["404.html", LOST], ["math-hound/index.html", MH], ["clickers/index.html", CK], ["support/index.html", SUP]]) {
     const files = localFiles(html);
     assert.ok(files.length >= 3, name + " lists " + files.length + " files");
     for (const f of files) assert.ok(fs.existsSync(path.join(ROOT, f)), name + " loads a missing file: " + f);
@@ -68,7 +70,7 @@ test("the promises are the owner's words, exactly as PROJECTPLAN.md last records
 });
 
 test("skiing has left the company site (decision D8)", () => {
-  assert.doesNotMatch(text(HOME) + text(LOST) + text(MH) + text(CK), /\b(?:ski|skis|skiing|cornice)\b/i);
+  assert.doesNotMatch(text(HOME) + text(LOST) + text(MH) + text(CK) + text(SUP), /\b(?:ski|skis|skiing|cornice)\b/i);
 });
 
 test("every page loads the same stylesheet versions, so a raised ?v= is raised on both", () => {
@@ -77,6 +79,7 @@ test("every page loads the same stylesheet versions, so a raised ?v= is raised o
   assert.deepStrictEqual(versions(LOST), versions(HOME));
   assert.deepStrictEqual(versions(MH), versions(HOME));
   assert.deepStrictEqual(versions(CK), versions(HOME));
+  assert.deepStrictEqual(versions(SUP), versions(HOME));
 });
 
 test("the page stylesheet has no raw colors: every color comes from tokens.css", () => {
@@ -85,7 +88,7 @@ test("the page stylesheet has no raw colors: every color comes from tokens.css",
 });
 
 test("neither page uses inline style attributes", () => {
-  assert.doesNotMatch(HOME + LOST + MH + CK, /\sstyle="/);
+  assert.doesNotMatch(HOME + LOST + MH + CK + SUP, /\sstyle="/);
 });
 
 test("the Math Hound page's H1 is the name alone (the tagline is a paragraph beside it)", () => {
@@ -93,7 +96,7 @@ test("the Math Hound page's H1 is the name alone (the tagline is a paragraph bes
 });
 
 test("each page has one H1 and a skip link first", () => {
-  for (const html of [HOME, LOST, MH, CK]) {
+  for (const html of [HOME, LOST, MH, CK, SUP]) {
     assert.strictEqual((html.match(/<h1\b/g) || []).length, 1);
     assert.match(html, /<body>\s*<a class="skip" href="#main">/);
   }
@@ -104,9 +107,11 @@ test("the Math Hound page: the home tile links to it, and it leads on to the cli
   assert.match(MH, /class="door door--ck door--solo" href="\/clickers\/"/);
   assert.match(MH, /href="https:\/\/timestables\.hearthandwit\.com\/"/);
   // Until 2.0 is in the App Store the page says so and links no listing; after (step 7.3) the line goes. Never both.
-  const soon = /on its way to the App Store/.test(MH);
-  const store = /apps\.apple\.com/.test(MH);
-  assert.ok(soon !== store, "the page needs exactly one of the 'on its way' line and a store link");
+  for (const [name, html] of [["math-hound/index.html", MH], ["support/index.html", SUP]]) {
+    const soon = /on its way to the App Store/.test(html);
+    const store = /apps\.apple\.com/.test(html);
+    assert.ok(soon !== store, name + " needs exactly one of the 'on its way' line and a store link");
+  }
 });
 
 test("the clickers page: one tile per design, and Home leads to it (step 4.4)", () => {
@@ -131,7 +136,7 @@ test("until the Etsy listings are up, every design's button is Coming soon and o
 
 test("no page loads anything from Etsy: a Buy link is a plain link, pressed or not", () => {
   // src, srcset, and stylesheet or preload links make a request on load; a plain <a href> does not.
-  for (const html of [HOME, LOST, MH, CK]) {
+  for (const html of [HOME, LOST, MH, CK, SUP]) {
     assert.doesNotMatch(html, /\b(?:src|srcset)="[^"]*etsy/i);
     assert.doesNotMatch(html, /<link[^>]*etsy/i);
   }
@@ -152,4 +157,32 @@ test("each clicker named on Home is a link whose target covers its whole tile", 
   const css = PAGE_CSS;
   assert.match(css, /\.clickers \.tile \{ position: relative; \}/);
   assert.match(css, /\.clickers \.tile__body h3 a::after \{[^}]*position: absolute; inset: 0;/);
+});
+
+test("every page has the same footer, with id support, and its nav leads to the support page (step 4.5)", () => {
+  // aria-current marks the link to the page you are on (the support page's own link there), so it is left out.
+  const footer = (html) => (html.match(/<footer id="support" class="foot">[\s\S]*?<\/footer>/) || [""])[0].replace(/ aria-current="page"/g, "");
+  for (const [name, html] of Object.entries(PAGES)) {
+    assert.ok(footer(html), name + " has no footer with id support");
+    assert.strictEqual(footer(html), footer(HOME), name + "'s footer differs from Home's");
+    assert.match(html, /<nav aria-label="Sections">[\s\S]*?href="\/support\/"[^>]*>Support<\/a>/, name);
+  }
+});
+
+test("the support page: one block per product, each linking its privacy page or Etsy's", () => {
+  const blocks = [...SUP.matchAll(/<article id="([a-z-]+)" class="paper help__block/g)].map((m) => m[1]);
+  assert.deepStrictEqual(blocks, ["math-hound", "worksheets", "clickers"]);
+  assert.match(SUP, /href="https:\/\/timestables\.hearthandwit\.com\/privacy\/"/);
+  assert.match(SUP, /href="https:\/\/worksheets\.hearthandwit\.com\/privacy\/"/);
+  assert.match(SUP, /href="https:\/\/www\.etsy\.com\/legal\/privacy\/"/);
+  assert.match(text(SUP), /Orders, payment, returns, and shipping will go through Etsy, under Etsy's privacy policy/);
+});
+
+test("on the support page, the footer's link to it is marked as the current page", () => {
+  assert.match(SUP, /<footer[\s\S]*<a href="\/support\/" aria-current="page">Help and questions<\/a>/);
+});
+
+test("tools/check-links.sh reads every page", () => {
+  const script = read("tools/check-links.sh");
+  for (const name of Object.keys(PAGES)) assert.ok(script.includes(name), "check-links.sh misses " + name);
 });

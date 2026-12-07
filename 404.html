@@ -10,13 +10,13 @@
      and their ?v= tags match index.html; raise them together. -->
 <link rel="stylesheet" href="/tokens.css?v=1">
 <link rel="stylesheet" href="/components.css?v=3">
-<link rel="stylesheet" href="/style.css?v=8">
+<link rel="stylesheet" href="/style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
   <a class="brand" href="/"><img src="/logo.svg?v=4" alt="" width="30" height="30"><span class="wordmark">Hearth <span class="amp">&amp;</span> Wit</span></a>
-  <nav aria-label="Sections"><a href="/#support">Support</a></nav>
+  <nav aria-label="Sections"><a href="/support/">Support</a></nav>
 </header>
 <main id="main" class="lost">
   <div class="paper">
@@ -26,8 +26,18 @@
   </div>
 </main>
 <footer id="support" class="foot">
+  <!-- The same footer on every page. Its id stays "support": the home page is the App Store's support address, and
+       links to /#support from before the support page still land here. -->
   <div class="foot__inner">
-    <p>Questions? Email <a href="mailto:support@hearthandwit.com">support@hearthandwit.com</a>.</p>
+    <div>
+      <h2>Support</h2>
+      <p>Questions, bugs, or ideas? Email <a href="mailto:support@hearthandwit.com">support@hearthandwit.com</a>.</p>
+      <ul class="foot__links">
+        <li><a href="/support/">Help and questions</a></li>
+        <li><a href="https://timestables.hearthandwit.com/privacy/">Math Hound privacy</a></li>
+        <li><a href="https://worksheets.hearthandwit.com/privacy/">Worksheets privacy</a></li>
+      </ul>
+    </div>
     <p class="wordmark foot__mark">Hearth <span class="amp">&amp;</span> Wit</p>
   </div>
 </footer>

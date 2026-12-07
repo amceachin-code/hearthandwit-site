@@ -127,12 +127,14 @@ The owner picked round 4's I, split doors, on round 3's E, the quiet studio fram
 
 ## Changing the stylesheet
 
-GitHub Pages lets browsers cache files for ten minutes, so a page change and a stylesheet change can arrive apart. When `tokens.css`, `components.css`, `style.css`, `favicon.svg`, or `logo.svg` changes, bump the `?v=` tag everywhere that file is linked in `index.html`, `404.html`, `math-hound/index.html`, and `clickers/index.html` so all four pages load the new file at once. `tests/home.test.js` fails if the pages' tags differ. `style.css` is at `?v=8` and `components.css` at `?v=3` since step 4.4. Pictures carry a `?v=` tag too; raise it when a picture is replaced.
+GitHub Pages lets browsers cache files for ten minutes, so a page change and a stylesheet change can arrive apart. When `tokens.css`, `components.css`, `style.css`, `favicon.svg`, or `logo.svg` changes, bump the `?v=` tag everywhere that file is linked in `index.html`, `404.html`, `math-hound/index.html`, `clickers/index.html`, and `support/index.html` so all five pages load the new file at once. `tests/home.test.js` fails if the pages' tags differ. `style.css` is at `?v=8` and `components.css` at `?v=3` since step 4.4. Pictures carry a `?v=` tag too; raise it when a picture is replaced.
 
 ## Checking a change
 
-Run `node --test tests/*.test.js`. Then open `index.html` in a browser, or serve the folder with `python3 -m http.server`. Every link on the page should answer 200:
+Run `node --test tests/*.test.js`. Then open `index.html` in a browser, or serve the folder with `python3 -m http.server`. Every outside link on the five pages should answer 200:
 
 ```
-grep -o 'href="https://[^"]*"' index.html | cut -d'"' -f2 | sort -u | xargs -I{} curl -s -o /dev/null -w "%{http_code} {}\n" {}
+sh tools/check-links.sh
 ```
+
+It prints each link's status and exits 1 if any is not 200. Etsy refuses curl with a 403 but opens in a browser, so its 403 is reported as expected.
