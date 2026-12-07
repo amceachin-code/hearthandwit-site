@@ -123,8 +123,8 @@ What Etsy brings with it:
 | D2 | "Outdoor activities and so on" | Answered: products only |
 | D3 | How Cornice is named and described | Answered: "Cornice: 3D Ski Maps" |
 | D4 | Which apps stay | Answered: Math Hound and worksheets; Flip Wits leaves |
-| D5 | The children's product question above | Owner decides before the shop goes live; the rest of the site does not wait on it |
-| D6 | Prices, colors offered, and who prints and ships | Owner |
+| D5 | The children's product question above | Answered 2026-12-06: hold. No listing goes live until the owner has checked the rules (the CPSC's Small Business Ombudsman, and its small batch manufacturer registration, or a lawyer). Listings may be drafted meanwhile. |
+| D6 | Prices, colors offered, and who prints and ships | Partly answered 2026-12-06: the owner prints on the Bambu P2S and ships from home. Prices come from a cost sheet (parts, postage, Etsy's fees per design), kept private and out of this public repository. Prices and colors are still open. |
 | D8 | Skiing on the company site | Answered 2026-12-06: Cornice leaves hearthandwit.com for now (a peer's suggestion, the owner agreed). The Get outside door, section, and nav link go; the page keeps two doors, Learn together and Make and hold. Cornice's own site and TestFlight are untouched. |
 
 ## Steps in detail
