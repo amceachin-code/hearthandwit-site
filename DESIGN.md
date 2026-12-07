@@ -189,6 +189,10 @@ The tile itself is not a link and has no hover state, so its button and small li
 
 **Accessibility.** The board's words are its name; a `<small>` inside gives a second line that is read as part of the link. The posts are drawn by pseudo-elements and carry no text.
 
+### Words for screen readers only
+
+`.visually-hidden` keeps words off screen but in the accessibility tree. Use it to finish a short control's name, with the visible words first (the clickers page's "Coming soon" buttons add ": email us about" and the design). Never hide the only label a control has.
+
 ### The eyebrow and the wordmark
 
 `.eyebrow` is a short line above a headline in small ember capitals ("A family of small things"). `.wordmark` sets the name in Bricolage Grotesque, lowercase by CSS, with the ampersand in ember.
