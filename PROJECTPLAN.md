@@ -428,6 +428,7 @@ When the shop opens, its own privacy note says what Etsy keeps and that addresse
 
 - 6.1 Safari on the owner's iPad and iPhone (the families and the pilot use iPads), with VoiceOver and Larger Text. **Check:** a short log in `PROGRESS.md`.
 - 6.2 Contrast script, forced colors, reduced motion, and 200% text. axe-core is not installed; downloading it needs the owner's OK. **Check:** results in `PROGRESS.md`.
+  Done 2026-12-06 (branch `redesign-6-2-checks`), waiting on review. Contrast (218 text runs, none below the bar; the sky line worked out by hand at 5.54:1 or better), forced colors, and reduced motion passed on all five pages. 200% text passed at 1280 but scrolled sideways at 390 (the email address, and the house cards' 14rem column minimum); both fixed and guarded by tests. axe-core was not used. Results are in `PROGRESS.md`.
 - 6.3 The App Store support URL still answers and still names each app. **Check:** Math Hound's and Cornice's support links open the right section. Since D8, Cornice's support is on its own site, so only Math Hound's link (the home page, whose footer has the address and links to `/support/`) is checked here.
 - 6.4 Scan the QR code on a printed Leo's House, Leo's Walk, Collar Tag, and Up and Away with a phone. **Check:** each opens hearthandwit.com; then `/clickers/` can say "carries" instead of "is designed to carry".
 
