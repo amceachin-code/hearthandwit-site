@@ -10,9 +10,9 @@ Branch `redesign-6-1-larger-text`, waiting on review. In Safari on a simulated i
 
 - `components.css`: on iOS and iPadOS only, `html` takes its font from `-apple-system-body`, so the root size, and every rem, follows Larger Text (17 px at the default setting, 53 px at the largest). Limited by `-webkit-touch-callout`, because on a Mac the keyword is a fixed 13 px. The body is the layout's container (`container: page / inline-size`) and lets an overlong word break; headings and buttons, which are flex boxes, may break a word anywhere.
 - `style.css`: the nine px media queries are now rem container queries on the body (the old width over 16), because a px media query ignores the text size and kept four narrow columns at large sizes. One-column grids say `minmax(0, 1fr)`; the Math Hound hero holds its parts to the column; the header wraps and stays pinned only while it fits (22rem). The worksheet drawing uses a fixed `--art-label` size, as a picture.
-- `tokens.css`: `--radius-pill` is 1.5em instead of 999px, so a button that wraps is a rounded box, not an oval; `--art-label` added.
+- `tokens.css`: `--radius-pill` is 1.5em instead of 999px, so a button that wraps is a rounded box, not an oval. New: `--art-label` and `--art-sheet` (the drawn worksheet's text and width, fixed in px as a picture) and `--header-room` (4rem, the room a jumped-to section leaves for the pinned header, growing with the text).
 - Version tags: `tokens.css?v=2`, `components.css?v=4`, `style.css?v=11` on all five pages.
-- `tests/home.test.js`: three tests (65 pass).
+- Tests: one in `tests/home.test.js` (rem container queries, no hyphens), two in `tests/components.test.js` (the iOS-only rule, the body container and word breaks), one in `tests/tokens.test.js` (button corners in em, the picture sizes, the header room) (66 pass).
 
 ### Results
 
@@ -30,7 +30,7 @@ VoiceOver (the Simulator has none) and Safari's aA page zoom, both on the owner'
 
 ### Files touched
 
-`components.css`, `style.css`, `tokens.css`, the five pages, `tests/home.test.js`, `DESIGN.md`, `README.md`, `PROJECTPLAN.md`, `PROGRESS.md`, `tasks/todo.md`.
+`components.css`, `style.css`, `tokens.css`, the five pages, `tests/home.test.js`, `tests/components.test.js`, `tests/tokens.test.js`, `DESIGN.md`, `README.md`, `PROJECTPLAN.md`, `PROGRESS.md`, `tasks/todo.md`.
 
 ### Next steps
 

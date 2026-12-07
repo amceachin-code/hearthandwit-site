@@ -81,7 +81,6 @@
   --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;    /* everything else */
 
   /* A short scale, in rem so a browser's text size setting carries through. */
-  --art-label: 14px;                            /* words drawn inside a picture (the worksheet): stay put under Larger Text */
   --step--1: 0.875rem;                          /* small print: legal lines, captions, a door's second line */
   --step-0: 1.0625rem;                          /* body, 17 px at the default size */
   --step-1: 1.25rem;                            /* lead paragraphs, door and tile names */
@@ -91,6 +90,10 @@
   --leading-body: 1.6;
   --leading-tight: 1.15;
   --tracking-head: -0.02em;                     /* Bricolage sets wide at large sizes; headings pull in a little */
+  /* Outside the scale, in px on purpose: words drawn inside a picture (the worksheet) are part of the picture and do
+   * not grow with Larger Text. */
+  --art-label: 14px;
+  --art-sheet: 240px;        /* the drawn worksheet's width, a picture too */
 
   /* ---- Space: one scale, 4 px based ---- */
   --space-1: 4px;
@@ -104,6 +107,7 @@
   --space-9: 96px;
   --measure: 62ch;           /* the longest line of running text */
   --page-max: 1120px;        /* the widest the content column gets */
+  --header-room: 4rem;       /* room an anchor leaves for the pinned header; in rem, so it grows as the header does */
 
   /* ---- Shape ---- */
   --radius-sm: 8px;          /* tags, small chips, icons beside a name */

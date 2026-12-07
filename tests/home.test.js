@@ -197,26 +197,11 @@ test("no grid column has a fixed rem minimum, which grows past a phone's width a
 });
 
 // ---------- Larger Text (step 6.1) ----------
-const BASE_CSS = read("components.css").replace(/\/\*[\s\S]*?\*\//g, "");
-const TOKEN_CSS = read("tokens.css").replace(/\/\*[\s\S]*?\*\//g, "");
-
-test("on iPhone and iPad the root size follows the device's Larger Text setting, and never on a Mac (step 6.1)", () => {
-  // -apple-system-body is 13 px on a Mac, so the rule must be limited to iOS, which alone has touch callouts.
-  assert.match(BASE_CSS, /@supports \(font: -apple-system-body\) and \(-webkit-touch-callout: none\) \{ html \{ font: -apple-system-body; \} \}/);
-  assert.doesNotMatch(BASE_CSS.replace(/@supports[^{]*\{ html \{ font: -apple-system-body; \} \}/, ""), /-apple-system-body/);
-});
+// The base-style and token parts are in components.test.js and tokens.test.js.
 
 test("breakpoints are container queries in rem, so they move with the text size; no layout media query in px (step 6.1)", () => {
   // A px media query ignores Larger Text, so a big size kept four narrow columns and words spilled out of them.
   assert.doesNotMatch(PAGE_CSS, /@media \((?:min|max)-width/);
-  assert.match(BASE_CSS, /body \{[^}]*container: page \/ inline-size;/);
   for (const q of PAGE_CSS.match(/@container [^{]+/g) || []) assert.match(q, /^@container page \(min-width: [\d.]+rem\) $/, q);
-});
-
-test("a long word may break, and a wrapped button is a rounded box, not an oval (step 6.1)", () => {
-  assert.match(BASE_CSS, /body \{[^}]*overflow-wrap: break-word;/);
-  assert.match(BASE_CSS, /h1, h2, h3 \{ overflow-wrap: anywhere;/);
-  assert.match(BASE_CSS, /\.press \{[^}]*overflow-wrap: anywhere;/);
-  assert.doesNotMatch(BASE_CSS + PAGE_CSS, /hyphens: auto/); // hyphens split words at the default size too ("togeth-er")
-  assert.match(TOKEN_CSS, /--radius-pill: 1\.5em;/);
+  assert.doesNotMatch(PAGE_CSS, /hyphens: auto/); // hyphens split words at the default size too ("togeth-er")
 });

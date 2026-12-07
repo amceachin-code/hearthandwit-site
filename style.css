@@ -7,10 +7,11 @@
  * Phone first: the rules outside a container query are for a narrow screen, and the wide rules add columns. The
  * breakpoints are container queries on the body in rem (step 6.1), not media queries in px: a rem grows with the
  * device's Larger Text setting, so a big text size gets the narrow layout instead of words spilling out of columns.
- * Each is the old px width over 16 (45rem was 720px).
+ * Each is the old px width over 16 (45rem was 720px). A one-column grid says minmax(0, 1fr) rather than leaving its
+ * track auto, so the track may not grow past the page when a long word is wider than the screen.
  */
 
-html { scroll-padding-top: var(--space-8); } /* an anchor lands below the sticky header, not under it */
+html { scroll-padding-top: var(--header-room); } /* an anchor lands below the sticky header, not under it */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 /* Every section shares one column: centered, never wider than the page, with room at the sides on a phone. */
@@ -79,7 +80,7 @@ html { scroll-padding-top: var(--space-8); } /* an anchor lands below the sticky
 
 /* The drawn worksheet: a white sheet, a little crooked on the red ground, the facts in four columns. */
 .sheet {
-  box-sizing: border-box; width: min(100%, 15rem); padding: var(--space-4);
+  box-sizing: border-box; width: min(100%, var(--art-sheet)); padding: var(--space-4);
   display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3) var(--space-2);
   background: var(--card); color: var(--ink); border-radius: var(--radius-sm); box-shadow: var(--shadow-card);
   font: 700 var(--art-label)/1 var(--font-body); white-space: nowrap; rotate: -2deg;
@@ -169,8 +170,7 @@ html { scroll-padding-top: var(--space-8); } /* an anchor lands below the sticky
 .house--times { --house-roof: var(--roof-times); }
 .house--div { --house-roof: var(--roof-div); }
 
-/* Walk with Leo: Leo beside the words when there is room, above them on a phone. A one-column grid's track may not
- * grow past the page, so here and in the grids below the narrow layout says minmax(0, 1fr) rather than leaving it auto. */
+/* Walk with Leo: Leo beside the words when there is room, above them on a phone. */
 .walk { margin-top: var(--space-7); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); }
 .walk img { width: 10rem; max-width: 100%; height: auto; flex: none; }
 .walk > div { flex: 1 1 18rem; }
@@ -189,8 +189,9 @@ html { scroll-padding-top: var(--space-8); } /* an anchor lands below the sticky
 .theme__more { margin-top: var(--space-5); }
 
 /* ---------- The clickers page (/clickers/, step 4.4) ----------
- * One tile per design: one column on a phone, two across from 37.5rem (600 px at the default size), four from 62.5rem, so the four designs never
- * leave one alone on a row. Each tile lists its keys and size as a short definition list, then its button.
+ * One tile per design: one column on a phone, two across from 37.5rem (600 px at the default size), four from
+ * 62.5rem, so the four designs never leave one alone on a row. Each tile lists its keys and size as a short
+ * definition list, then its button.
  */
 .designs { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
 @container page (min-width: 37.5rem) { .designs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -213,7 +214,7 @@ html { scroll-padding-top: var(--space-8); } /* an anchor lands below the sticky
  * One paper card per product, each topped with its product's color, side by side when there is room. The links at
  * the foot of each card share the footer's link row above.
  */
-.help { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); } /* one column that may not grow past the page */
+.help { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
 @container page (min-width: 56.25rem) { .help { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; } }
 .help__block { border-top: var(--space-2) solid var(--help-color); padding: var(--space-5); }
 .help__block h2 { font-size: var(--step-2); }
