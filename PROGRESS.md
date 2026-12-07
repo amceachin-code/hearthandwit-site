@@ -2,6 +2,56 @@
 
 A dated log of the work, newest first.
 
+## 2026-12-06, Redesign step 4.5: the support page
+
+Merged as pull request #11 (commit 5267442, merge commit b022f1b). It is live at https://hearthandwit.com/support/.
+
+### Changes
+
+- New page `support/index.html`, "Help and questions".
+  - The support address comes first, with a line that a person will write back.
+  - One card per product, in its color. Math Hound says where a child's progress lives, in the words of its privacy page: in the browser on the website, on the iPhone or iPad in the app, and nowhere else. It links Play, Privacy and data, Accessibility, and About Math Hound.
+  - The worksheets card says settings stay in the browser and links the worksheets and their privacy page.
+  - The clickers card says the shop opens on Etsy soon, and that orders, payment, returns, and shipping will go through Etsy under Etsy's privacy policy. Etsy shares a buyer's name and address with us only so we can ship. It links `/clickers/` and Etsy's privacy policy.
+  - There is no Cornice card (D8). Its help stays on its own site.
+- All five pages (`index.html`, `404.html`, `math-hound/index.html`, `clickers/index.html`, `support/index.html`) share one footer: the support address, then Help and questions, Math Hound privacy, and Worksheets privacy. It keeps the id `support`, because the home page is the App Store's support address and old `/#support` links still land there.
+- The nav's Support link goes to `/support/` on every page and is marked as the current page there. On `/support/` the footer's Help and questions link carries `aria-current="page"` too.
+- `style.css` went to `?v=9` on all five pages.
+- New script `tools/check-links.sh` checks every outside link on all five pages. It expects Etsy's 403 to curl and exits 1 on anything else that is not 200. It replaced the README's one-page curl line in the same pull request, and step 4.5's check in `PROJECTPLAN.md` now names it.
+- Step 7.3 of `PROJECTPLAN.md` now covers the support page's App Store line as well as the Math Hound page's, and its test checks both pages.
+- `tests/home.test.js` adds four tests: every page has the same footer with id `support` and a nav link to `/support/`; the support page has one card per product, each linking its privacy page or Etsy's; the footer's link to the support page is marked current there; and `tools/check-links.sh` reads every page.
+- `README.md` describes the new page, the shared footer, the five pages, the new tests, and the count of 60.
+
+### Decisions
+
+- The footer keeps the id `support` on every page, so the App Store's support address and old links still land on it.
+- No Cornice card, under D8.
+- Each product card says where its data lives in the words of that product's own privacy page. If a privacy page changes, its card changes with it.
+- Etsy's 403 to curl is expected, since the page opens in a browser. The link script reports it and does not fail on it.
+
+### Files touched
+
+- Added: `support/index.html`, `tools/check-links.sh`.
+- Changed: `index.html`, `404.html`, `math-hound/index.html`, `clickers/index.html`, `style.css`, `tests/home.test.js`, `PROJECTPLAN.md`, `tasks/todo.md`, `README.md`, `PROGRESS.md`.
+
+### Checks
+
+- `node --test tests/*.test.js`: 60 tests pass.
+- `sh tools/check-links.sh`: every outside link answered 200 except Etsy's privacy policy, which refuses curl with a 403. Opened in a browser, it loads.
+- Headless Chromium at 1280, 768, 390, and 320 on all five pages, with a network log, passed. There was no overflow, headings and landmarks were in order, the skip link came first, the only small targets were the home page's clicker names (their target is the whole tile), there were no console errors, and no request went to any outside host.
+- Not checked on a real iPad in Safari.
+
+### Next steps
+
+- Step 4.6, what is left of the `?v=` work. It is likely nothing more than confirming all five pages match, and the tests already hold them equal.
+- Step 4.3 `/cornice/` is on hold under D8.
+- Step 5, the Etsy shop, after D5 and D6. Then step 5.3 swaps the Coming soon buttons for the listings.
+- Step 6.1, Safari on the owner's iPad and iPhone with VoiceOver.
+- Step 6.2, the contrast script and forced colors.
+- Step 6.4, scan the printed QR codes.
+- Photos of real clicker prints, prices, and colors.
+- Step 7.3 when Math Hound 2.0 is released.
+
 ## 2026-12-06, Redesign step 4.4: the clickers page
 
 Merged as pull request #10 (commit f402893, merge commit dde4d46). It is live at https://hearthandwit.com/clickers/.

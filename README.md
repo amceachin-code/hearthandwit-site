@@ -1,8 +1,8 @@
 # hearthandwit-site
 
-The home page of Hearth & Wit, served by GitHub Pages at https://hearthandwit.com, a page for Math Hound at https://hearthandwit.com/math-hound/, and a page for the clickers at https://hearthandwit.com/clickers/. Plain HTML, three stylesheets (`tokens.css`, `components.css`, `style.css`), and a few font files, with no build step and no outside requests.
+The home page of Hearth & Wit, served by GitHub Pages at https://hearthandwit.com, a page for Math Hound at https://hearthandwit.com/math-hound/, a page for the clickers at https://hearthandwit.com/clickers/, and a support page at https://hearthandwit.com/support/. Plain HTML, three stylesheets (`tokens.css`, `components.css`, `style.css`), and a few font files, with no build step and no outside requests.
 
-The page is the home of a family brand: the headline "Things to do together", two doors to two themes (Learn together, Make and hold), a short tile for each product, the owner's promises, and the support address. It also serves as the App Store support and marketing page. See "The home page", "The Math Hound page", and "The clickers page" below.
+The page is the home of a family brand: the headline "Things to do together", two doors to two themes (Learn together, Make and hold), a short tile for each product, the owner's promises, and the shared footer with the support address. It also serves as the App Store support and marketing page. See "The home page", "The Math Hound page", "The clickers page", "The support page", and "The footer" below.
 
 The products themselves live in their own repositories and subdomains:
 
@@ -29,7 +29,7 @@ The name is written "Hearth & Wit" in the markup and shown lowercase by CSS, so 
 
 Step 4.1 of the redesign (pull request #7, 2026-12-06) rebuilt `index.html` on the design system, as round 4's I, split doors, on the quiet studio frame (decision D7). Decision D8 (pull request #8, the same day) took Cornice off the page, which left two doors. From top to bottom:
 
-- A sticky header with the logo and name and links to the two themes and Support. On a phone only Support shows, since the doors lead to the themes.
+- A sticky header with the logo and name and links to the two themes and Support, which goes to `/support/` (since step 4.5). On a phone only Support shows, since the doors lead to the themes.
 - The headline, "Things to do together", then a lead that opens with "Games for the table, sheets to print, clickers to hold." (the page description opens with the same line), then two doors. Each door is a white card whose picture panel is in that product's own look (Leo for Math Hound, a clicker render for the clickers). The whole card links to its theme.
 - Learn together (`#learn`): a tile for Math Hound, with its 2.1 home screen (`art/math-hound/home-phone.png`), "Play on the website", and a quiet "More about Math Hound" button that opens `/math-hound/`, and a tile for the printable worksheets, with a drawn sheet of the 4 times table.
 - Make and hold (`#make`): four clicker tiles (Leo's House, Leo's Walk, Collar Tag, Up and Away), "Opening on Etsy soon", a "See the clickers" button that opens `/clickers/`, and a note that the pictures are renders of the print models. Since step 4.4 each clicker's name links to its design on `/clickers/` (for example `/clickers/#leos-house`), and the link's target is stretched over the whole tile, so a tap anywhere on the tile opens that design. On a phone the row scrolls sideways; it is a labeled region that takes focus, so the arrow keys scroll it too.
@@ -40,7 +40,7 @@ Step 4.1 of the redesign (pull request #7, 2026-12-06) rebuilt `index.html` on t
   > Your stuff stays yours. Our apps never send your data anywhere, so we never see it, and we never sell or share it.
 
   The privacy claim was checked against the Times Tables Games and worksheets privacy pages; if either changes, these words change with it. When the shop opens, its own privacy note will say what Etsy keeps and that addresses are used only to ship.
-- The footer (`#support`), with the support address.
+- The footer (`#support`), the same on every page (see "The footer" below).
 
 Links shared before the redesign still land: `#math-hound` and `#worksheets` are the two tiles' ids, and an empty `<span id="times-tables-games">` sits in the Math Hound tile.
 
@@ -52,7 +52,7 @@ New pictures for the page are in `apps/`: `math-hound-icon.png` and the four cli
 
 ## The Math Hound page
 
-Step 4.2 of the redesign (pull request #9, 2026-12-06) added `math-hound/index.html`, served at https://hearthandwit.com/math-hound/. It keeps the site's header and footer. From top to bottom:
+Step 4.2 of the redesign (pull request #9, 2026-12-06) added `math-hound/index.html`, served at https://hearthandwit.com/math-hound/. It keeps the site's header and the shared footer. From top to bottom:
 
 - Math Hound's own look, with its sky, the name on its sign board on posts, and the 2.1 street (`art/math-hound/street.png`). The H1 is the name alone, and the tagline is a paragraph on the same board. Under it are "Play on the website" and a line that the iPhone and iPad app is on its way to the App Store. Version 2.0 waits at Apple, so there is no store link yet. Step 7.3 of `PROJECTPLAN.md` swaps the line for an App Store button on release and adds the button to Home's tile.
 - What a child does, with the three sides as cards in their roof colors, and Walk with Leo.
@@ -65,7 +65,7 @@ The page's styles are a section of `style.css`, and the houses and the walk shar
 
 ## The clickers page
 
-Step 4.4 of the redesign (pull request #10, 2026-12-06) added `clickers/index.html`, served at https://hearthandwit.com/clickers/. It keeps the site's header and footer. From top to bottom:
+Step 4.4 of the redesign (pull request #10, 2026-12-06) added `clickers/index.html`, served at https://hearthandwit.com/clickers/. It keeps the site's header and the shared footer. From top to bottom:
 
 - The headline, "Math Hound clickers", and a line that the shop opens on Etsy soon.
 - The designs: one tile each for Leo's House (`#leos-house`), Leo's Walk (`#leos-walk`), Collar Tag (`#collar-tag`), and Up and Away (`#up-and-away`). Each tile has its render from `apps/`, a line on what it is, and its keys and size, taken from the print plans in times-tables-games `docs/clicker/`. If a print plan changes, the tile changes with it. The grid shows one, two, or four columns, so no tile is left alone on a row.
@@ -87,6 +87,22 @@ The fonts are served from the site, never from Google. The home page uses only t
 - `fonts/atkinson-hyperlegible-400.woff2` and `fonts/atkinson-hyperlegible-700.woff2` are Atkinson Hyperlegible, Math Hound's UI face (`--mh-font-body`), with its license in `fonts/OFL-AtkinsonHyperlegible.txt`.
 - `fonts/fredoka-600-latin.woff2` is Fredoka, Math Hound's heading face (`--mh-font-head`).
 
+## The support page
+
+Step 4.5 of the redesign (pull request #11, 2026-12-06) added `support/index.html`, served at https://hearthandwit.com/support/. It keeps the site's header and footer, and the header's Support link is marked as the current page there. From top to bottom:
+
+- The headline, "Help and questions", and the support address, with a line that a person will write back.
+- One card per product, in its color. Each says where its data lives in the words of that product's own privacy page, so if a privacy page changes, its card changes with it.
+  - Math Hound (`#math-hound`): progress lives only on the family's own device, in the browser on the website and on the iPhone or iPad in the app. It links Play, Privacy and data, Accessibility, and About Math Hound. Its line that the app is on its way to the App Store falls under step 7.3 of `PROJECTPLAN.md`, like the Math Hound page's.
+  - The worksheets (`#worksheets`): settings stay in the browser. It links the worksheets and their privacy page.
+  - The clickers (`#clickers`): the shop opens on Etsy soon, and orders, payment, returns, and shipping will go through Etsy under Etsy's privacy policy. Etsy shares a buyer's name and address with us only so we can ship. It links `/clickers/` and Etsy's privacy policy.
+
+There is no Cornice card (D8). Its help stays on its own site.
+
+## The footer
+
+Since step 4.5 all five pages have the same footer: the support address, then links to Help and questions (`/support/`), Math Hound privacy, and Worksheets privacy. Its id stays `support` on every page, because the home page is the App Store's support address and links to `/#support` from before the support page still land on it. On `/support/` its Help and questions link is marked as the current page. `tests/home.test.js` fails if any page's footer differs from Home's.
+
 ## The redesign's design system
 
 The site is being redesigned as the home of a family brand. `PROJECTPLAN.md` is the plan. Step 1 made a design system for the new pages, and step 4.0 brought it in line with the owner's choice (decision D7, 2026-12-06):
@@ -95,7 +111,7 @@ The site is being redesigned as the home of a family brand. `PROJECTPLAN.md` is 
 - `components.css` builds the parts from those tokens: flat pill buttons, the doors, the product tile, the paper card, Math Hound's sign board, and `.visually-hidden` for words that only screen readers read (moved from `style.css` in step 4.4).
 - `DESIGN.md` documents the tokens and each component, with its states and accessibility notes.
 
-Since step 4.1 `index.html` and `404.html` load them, in that order, then `style.css`, since step 4.2 so does `math-hound/index.html`, and since step 4.4 so does `clickers/index.html`. `style.css` is layout only: it places the parts on the page and takes every color and space from the tokens.
+Since step 4.1 `index.html` and `404.html` load them, in that order, then `style.css`, since step 4.2 so does `math-hound/index.html`, since step 4.4 so does `clickers/index.html`, and since step 4.5 so does `support/index.html`. `style.css` is layout only: it places the parts on the page and takes every color and space from the tokens.
 
 Step 4.0 is done (pull request #6). The frame now uses Cornice's Bricolage Grotesque and Figtree, thin lines, soft card shadows, and flat round buttons that turn a deep shade on hover. Fredoka, Andika, the ink edge, the lip, and Math Hound's corners moved to `--mh-*` tokens, and only Math Hound's sign board uses them. The doors stack on a phone and stand side by side when there is room. At the owner's word, the Math Hound door has no line beside Leo. Tiles have a fixed 260 px picture.
 
@@ -104,7 +120,7 @@ The font files are in `fonts/`, served from the site:
 - `fonts/bricolage-grotesque-700.woff2`, with its license in `fonts/OFL-BricolageGrotesque.txt`.
 - `fonts/figtree-400.woff2`, `fonts/figtree-600.woff2`, and `fonts/figtree-700.woff2`, with their license in `fonts/OFL-Figtree.txt`.
 
-Three tests hold the rules. `tests/tokens.test.js` checks the contrast of every text pair, the type roles, the deep shades, the font licenses, and that fonts come only from the site's `fonts/` folder. `tests/components.test.js` checks that the components use no raw colors, that Math Hound's tokens stay on its sign board, that buttons are flat, and that every pressable part is at least 44 px tall. `tests/home.test.js` checks the four pages: every local file they load exists, the old anchors still land, every in-page link has a target, Flip Wits is gone, neither page mentions Cornice or skiing (D8), the promises match the latest "#### The promises" section of `PROJECTPLAN.md` word for word and paragraph for paragraph, all four pages load the same `?v=` tags, `style.css` has no raw colors and no comment inside a selector list, there are no inline styles, and each page has one H1 with the skip link first. For the Math Hound page it also checks that the H1 is the name alone, that Home's tile links to it and it links back to the clickers, and that it never has both the "on its way" line and a store link. For the clickers page it checks that there is one tile per design and Home leads to it, that every button is Coming soon and opens an email, that no page loads anything from Etsy, that the page names no price or age, and that each clicker named on Home is a link whose target covers its whole tile. Run them with Node, no install needed (56 tests pass):
+Three tests hold the rules. `tests/tokens.test.js` checks the contrast of every text pair, the type roles, the deep shades, the font licenses, and that fonts come only from the site's `fonts/` folder. `tests/components.test.js` checks that the components use no raw colors, that Math Hound's tokens stay on its sign board, that buttons are flat, and that every pressable part is at least 44 px tall. `tests/home.test.js` checks the five pages: every local file they load exists, the old anchors still land, every in-page link has a target, Flip Wits is gone, no page mentions Cornice or skiing (D8), the promises match the latest "#### The promises" section of `PROJECTPLAN.md` word for word and paragraph for paragraph, all five pages load the same `?v=` tags, `style.css` has no raw colors and no comment inside a selector list, there are no inline styles, and each page has one H1 with the skip link first. For the Math Hound page it also checks that the H1 is the name alone, that Home's tile links to it and it links back to the clickers, and that neither it nor the support page ever has both the "on its way" line and a store link. For the clickers page it checks that there is one tile per design and Home leads to it, that every button is Coming soon and opens an email, that no page loads anything from Etsy, that the page names no price or age, and that each clicker named on Home is a link whose target covers its whole tile. For the support page it checks that every page has the same footer with id `support` and a nav link to `/support/`, that there is one card per product, each linking its privacy page or Etsy's, that the footer's link to the page is marked current there, and that `tools/check-links.sh` reads every page. Run them with Node, no install needed (60 tests pass):
 
 ```
 node --test tests/*.test.js
@@ -127,7 +143,7 @@ The owner picked round 4's I, split doors, on round 3's E, the quiet studio fram
 
 ## Changing the stylesheet
 
-GitHub Pages lets browsers cache files for ten minutes, so a page change and a stylesheet change can arrive apart. When `tokens.css`, `components.css`, `style.css`, `favicon.svg`, or `logo.svg` changes, bump the `?v=` tag everywhere that file is linked in `index.html`, `404.html`, `math-hound/index.html`, `clickers/index.html`, and `support/index.html` so all five pages load the new file at once. `tests/home.test.js` fails if the pages' tags differ. `style.css` is at `?v=8` and `components.css` at `?v=3` since step 4.4. Pictures carry a `?v=` tag too; raise it when a picture is replaced.
+GitHub Pages lets browsers cache files for ten minutes, so a page change and a stylesheet change can arrive apart. When `tokens.css`, `components.css`, `style.css`, `favicon.svg`, or `logo.svg` changes, bump the `?v=` tag everywhere that file is linked in `index.html`, `404.html`, `math-hound/index.html`, `clickers/index.html`, and `support/index.html` so all five pages load the new file at once. `tests/home.test.js` fails if the pages' tags differ. `style.css` is at `?v=9` since step 4.5 and `components.css` at `?v=3` since step 4.4. Pictures carry a `?v=` tag too; raise it when a picture is replaced.
 
 ## Checking a change
 
