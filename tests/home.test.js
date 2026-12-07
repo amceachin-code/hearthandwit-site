@@ -14,6 +14,7 @@ const ROOT = path.join(__dirname, "..");
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const HOME = read("index.html");
 const LOST = read("404.html");
+const MH = read("math-hound/index.html");
 const PAGE_CSS = read("style.css").replace(/\/\*[\s\S]*?\*\//g, "");
 
 /**
@@ -31,7 +32,7 @@ function localFiles(html) {
 const text = (html) => html.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
 
 test("every local file the home page and the 404 page load exists", () => {
-  for (const [name, html] of [["index.html", HOME], ["404.html", LOST]]) {
+  for (const [name, html] of [["index.html", HOME], ["404.html", LOST], ["math-hound/index.html", MH]]) {
     const files = localFiles(html);
     assert.ok(files.length >= 3, name + " lists " + files.length + " files");
     for (const f of files) assert.ok(fs.existsSync(path.join(ROOT, f)), name + " loads a missing file: " + f);
@@ -66,13 +67,14 @@ test("the promises are the owner's words, exactly as PROJECTPLAN.md last records
 });
 
 test("skiing has left the company site (decision D8)", () => {
-  assert.doesNotMatch(text(HOME) + text(LOST), /\b(?:ski|skis|skiing|cornice)\b/i);
+  assert.doesNotMatch(text(HOME) + text(LOST) + text(MH), /\b(?:ski|skis|skiing|cornice)\b/i);
 });
 
-test("both pages load the same stylesheet versions, so a raised ?v= is raised on both", () => {
+test("every page loads the same stylesheet versions, so a raised ?v= is raised on both", () => {
   const versions = (html) => [...html.matchAll(/href="\/?((?:tokens|components|style)\.css\?v=\d+)"/g)].map((m) => m[1]);
   assert.strictEqual(versions(HOME).length, 3);
   assert.deepStrictEqual(versions(LOST), versions(HOME));
+  assert.deepStrictEqual(versions(MH), versions(HOME));
 });
 
 test("the page stylesheet has no raw colors: every color comes from tokens.css", () => {
@@ -81,12 +83,26 @@ test("the page stylesheet has no raw colors: every color comes from tokens.css",
 });
 
 test("neither page uses inline style attributes", () => {
-  assert.doesNotMatch(HOME + LOST, /\sstyle="/);
+  assert.doesNotMatch(HOME + LOST + MH, /\sstyle="/);
+});
+
+test("the Math Hound page's H1 is the name alone (the tagline is a paragraph beside it)", () => {
+  assert.match(MH, /<h1 id="mh-title">[^<]*<img[^>]*>Math Hound<\/h1>/);
 });
 
 test("each page has one H1 and a skip link first", () => {
-  for (const html of [HOME, LOST]) {
+  for (const html of [HOME, LOST, MH]) {
     assert.strictEqual((html.match(/<h1\b/g) || []).length, 1);
     assert.match(html, /<body>\s*<a class="skip" href="#main">/);
   }
+});
+
+test("the Math Hound page: the home tile links to it, and it links back to the clickers (step 4.2)", () => {
+  assert.match(HOME, /<article id="math-hound"[\s\S]*?href="\/math-hound\/"[\s\S]*?<\/article>/);
+  assert.match(MH, /href="\/#make"/);
+  assert.match(MH, /href="https:\/\/timestables\.hearthandwit\.com\/"/);
+  // Until 2.0 is in the App Store the page says so and links no listing; after (step 7.3) the line goes. Never both.
+  const soon = /on its way to the App Store/.test(MH);
+  const store = /apps\.apple\.com/.test(MH);
+  assert.ok(soon !== store, "the page needs exactly one of the 'on its way' line and a store link");
 });

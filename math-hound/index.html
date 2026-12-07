@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Hound: math you can play · Hearth &amp; Wit</title>
+<meta name="description" content="Math Hound is math practice you can play: adding and taking away, times tables, and division, with a dog named Leo to walk to the park. No ads, no account, and nothing collected.">
+<meta property="og:title" content="Math Hound: math you can play">
+<meta property="og:description" content="Adding and taking away, times tables, and division, with a dog named Leo. No ads, no account, and nothing collected.">
+<meta property="og:url" content="https://hearthandwit.com/math-hound/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fff9f3">
+<link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
+<!-- Paths start at the site root, as on the 404 page. The stylesheets and their ?v= tags match index.html; raise
+     them together (tests/home.test.js holds that). -->
+<link rel="stylesheet" href="/tokens.css?v=1">
+<link rel="stylesheet" href="/components.css?v=2">
+<link rel="stylesheet" href="/style.css?v=7">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <a class="brand" href="/"><img src="/logo.svg?v=4" alt="" width="30" height="30"><span class="wordmark">Hearth <span class="amp">&amp;</span> Wit</span></a>
+  <nav aria-label="Sections">
+    <a class="top__theme" href="/#learn">Learn</a>
+    <a class="top__theme" href="/#make">Make</a>
+    <a href="#support">Support</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- Math Hound's own page, so Math Hound's own look (DESIGN.md, "Sign board"): its sky, its sign board on posts for
+       the name, and the app's street. The rest of the page keeps the company frame. -->
+  <section class="mh-hero" aria-labelledby="mh-title">
+    <div class="mh-hero__inner">
+      <!-- The board holds the H1 and the tagline as two elements, so the heading a screen reader lists is the name alone. -->
+      <div class="sign sign--posts mh-sign"><h1 id="mh-title"><img class="name-icon" src="/apps/math-hound-icon.png?v=1" alt="" width="256" height="256">Math Hound</h1><p>Math you can play, with a dog named Leo</p></div>
+      <img class="mh-hero__street" src="/art/math-hound/street.png?v=1" width="2732" height="2048" alt="Math Hound's home screen: a street with three houses, Plus and Minus for ages 5 to 7, Times tables for tables 1 to 12, and Division, with Leo the dog on the road and a sign that says Pick a house to start.">
+      <div class="mh-hero__actions">
+        <a class="press press--mh" href="https://timestables.hearthandwit.com/">Play on the website</a>
+        <!-- Until Math Hound 2.0 is in the App Store (PROJECTPLAN.md, step 7.3): then this line becomes a store button. -->
+        <p class="mh-hero__soon">The iPhone and iPad app is on its way to the App Store.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="theme" aria-labelledby="child-title">
+    <h2 id="child-title">What a child does</h2>
+    <p class="lead">Pick a house on the street, then play. Each house is a side of the game.</p>
+    <ul class="houses">
+      <li class="house--plus"><h3>Plus and Minus</h3><p>Adding and taking away up to 20, for ages 5 to 7.</p></li>
+      <li class="house--times"><h3>Times tables</h3><p>Tables 1 to 12: learn a table, practice it, then try a speed test.</p></li>
+      <li class="house--div"><h3>Division</h3><p>The same facts the other way round.</p></li>
+    </ul>
+    <div class="walk">
+      <img src="/art/math-hound/leo.png?v=1" width="783" height="549" alt="">
+      <div>
+        <h3>Walk with Leo</h3>
+        <p>Each round of facts walks Leo another street toward the park. Leo grows from Puppy to Top Dog, and new places open on the way, like Shell Beach and Snowy Hill. Along the path wait puzzles like Secret Squares and Leo's Dash, and Tug of war, where two children play on one screen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="theme" aria-labelledby="grown-title">
+    <h2 id="grown-title">What a grown-up sees</h2>
+    <ul class="facts">
+      <li><h3>A chart of every fact</h3><p>Each fact is marked learned or still learning, so you can see where to help.</p></li>
+      <li><h3>Diplomas</h3><p>Diplomas to earn as tables are learned, with a certificate to print on the website.</p></li>
+      <li><h3>Misses are never red</h3><p>A wrong answer is never shown in red. The game shows the right answer and the child types it in, and the end of a round says plainly how it went.</p></li>
+      <li><h3>Nothing collected</h3><p>No account, no ads, no tracking. Progress stays on your own device.</p></li>
+    </ul>
+    <div class="tile__links"><a href="https://timestables.hearthandwit.com/privacy/">Privacy and data</a><a href="https://timestables.hearthandwit.com/accessibility/">Accessibility</a></div>
+  </section>
+
+  <!-- The plan's "Hold it in your hand": the clickers, until their own page (step 4.4) links here instead. -->
+  <section class="theme" aria-labelledby="hold-title">
+    <h2 id="hold-title">Hold it in your hand</h2>
+    <a class="door door--ck mh-hold" href="/#make">
+      <span class="door__panel"><img src="/apps/clicker-leos-house.jpg?v=1" alt="" width="560" height="700"></span>
+      <span class="door__words"><b>Math Hound clickers</b><span>Real clicky keys with Leo and the four signs. Opening on Etsy soon.</span></span>
+      <span class="door__go" aria-hidden="true">→</span>
+    </a>
+  </section>
+</main>
+
+<footer id="support" class="foot">
+  <div class="foot__inner">
+    <div>
+      <h2>Support</h2>
+      <p>Questions, bugs, or ideas? Email <a href="mailto:support@hearthandwit.com">support@hearthandwit.com</a>.</p>
+    </div>
+    <p class="wordmark foot__mark">Hearth <span class="amp">&amp;</span> Wit</p>
+  </div>
+</footer>
+</body>
+</html>
