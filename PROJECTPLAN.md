@@ -125,6 +125,7 @@ What Etsy brings with it:
 | D4 | Which apps stay | Answered: Math Hound and worksheets; Flip Wits leaves |
 | D5 | The children's product question above | Owner decides before the shop goes live; the rest of the site does not wait on it |
 | D6 | Prices, colors offered, and who prints and ships | Owner |
+| D8 | Skiing on the company site | Answered 2026-12-06: Cornice leaves hearthandwit.com for now (a peer's suggestion, the owner agreed). The Get outside door, section, and nav link go; the page keeps two doors, Learn together and Make and hold. Cornice's own site and TestFlight are untouched. |
 
 ## Steps in detail
 
@@ -390,6 +391,16 @@ A first rewrite, "How we make things", went to the owner with three other direct
 > Your stuff stays yours. Math Hound never sends anything anywhere. Cornice keeps your location and ski days on your phone. Only the notes and photos you choose to share from your ski adventures ever leave it.
 
 Each claim was checked against the source: Math Hound's privacy page (nothing collected or sent), Cornice's privacy page (location and recorded days stay on the phone; posts go to its server), and both apps' code (no notifications in either; neither keeps a daily streak). If a later version of either app changes any of these, this section changes with it. Step 4.1 uses these words, and step 6 rereads them against both privacy pages.
+
+#### The promises without skiing (2026-12-06, decision D8)
+
+With Cornice off the page, the promises could no longer speak of a ski map or ski days. The owner sent a new draft; three revisions came back (a concrete opening in place of "mindful practice and experiences", no second "no ads", and a privacy claim that stays true once Etsy orders bring in shipping addresses), and the owner chose the first. The claim was checked against the Times Tables Games and worksheets privacy pages (nothing collected or sent; settings stay in the browser). These words replace the ones above on the page:
+
+> We make things to be used with care, a little at a time, alongside someone you like. So there are no ads, no streaks to keep alive, and no buzzing reminders. When you're done, put it down and go have fun.
+>
+> Your stuff stays yours. Our apps never send your data anywhere, so we never see it, and we never sell or share it.
+
+When the shop opens, its own privacy note says what Etsy keeps and that addresses are used only to ship.
 
 ### Step 4. Build the pages
 
