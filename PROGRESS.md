@@ -4,7 +4,7 @@ A dated log of the work, newest first.
 
 ## 2026-12-06, Redesign step 6.2: contrast, forced colors, reduced motion, 200% text
 
-Branch `redesign-6-2-checks`. Checked all five pages (`/`, `/math-hound/`, `/clickers/`, `/support/`, `404.html`) in headless Chromium with a script that is not in the repository (it uses the machine's cached Playwright).
+Branch `redesign-6-2-checks`, merged as PR #12 (merge commit 60b32c1) and live; all five live pages load `style.css?v=10`. Checked all five pages (`/`, `/math-hound/`, `/clickers/`, `/support/`, `404.html`) in headless Chromium with a script that is not in the repository (it uses the machine's cached Playwright).
 
 ### Results
 
