@@ -123,3 +123,48 @@ html { scroll-padding-top: var(--space-8); } /* an anchor lands below the sticky
 /* ---------- The 404 page: one paper card under the header ---------- */
 .lost { padding-block: var(--space-8); min-height: 50vh; }
 .lost .paper { max-width: var(--measure); }
+
+/* ---------- The Math Hound page (/math-hound/, step 4.2) ----------
+ * Math Hound's own page wears its own look at the top: the app's sky across the window, the name on Math Hound's
+ * sign board on posts, and the app's street under it. Below that the page goes back to the company frame.
+ */
+.mh-hero { background: linear-gradient(var(--sky-top), var(--sky-low)); border-bottom: var(--hairline); }
+.mh-hero__inner {
+  box-sizing: border-box; max-width: var(--page-max); margin-inline: auto; padding: var(--space-6) var(--space-4) var(--space-6);
+  display: grid; justify-items: center; gap: var(--space-5); text-align: center;
+}
+/* The sign board holds the H1 (Math Hound's own face at the H1 size, the app icon beside the name) and the tagline. */
+.mh-sign { margin-bottom: var(--space-7); }
+.mh-sign h1 { display: flex; justify-content: center; align-items: center; gap: var(--space-3); margin: 0; font: inherit; font-size: var(--step-4); letter-spacing: 0; }
+.mh-sign p { margin: var(--space-1) auto 0; font: 400 var(--step-0)/var(--leading-body) var(--mh-font-body); color: var(--ink-soft); }
+.mh-sign .name-icon { width: 1em; height: 1em; }
+.mh-hero__street { width: 100%; max-width: 760px; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+.mh-hero__actions { display: grid; justify-items: center; gap: var(--space-3); }
+.mh-hero__soon { margin: 0; color: var(--ink-soft); }
+
+/* The three houses, as cards topped with each house's roof color (the street above already shows the houses
+ * themselves): one column on a phone, three across when there is room. */
+.houses { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+/* The houses and the walk share one card: white, a hairline, round corners, a soft shadow. */
+.houses li, .walk { padding: var(--space-5); background: var(--card); border: var(--hairline); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+.houses li { border-top: var(--space-2) solid var(--house-roof); }
+.houses h3 { font-size: var(--step-1); margin-bottom: var(--space-2); }
+.houses p { color: var(--ink-soft); margin: 0; }
+.house--plus { --house-roof: var(--roof-plus); }
+.house--times { --house-roof: var(--roof-times); }
+.house--div { --house-roof: var(--roof-div); }
+
+/* Walk with Leo: Leo beside the words when there is room, above them on a phone. */
+.walk { margin-top: var(--space-7); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); }
+.walk img { width: 10rem; height: auto; flex: none; }
+.walk > div { flex: 1 1 18rem; }
+.walk p { margin: 0; color: var(--ink-soft); }
+
+/* What a grown-up sees: four short facts, two across when there is room. */
+.facts { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; gap: var(--space-5) var(--space-7); }
+@media (min-width: 760px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.facts h3 { font-size: var(--step-1); margin-bottom: var(--space-2); }
+.facts p { color: var(--ink-soft); margin: 0; }
+
+/* Hold it in your hand: one door, at most the width of a reading line. */
+.mh-hold { max-width: var(--measure); }
