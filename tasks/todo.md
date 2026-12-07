@@ -28,6 +28,7 @@
 - [x] Step 6.2: contrast, forced colors, reduced motion, 200% text (branch redesign-6-2-checks)
 - [ ] Step 5: D5 is hold until checked; D6 partly answered (owner prints and ships; cost sheet made, prices and colors open)
 - [ ] Step 6.4: QR codes in the four print files read as hearthandwit.com; phone scans of printed clickers owed
+- [x] Step 6.3: the App Store support URL, privacy URL and /support/ answer live and name Math Hound (2026-12-07)
 - [ ] Step 6.1: Safari on iPad and iPhone. Larger Text done in the Simulator (PR #13, merged and live); VoiceOver and page zoom on the owner's devices still owed
 - [x] Cornice's web link: https://cornice.hearthandwit.com/ is live (2026-12-06); privacy at /privacy/. Use both on the /cornice/ page in step 4
 - [ ] Clicker photos: real prints, not the print-plan mock-up sheets, before step 3's tiles

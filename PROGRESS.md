@@ -2,6 +2,16 @@
 
 A dated log of the work, newest first.
 
+## 2026-12-07, Redesign step 6.3: the App Store support URL
+
+Math Hound's App Store Connect listing gives `https://hearthandwit.com` as its support and marketing URL and `https://timestables.hearthandwit.com/privacy/` as its privacy policy URL (times-tables-games, `ios/README.md`). Checked live with curl:
+
+- `https://hearthandwit.com` answers 200 and names Math Hound. Its footer gives support@hearthandwit.com and links to `/support/`.
+- `https://hearthandwit.com/support/` answers 200, with sections for Math Hound, the worksheets and the clickers, and the support address.
+- The privacy policy URL answers 200 and still has its section on the app for iPhone and iPad, which App Review reads.
+
+Nothing changed in the site. Since D8, Cornice's support lives on its own site and is not checked here.
+
 ## 2026-12-06, Redesign step 6.4, part one: the QR codes in the print files
 
 Before anyone scans a printed clicker, checked that each design's print file carries the right code. The clicker repo's own decode tests (`docs/clicker/test_qrback.py`, `test_outings.py` in times-tables-games) could not run on this Mac: they need `manifold3d`, `segno` and `opencv`, none installed, and installing them needs the owner's OK. Instead a scratch script (not in either repository) read each design's dark-brown part from its STL, drew the faces at the print's back at 0.05 mm per pixel, and had Apple's Vision framework read the picture.
