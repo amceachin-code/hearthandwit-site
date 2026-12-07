@@ -2,6 +2,51 @@
 
 A dated log of the work, newest first.
 
+## 2026-12-06, Decision D8: skiing leaves the company site
+
+Merged as pull request #8 (commit 222e7d8, merge commit ac2da87). It is live on hearthandwit.com.
+
+### Changes
+
+- Cornice: 3D Ski Maps left hearthandwit.com for now. The Get outside door, its section, and its nav link are gone, so the home page has two doors, Learn together and Make and hold.
+- The lead line and the page description now open with "Games for the table, sheets to print, clickers to hold."
+- `404.html` links Math Hound and the worksheets only.
+- `apps/cornice-icon.svg` and `apps/cornice-mountain.jpg` were deleted.
+- `style.css` lost the wide tile rules that only Cornice used.
+- The promises are the owner's chosen version 1, recorded in `PROJECTPLAN.md` under "The promises without skiing":
+  > We make things to be used with care, a little at a time, alongside someone you like. So there are no ads, no streaks to keep alive, and no buzzing reminders. When you're done, put it down and go have fun.
+  >
+  > Your stuff stays yours. Our apps never send your data anywhere, so we never see it, and we never sell or share it.
+- `tests/home.test.js`: the promises test reads the latest "#### The promises" section in `PROJECTPLAN.md` and checks the paragraph count. A new test fails if ski words or Cornice come back to either page.
+- `PROJECTPLAN.md` records D8 and the new promises, and marks step 4.3 (`/cornice/`) on hold.
+- `README.md`: the product list, the home page section, the 404 note, the picture list, the promises, and the test list now describe the two-door page, with a short note that Cornice left under D8. The test count is 48.
+
+### Decisions
+
+- D8: Cornice leaves the company site for now. A peer suggested it and the owner agreed. Cornice's own site (cornice.hearthandwit.com) and its TestFlight are untouched.
+- Cornice's colors and its door and tile styles stay in `tokens.css` and `components.css`, so it can come back without new design work.
+- The owner chose version 1 of three revisions of their draft promises. The privacy claim was checked against the Times Tables Games and worksheets privacy pages (nothing collected or sent; settings stay in the browser).
+- When the shop opens, its own privacy note says what Etsy keeps and that addresses are used only to ship. The promises speak only for the apps.
+
+### Files touched
+
+- Deleted: `apps/cornice-icon.svg`, `apps/cornice-mountain.jpg`.
+- Changed: `index.html`, `404.html`, `style.css`, `tests/home.test.js`, `PROJECTPLAN.md`, `README.md`, `PROGRESS.md`.
+
+### Checks
+
+- `node --test tests/*.test.js`: 48 tests pass.
+- Headless Chromium at 1280, 768, 390, and 320 passed. The page is 3,244 px tall on a 390 px phone, down from 4,364.
+- Not checked on a real iPhone or iPad in Safari.
+
+### Next steps
+
+- 4.2 `/math-hound/`, 4.4 `/clickers/`, 4.5 support, and 4.6 the new pages' `?v=` tags.
+- Step 4.3 `/cornice/` is on hold under D8.
+- Step 5, the Etsy shop, after D5 and D6.
+- Photos of real clicker prints in place of the renders.
+- Check the live site in Safari on an iPad.
+
 ## 2026-12-06, Redesign step 4.1: the new home page
 
 Merged as pull request #7 (commit 640a4cb, merge commit 35d7666). It is live on hearthandwit.com.

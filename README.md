@@ -2,15 +2,14 @@
 
 The home page of Hearth & Wit, served by GitHub Pages at https://hearthandwit.com. Plain HTML, three stylesheets (`tokens.css`, `components.css`, `style.css`), and a few font files, with no build step and no outside requests.
 
-The page is the home of a family brand: the headline "Things to do together", three doors to three themes (Learn together, Get outside, Make and hold), a short tile for each product, the owner's promises, and the support address. It also serves as the App Store support and marketing page. See "The home page" below.
+The page is the home of a family brand: the headline "Things to do together", two doors to two themes (Learn together, Make and hold), a short tile for each product, the owner's promises, and the support address. It also serves as the App Store support and marketing page. See "The home page" below.
 
 The products themselves live in their own repositories and subdomains:
 
 - Math Hound (Times Tables Games on the web): https://timestables.hearthandwit.com/
 - Printable worksheets: https://worksheets.hearthandwit.com/
-- Cornice: 3D Ski Maps: https://cornice.hearthandwit.com/ (and on TestFlight, https://testflight.apple.com/join/MHu7Kes2)
 
-Flip Wits left the page in step 4.1 (decision D4). Its own site at https://flipwits.hearthandwit.com/ is untouched.
+Flip Wits left the page in step 4.1 (decision D4). Its own site at https://flipwits.hearthandwit.com/ is untouched. Cornice: 3D Ski Maps left the page under decision D8 (pull request #8, 2026-12-06), at a peer's suggestion that the owner agreed with. Its own site at https://cornice.hearthandwit.com/ and its TestFlight are untouched, and its colors and door and tile styles stay in `tokens.css` and `components.css` so it can come back.
 
 ## DNS
 
@@ -28,23 +27,28 @@ The name is written "Hearth & Wit" in the markup and shown lowercase by CSS, so 
 
 ## The home page
 
-Step 4.1 of the redesign (pull request #7, 2026-12-06) rebuilt `index.html` on the design system, as round 4's I, split doors, on the quiet studio frame (decision D7). From top to bottom:
+Step 4.1 of the redesign (pull request #7, 2026-12-06) rebuilt `index.html` on the design system, as round 4's I, split doors, on the quiet studio frame (decision D7). Decision D8 (pull request #8, the same day) took Cornice off the page, which left two doors. From top to bottom:
 
-- A sticky header with the logo and name and links to the three themes and Support. On a phone only Support shows, since the doors lead to the themes.
-- The headline, "Things to do together", a short lead, and three doors. Each door is a white card whose picture panel is in that product's own look (Leo for Math Hound, contour lines and the icon for Cornice, a clicker render for the clickers). The whole card links to its theme.
+- A sticky header with the logo and name and links to the two themes and Support. On a phone only Support shows, since the doors lead to the themes.
+- The headline, "Things to do together", then a lead that opens with "Games for the table, sheets to print, clickers to hold." (the page description opens with the same line), then two doors. Each door is a white card whose picture panel is in that product's own look (Leo for Math Hound, a clicker render for the clickers). The whole card links to its theme.
 - Learn together (`#learn`): a tile for Math Hound, with its 2.1 home screen (`art/math-hound/home-phone.png`), and a tile for the printable worksheets, with a drawn sheet of the 4 times table.
-- Get outside (`#outside`): a wide tile for Cornice: 3D Ski Maps, with its real screen (`apps/cornice-mountain.jpg`), the TestFlight public link, the browser version, and its privacy page.
 - Make and hold (`#make`): four clicker tiles (Leo's House, Leo's Walk, Collar Tag, Up and Away), "Opening on Etsy soon", and a note that the pictures are renders of the print models. On a phone the row scrolls sideways; it is a labeled region that takes focus, so the arrow keys scroll it too.
-- How we make things: the owner's promises, word for word as `PROJECTPLAN.md` records them ("The promises"). They took the place of a separate About section. Every claim matches both apps' privacy pages; if either app changes, these words change with it.
+- How we make things: the owner's promises, word for word as the latest promises section of `PROJECTPLAN.md` records them ("The promises without skiing", D8). They took the place of a separate About section. The owner chose them from three revisions of their own draft:
+
+  > We make things to be used with care, a little at a time, alongside someone you like. So there are no ads, no streaks to keep alive, and no buzzing reminders. When you're done, put it down and go have fun.
+  >
+  > Your stuff stays yours. Our apps never send your data anywhere, so we never see it, and we never sell or share it.
+
+  The privacy claim was checked against the Times Tables Games and worksheets privacy pages; if either changes, these words change with it. When the shop opens, its own privacy note will say what Etsy keeps and that addresses are used only to ship.
 - The footer (`#support`), with the support address.
 
 Links shared before the redesign still land: `#math-hound` and `#worksheets` are the two tiles' ids, and an empty `<span id="times-tables-games">` sits in the Math Hound tile.
 
 The worksheet is a drawing in HTML and CSS (`.sheet` in `style.css`), one element with `role="img"` and an `aria-label`. Its parts carry `aria-hidden="true"` as well, because Chromium does not hide the children of a `role="img"` element on its own; keep that on any part added to it.
 
-`404.html` moved to the new look in the same pull request, since it loaded `style.css`: a paper card under the same header, linking Math Hound, the worksheets, and Cornice.
+`404.html` moved to the new look in the same pull request, since it loaded `style.css`: a paper card under the same header, linking Math Hound and the worksheets (Cornice's link went with D8).
 
-New pictures for the page are in `apps/`: `math-hound-icon.png`, `cornice-icon.svg`, `cornice-mountain.jpg`, and the four clicker renders `clicker-leos-house.jpg`, `clicker-leos-walk.jpg`, `clicker-collar-tag.jpg`, `clicker-up-and-away.jpg`. The renders stand in until there are photos of real prints, and Cornice's door is meant to get a crop of its real 3D map.
+New pictures for the page are in `apps/`: `math-hound-icon.png` and the four clicker renders `clicker-leos-house.jpg`, `clicker-leos-walk.jpg`, `clicker-collar-tag.jpg`, `clicker-up-and-away.jpg`. The renders stand in until there are photos of real prints. Cornice's two pictures, `apps/cornice-icon.svg` and `apps/cornice-mountain.jpg`, were deleted under D8.
 
 ### Math Hound's old screenshot
 
@@ -66,14 +70,14 @@ The site is being redesigned as the home of a family brand. `PROJECTPLAN.md` is 
 
 Since step 4.1 both `index.html` and `404.html` load them, in that order, then `style.css`. `style.css` is layout only: it places the parts on the page and takes every color and space from the tokens.
 
-Step 4.0 is done (pull request #6). The frame now uses Cornice's Bricolage Grotesque and Figtree, thin lines, soft card shadows, and flat round buttons that turn a deep shade on hover. Fredoka, Andika, the ink edge, the lip, and Math Hound's corners moved to `--mh-*` tokens, and only Math Hound's sign board uses them. The doors stack on a phone and stand three across when there is room. At the owner's word, the Math Hound door has no line beside Leo. Tiles have a fixed 260 px picture.
+Step 4.0 is done (pull request #6). The frame now uses Cornice's Bricolage Grotesque and Figtree, thin lines, soft card shadows, and flat round buttons that turn a deep shade on hover. Fredoka, Andika, the ink edge, the lip, and Math Hound's corners moved to `--mh-*` tokens, and only Math Hound's sign board uses them. The doors stack on a phone and stand side by side when there is room. At the owner's word, the Math Hound door has no line beside Leo. Tiles have a fixed 260 px picture.
 
 The font files are in `fonts/`, served from the site:
 
 - `fonts/bricolage-grotesque-700.woff2`, with its license in `fonts/OFL-BricolageGrotesque.txt`.
 - `fonts/figtree-400.woff2`, `fonts/figtree-600.woff2`, and `fonts/figtree-700.woff2`, with their license in `fonts/OFL-Figtree.txt`.
 
-Three tests hold the rules. `tests/tokens.test.js` checks the contrast of every text pair, the type roles, the deep shades, the font licenses, and that fonts come only from the site's `fonts/` folder. `tests/components.test.js` checks that the components use no raw colors, that Math Hound's tokens stay on its sign board, that buttons are flat, and that every pressable part is at least 44 px tall. `tests/home.test.js` checks the two pages: every local file they load exists, the old anchors still land, every in-page link has a target, Flip Wits is gone, the promises match `PROJECTPLAN.md` word for word, both pages load the same `?v=` tags, `style.css` has no raw colors, there are no inline styles, and each page has one H1 with the skip link first. Run them with Node, no install needed (47 tests pass):
+Three tests hold the rules. `tests/tokens.test.js` checks the contrast of every text pair, the type roles, the deep shades, the font licenses, and that fonts come only from the site's `fonts/` folder. `tests/components.test.js` checks that the components use no raw colors, that Math Hound's tokens stay on its sign board, that buttons are flat, and that every pressable part is at least 44 px tall. `tests/home.test.js` checks the two pages: every local file they load exists, the old anchors still land, every in-page link has a target, Flip Wits is gone, neither page mentions Cornice or skiing (D8), the promises match the latest "#### The promises" section of `PROJECTPLAN.md` word for word and paragraph for paragraph, both pages load the same `?v=` tags, `style.css` has no raw colors, there are no inline styles, and each page has one H1 with the skip link first. Run them with Node, no install needed (48 tests pass):
 
 ```
 node --test tests/*.test.js
