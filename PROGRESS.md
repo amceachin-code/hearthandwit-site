@@ -2,6 +2,52 @@
 
 A dated log of the work, newest first.
 
+## 2026-12-06, Redesign step 4.2: the Math Hound page
+
+Merged as pull request #9 (commit 7746c5c, merge commit c0b41dc). It is live at https://hearthandwit.com/math-hound/.
+
+### Changes
+
+- New page `math-hound/index.html`.
+  - The top wears Math Hound's look, with its sky, the name on its sign board on posts, and the 2.1 street (`art/math-hound/street.png`). Under it are "Play on the website" and a line that the iPhone and iPad app is on its way to the App Store. Version 2.0 waits at Apple, so there is no store link yet.
+  - What a child does shows the three sides as cards in their roof colors, and Walk with Leo.
+  - What a grown-up sees covers the chart of every fact, the diplomas, misses that are never shown in red, and nothing collected, with links to the privacy and accessibility pages.
+  - Hold it in your hand is a door to the clickers on Home until step 4.4 gives them a page.
+  - Every claim was checked against the Times Tables Games README and code.
+- Home's Math Hound tile has a quiet "More about Math Hound" button. `#math-hound` and `#times-tables-games` still land on that tile.
+- The page's styles are a new section of `style.css`. `style.css` went to `?v=7` on all three pages.
+- `PROJECTPLAN.md` adds step 7.3. When 2.0 is in the App Store, the "on its way" line becomes an App Store button, and Home's tile gets the button too.
+- A review pass before the merge made the H1 the name alone, with the tagline as a paragraph on the same board. It also made the home button quiet, added step 7.3 and its test, shared one card rule between the houses and the walk, and dropped a rule that did nothing.
+- `tests/home.test.js` covers the new page. Its loaded files exist, its `?v=` tags match the other pages, its H1 is the name alone, Home's tile links to it, it links back to the clickers, and it never has both the "on its way" line and a store link.
+- `README.md` describes the new page, its place in the design system, the picture it uses, the three pages that share `?v=` tags, and the test count of 50.
+
+### Decisions
+
+- No App Store link until 2.0 is released. Step 7.3 makes the swap, and a test holds the page to exactly one of the line and a store link.
+- The house pictures in `art/math-hound/` are not used, because the street already shows the houses.
+- The clickers get a door back to Home for now, not a page, until step 4.4.
+- The page's styles live in `style.css` rather than a new stylesheet, so all three pages still share the same three files and tags.
+
+### Files touched
+
+- Added: `math-hound/index.html`.
+- Changed: `index.html`, `404.html`, `style.css`, `tests/home.test.js`, `PROJECTPLAN.md`, `tasks/todo.md`, `README.md`, `PROGRESS.md`.
+
+### Checks
+
+- `node --test tests/*.test.js`: 50 tests pass.
+- Headless Chromium at 1280, 768, 390, and 320 passed, with no overflow, one H1 and no skipped heading levels, landmarks, the skip link first, no small targets, every image loaded, and no console errors.
+- Not checked on a real iPad in Safari.
+
+### Next steps
+
+- 4.4 `/clickers/`, 4.5 support, and 4.6 the new pages' `?v=` tags.
+- Step 4.3 `/cornice/` is on hold under D8.
+- Step 5, the Etsy shop, after D5 and D6.
+- Step 7.3 when Math Hound 2.0 is released.
+- Photos of real clicker prints in place of the renders.
+- Check the live site in Safari on an iPad.
+
 ## 2026-12-06, Decision D8: skiing leaves the company site
 
 Merged as pull request #8 (commit 222e7d8, merge commit ac2da87). It is live on hearthandwit.com.
