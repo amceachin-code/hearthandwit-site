@@ -154,3 +154,13 @@ sh tools/check-links.sh
 ```
 
 It prints each link's status and exits 1 if any is not 200. Etsy refuses curl with a 403 but opens in a browser, so its 403 is reported as expected.
+
+## Working on a branch
+
+Make each branch's worktree inside the repo, in `.claude/worktrees/`, which git ignores:
+
+```
+git worktree add .claude/worktrees/<branch> -b <branch>
+```
+
+After the branch merges, remove the worktree with `git worktree remove .claude/worktrees/<branch>` and delete the branch locally and on GitHub. Until 2026-12-06 worktrees went in `~/projects/hw-site-*`; those are gone.

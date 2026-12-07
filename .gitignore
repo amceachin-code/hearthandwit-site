@@ -1,0 +1,3 @@
+# Git worktrees for feature branches live here, inside the repo,
+# so they stop piling up as hw-site-* folders in ~/projects.
+.claude/worktrees/
