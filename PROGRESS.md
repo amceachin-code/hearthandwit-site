@@ -2,6 +2,23 @@
 
 A dated log of the work, newest first.
 
+## 2026-12-06, Redesign step 6.4, part one: the QR codes in the print files
+
+Before anyone scans a printed clicker, checked that each design's print file carries the right code. The clicker repo's own decode tests (`docs/clicker/test_qrback.py`, `test_outings.py` in times-tables-games) could not run on this Mac: they need `manifold3d`, `segno` and `opencv`, none installed, and installing them needs the owner's OK. Instead a scratch script (not in either repository) read each design's dark-brown part from its STL, drew the faces at the print's back at 0.05 mm per pixel, and had Apple's Vision framework read the picture.
+
+| Design | File (times-tables-games, `docs/clicker/out/`) | Reads as |
+|---|---|---|
+| Leo's House | `leos-house/base_brown.stl` | `https://hearthandwit.com/` |
+| Leo's Walk | `leos-walk/base_brown.stl` | `https://hearthandwit.com/` |
+| Collar Tag | `collar-tag/qr-charm_brown.stl` | `https://hearthandwit.com/` |
+| Up and Away | `up-and-away/base_brown.stl` | `https://hearthandwit.com/` |
+
+Vision reads a mirror image as well, so this does not show the code is the right way round; the clicker repo's `test_back_is_the_code_the_right_way_round` covers that where its tools are installed. The `.3mf` project files were not opened; they are built from these STLs.
+
+### Next steps
+
+The owner scans each printed clicker with a phone from about 15 cm in room light (the step in `PRINT-PLAN-outings.md`). When all four open hearthandwit.com, `/clickers/` changes "is designed to carry" to "carries".
+
 ## 2026-12-06, Redesign step 6.1, part one: Larger Text
 
 Branch `redesign-6-1-larger-text`, merged as PR #13 (merge commit b1f5cc3) and live; all five live pages load `style.css?v=11`. In Safari on a simulated iPad (iOS 27) the live site looked right, but the device's Larger Text setting did not change it at all: at the largest size Safari's own toolbar grew and the page stayed the same. A website follows that setting only if it asks to, and the site did not.

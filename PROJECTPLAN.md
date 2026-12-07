@@ -432,6 +432,7 @@ When the shop opens, its own privacy note says what Etsy keeps and that addresse
   Done 2026-12-06 (branch `redesign-6-2-checks`, PR #12, merged and live). Contrast (218 text runs, none below the bar; the sky line worked out by hand at 5.54:1 or better), forced colors, and reduced motion passed on all five pages. 200% text passed at 1280 but scrolled sideways at 390 (the email address, and the house cards' 14rem column minimum); both fixed and guarded by tests. axe-core was not used. Results are in `PROGRESS.md`.
 - 6.3 The App Store support URL still answers and still names each app. **Check:** Math Hound's and Cornice's support links open the right section. Since D8, Cornice's support is on its own site, so only Math Hound's link (the home page, whose footer has the address and links to `/support/`) is checked here.
 - 6.4 Scan the QR code on a printed Leo's House, Leo's Walk, Collar Tag, and Up and Away with a phone. **Check:** each opens hearthandwit.com; then `/clickers/` can say "carries" instead of "is designed to carry".
+  Print files checked 2026-12-06: the code in each design's file (`out/leos-house/base_brown.stl`, `out/leos-walk/base_brown.stl`, `out/collar-tag/qr-charm_brown.stl`, `out/up-and-away/base_brown.stl` in the times-tables-games repo) reads as `https://hearthandwit.com/`. The phone scans of printed clickers are still owed.
 
 ### Step 7. Ship
 
