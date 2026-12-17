@@ -114,6 +114,18 @@ test("the Math Hound page: the home tile links to it, and it leads on to the cli
   }
 });
 
+test("Math Hound's App Store link is Apple's badge, on the home tile and the Math Hound page, once each", () => {
+  const url = "https://apps.apple.com/us/app/math-hound/id6832071385";
+  for (const [name, html] of [["index.html", HOME], ["math-hound/index.html", MH]]) {
+    assert.strictEqual((html.match(new RegExp('class="badge" href="' + url + '"', "g")) || []).length, 1, name + " has the badge link once");
+    assert.match(html, /alt="Download Math Hound on the App Store"/, name + ": the badge names the app");
+  }
+  // The unaltered file from Apple's Marketing Tools: its own title says so, and it holds no script or link.
+  const svg = fs.readFileSync(path.join(__dirname, "..", "art/badges/download-on-the-app-store.svg"), "utf8");
+  assert.match(svg, /Download_on_the_App_Store_Badge/);
+  assert.doesNotMatch(svg, /<script|href=|onload/i);
+});
+
 test("the clickers page: one tile per design, and Home leads to it (step 4.4)", () => {
   const tiles = [...CK.matchAll(/<article id="([a-z-]+)" class="tile tile--ck">/g)].map((m) => m[1]);
   assert.deepStrictEqual(tiles, ["leos-house", "leos-walk", "collar-tag", "up-and-away"]);

@@ -156,7 +156,6 @@ html { scroll-padding-top: var(--header-room); } /* an anchor lands below the st
 .mh-sign .name-icon { width: 1em; height: 1em; }
 .mh-hero__street { width: 100%; max-width: 760px; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
 .mh-hero__actions { display: grid; justify-items: center; gap: var(--space-3); }
-.mh-hero__soon { margin: 0; color: var(--ink-soft); }
 
 /* The three houses, as cards topped with each house's roof color (the street above already shows the houses
  * themselves): one column on a phone, three across when there is room. */
