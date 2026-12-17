@@ -4,14 +4,14 @@
  * the header, the hero, the three theme sections, the promises, and the footer. It uses tokens for every color and
  * space, so a change to the design system reaches this page without edits here.
  *
- * Phone first: the rules outside a container query are for a narrow screen, and the wide rules add columns. The
- * breakpoints are container queries on the body in rem (step 6.1), not media queries in px: a rem grows with the
- * device's Larger Text setting, so a big text size gets the narrow layout instead of words spilling out of columns.
- * Each is the old px width over 16 (45rem was 720px). A one-column grid says minmax(0, 1fr) rather than leaving its
- * track auto, so the track may not grow past the page when a long word is wider than the screen.
+ * No breakpoints (launch plan, Step 2). Layout is intrinsic: a grid says repeat(auto-fit, minmax(min(100%, Nrem), 1fr)),
+ * so it has as many columns as fit at the current text size and window, and one column when nothing else fits. That
+ * is how a big Larger Text size gets the narrow layout (a rem keeps growing, so fewer columns fit), and it needs no
+ * container query, which Safari 15 on an old iPad does not support, and no px media query, which ignores text size.
+ * The minimum is capped at 100% so a column never grows past a phone's width. Spacing that grows on a wide screen uses
+ * clamp() with vw, which is a size, not a breakpoint.
  */
 
-html { scroll-padding-top: var(--header-room); } /* an anchor lands below the sticky header, not under it */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 /* Every section shares one column: centered, never wider than the page, with room at the sides on a phone. */
@@ -29,9 +29,8 @@ html { scroll-padding-top: var(--header-room); } /* an anchor lands below the st
 
 /* ---------- Header ----------
  * The name at the left, the sections at the right. It stays at the top while the page scrolls, on the paper ground
- * with a hairline under it. The bar spans the window while its contents keep to the page column. On a phone only
- * Support shows in the nav: the doors under the headline already lead to the three themes, and four links would
- * crowd the name.
+ * with a hairline under it. The bar spans the window while its contents keep to the page column, and its links wrap
+ * under the name when there is no room.
  */
 .top {
   position: relative; z-index: 5;
@@ -43,37 +42,29 @@ html { scroll-padding-top: var(--header-room); } /* an anchor lands below the st
 .brand { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; color: var(--ink); text-decoration: none; font-size: var(--step-1); }
 .brand img { flex: none; }
 .top nav { display: flex; flex-wrap: wrap; gap: var(--space-1); }
-/* The header stays in view only while it fits on one line; at the largest text sizes it would cover the page. */
-@container page (min-width: 22rem) { .top { position: sticky; top: 0; } }
+/* The header scrolls away with the page. It used to stay pinned while it fit on one line, decided by a container query
+ * in rem; with no queries a pinned header that wraps at a big text size would cover the page, so it is not pinned. */
 .top nav a {
   display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--space-3);
   color: var(--ink); text-decoration: none; font-weight: 600; border-radius: var(--radius-pill);
 }
 .top nav a:hover { background: var(--band); }
-.top nav a.top__theme { display: none; }
-@container page (min-width: 45rem) { .top nav a.top__theme { display: inline-flex; } }
 
 /* ---------- Hero: the headline, one line under it, then the doors ---------- */
-.hero { padding-block: var(--space-5) var(--space-6); }
+.hero { padding-block: clamp(var(--space-5), 6vw, var(--space-8)); }
 .hero h1 { margin-bottom: var(--space-3); }
 .lead { font-size: var(--step-1); color: var(--ink-soft); }
 .hero .lead { margin-bottom: var(--space-5); }
-@container page (min-width: 45rem) { .hero { padding-block: var(--space-8); } }
 
 /* ---------- Theme sections ----------
  * Rooms divided by hairlines. Learn holds two tiles, side by side when there is room.
  */
-.theme { padding-block: var(--space-6); border-top: var(--hairline); }
+.theme { padding-block: clamp(var(--space-6), 6vw, var(--space-8)); border-top: var(--hairline); }
 /* On a phone the product pictures are shorter, so the page stays within its length budget (PROJECTPLAN.md, round 4
  * gates). Only the tiles in a theme's grid: the clickers set their own height below. */
-.theme__tiles .tile__art { height: 210px; }
+.theme__tiles .tile__art { height: clamp(210px, 28vw, 260px); }
 .theme > h2 { margin-bottom: var(--space-5); }
-.theme__tiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
-@container page (min-width: 47.5rem) {
-  .theme { padding-block: var(--space-8); }
-  .theme__tiles .tile__art { height: 260px; }
-  .theme__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+.theme__tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-5); }
 
 /* A phone screenshot gets rounded corners and a soft shadow, so it reads as a phone. */
 .tile__phone { border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
@@ -95,13 +86,9 @@ html { scroll-padding-top: var(--header-room); } /* an anchor lands below the st
  * The owner's words, set as reading text: the heading, then the paragraphs at a readable width. On a wide screen
  * the heading sits at the left of the words.
  */
-.promises { padding-block: var(--space-6); border-top: var(--hairline); }
+.promises { padding-block: clamp(var(--space-6), 6vw, var(--space-8)); border-top: var(--hairline); }
 .promises p { font-size: var(--step-1); }
 .promises p:last-child { margin-bottom: 0; }
-@container page (min-width: 47.5rem) {
-  .promises { padding-block: var(--space-8); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--space-7); align-items: start; }
-  .promises h2 { grid-row: 1 / span 2; }
-}
 
 /* ---------- Footer: support, and the name once more ---------- */
 .foot { background: var(--band); border-top: var(--hairline); }
@@ -152,8 +139,7 @@ html { scroll-padding-top: var(--header-room); } /* an anchor lands below the st
 .walk p { margin: 0; color: var(--ink-soft); }
 
 /* What a grown-up sees: four short facts, two across when there is room. */
-.facts { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5) var(--space-7); }
-@container page (min-width: 47.5rem) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.facts { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-5) var(--space-7); }
 .facts h3 { font-size: var(--step-1); margin-bottom: var(--space-2); }
 .facts p { color: var(--ink-soft); margin: 0; }
 
@@ -164,13 +150,10 @@ html { scroll-padding-top: var(--header-room); } /* an anchor lands below the st
 .theme__more { margin-top: var(--space-5); }
 
 /* ---------- The clickers page (/clickers/, step 4.4) ----------
- * One tile per design: one column on a phone, two across from 37.5rem (600 px at the default size), four from
- * 62.5rem, so the four designs never leave one alone on a row. Each tile lists its keys and size as a short
+ * One tile per design, as many across as fit (each wants 15rem). Each tile lists its keys and size as a short
  * definition list, then its button.
  */
-.designs { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
-@container page (min-width: 37.5rem) { .designs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@container page (min-width: 62.5rem) { .designs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.designs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--space-5); }
 .designs .tile__art { height: 240px; }
 .specs { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-3); font-size: var(--step--1); }
 .specs dt { font-weight: 700; }
@@ -189,8 +172,7 @@ html { scroll-padding-top: var(--header-room); } /* an anchor lands below the st
  * One paper card per product, each topped with its product's color, side by side when there is room. The links at
  * the foot of each card share the footer's link row above.
  */
-.help { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
-@container page (min-width: 56.25rem) { .help { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; } }
+.help { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-5); align-items: start; }
 .help__block { border-top: var(--space-2) solid var(--help-color); padding: var(--space-5); }
 .help__block h2 { font-size: var(--step-2); }
 .help__block h3 { font-size: var(--step-0); margin: var(--space-4) 0 var(--space-2); }
