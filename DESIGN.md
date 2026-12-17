@@ -94,6 +94,8 @@ All nine font files are in `fonts/`, each family with its license: `OFL-Bricolag
 | One product button per tile | Two product colors side by side |
 | Say the place: "Join the TestFlight", "Buy on Etsy" | "Click here", "Learn more" |
 
+**The App Store badge.** A link to an app's App Store listing is Apple's own "Download on the App Store" badge (`.badge`, the unaltered black SVG in `art/badges/`), beside the page's other action, which is then a quiet button. Never redraw or recolor it, and never put a product button next to it. It is 48 px tall like a button, and the 12 px gap around it is Apple's quarter-height clear space. Its `alt` names the app: "Download Math Hound on the App Store".
+
 ```html
 <a class="press press--cn" href="https://testflight.apple.com/join/...">Join the TestFlight</a>
 <a class="press press--ck" aria-disabled="true">Coming soon</a>

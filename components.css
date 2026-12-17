@@ -53,6 +53,10 @@ a:hover { text-decoration-thickness: 2px; }
 .press--ws { --press-bg: var(--ws); --press-deep: var(--ws-deep); --press-on: var(--on-ws); }
 .press--cn { --press-bg: var(--cn); --press-deep: var(--cn-deep); --press-on: var(--on-cn); }
 .press--ck { --press-bg: var(--ck); --press-deep: var(--ck-deep); --press-on: var(--on-ck); }
+/* Apple's own "Download on the App Store" badge, unaltered (their guidelines), at the same 48 px as a button. The
+   12 px gap beside it in .tile__actions is the quarter-height clear space they ask for. */
+.badge { display: inline-flex; align-items: center; min-height: 48px; border-radius: var(--radius-sm); }
+.badge img { display: block; height: 48px; width: auto; }
 /* A quiet second action beside a button: white, with an edge a low-vision visitor can see. */
 .press--quiet { --press-bg: var(--card); --press-deep: var(--band); --press-on: var(--ink); border-color: var(--control-edge); }
 .press .arrow { width: 1em; height: 1em; flex: none; }
