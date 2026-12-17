@@ -19,14 +19,6 @@
   box-sizing: border-box; width: 100%; max-width: var(--page-max); margin-inline: auto; padding-inline: var(--space-4);
 }
 
-/* ---------- Skip link: hidden until a keyboard user tabs to it ---------- */
-.skip {
-  position: absolute; left: var(--space-3); top: var(--space-3); z-index: 10;
-  padding: var(--space-3) var(--space-4); background: var(--ink); color: var(--card); border-radius: var(--radius-md);
-  transform: translateY(calc(-100% - var(--space-5)));
-}
-.skip:focus { transform: none; }
-
 /* ---------- Header ----------
  * The name at the left, the sections at the right. It stays at the top while the page scrolls, on the paper ground
  * with a hairline under it. The bar spans the window while its contents keep to the page column, and its links wrap
@@ -95,6 +87,7 @@
 .foot__inner { padding-block: var(--space-7); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-5); }
 .foot h2 { font-size: var(--step-2); }
 .foot p { margin-bottom: 0; }
+.foot__line { margin-top: var(--space-3); font-size: var(--step--1); color: var(--ink-soft); }
 .foot__mark { font-size: var(--step-2); }
 
 /* ---------- The 404 page: one paper card under the header ---------- */

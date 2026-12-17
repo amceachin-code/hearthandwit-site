@@ -195,13 +195,15 @@ test("every page has the same footer, with id support, and its nav leads to the 
   }
 });
 
-test("the support page: one block per product, each linking its privacy page or Etsy's", () => {
+test("the support page: one block per product, each linking its privacy page", () => {
   const blocks = [...SUP.matchAll(/<article id="([a-z-]+)" class="paper help__block/g)].map((m) => m[1]);
   assert.deepStrictEqual(blocks, ["math-hound", "worksheets", "clickers"]);
   assert.match(SUP, /href="https:\/\/timestables\.hearthandwit\.com\/privacy\/"/);
   assert.match(SUP, /href="https:\/\/worksheets\.hearthandwit\.com\/privacy\/"/);
-  assert.match(SUP, /href="https:\/\/www\.etsy\.com\/legal\/privacy\/"/);
-  assert.match(text(SUP), /Orders, payment, returns, and shipping will go through Etsy, under Etsy's privacy policy/);
+  // The Etsy privacy link went in Step 3 of the launch plan: /clickers/ is no longer promoted, and the support page
+  // makes no claim it cannot link to. The shop's own words return with the shop.
+  assert.doesNotMatch(SUP, /etsy\.com/);
+  assert.match(text(SUP), /Orders, payment, returns, and shipping will go through Etsy\. To ship a clicker, Etsy shares your name and address with us/);
 });
 
 test("on the support page, the footer's link to it is marked as the current page", () => {
@@ -244,5 +246,54 @@ test("no page or stylesheet sets an inline style, and nothing loads from another
   }
   for (const f of ["tokens.css", "components.css", "style.css"]) {
     for (const m of read(f).matchAll(/url\(["']?([^)"']+)/g)) assert.doesNotMatch(m[1], /^(?:https?:)?\/\//, f + " loads " + m[1]);
+  }
+});
+
+// ---------- Launch plan, Step 3: the shared frame ----------
+
+test("every page has the same nav: Home, Math Hound, Support, with the current page marked (Step 3)", () => {
+  const nav = (html) => (html.match(/<nav aria-label="Sections">[\s\S]*?<\/nav>/) || [""])[0];
+  const links = (html) => [...nav(html).matchAll(/<a href="([^"]+)"( aria-current="page")?>([^<]+)<\/a>/g)].map((m) => [m[1], m[3]]);
+  for (const [name, html] of Object.entries(PAGES)) {
+    assert.deepStrictEqual(links(html), [["/", "Home"], ["/math-hound/", "Math Hound"], ["/support/", "Support"]], name);
+    assert.doesNotMatch(nav(html), /Make|Clickers|Learn|Play/i, name + "'s nav names something the launch dropped");
+  }
+  const current = { "index.html": "Home", "math-hound/index.html": "Math Hound", "support/index.html": "Support" };
+  for (const [name, label] of Object.entries(current)) {
+    const marked = [...nav(PAGES[name]).matchAll(/aria-current="page">([^<]+)</g)].map((m) => m[1]);
+    assert.deepStrictEqual(marked, [label], name + " marks its own link");
+  }
+});
+
+test("the footer has support, the store link, both privacy pages and the company line, and links no web play (Step 3, D3)", () => {
+  const foot = (HOME.match(/<footer id="support" class="foot">[\s\S]*?<\/footer>/) || [""])[0];
+  assert.match(foot, /href="mailto:support@hearthandwit\.com"/);
+  assert.match(foot, /href="https:\/\/apps\.apple\.com\/us\/app\/math-hound\/id6832071385">Math Hound on the App Store</);
+  assert.match(foot, /href="https:\/\/timestables\.hearthandwit\.com\/privacy\/"/);
+  assert.match(foot, /href="https:\/\/worksheets\.hearthandwit\.com\/privacy\/"/);
+  assert.match(foot, /Made by a small studio, with no ads and nothing to chase\./);
+  // The frame (header and footer) links the web app only through its policy pages. Home and /math-hound/ lose their
+  // own web-play buttons in Steps 5 and 6.
+  const frame = (html) => ((html.match(/<header class="top">[\s\S]*?<\/header>/) || [""])[0]) + ((html.match(/<footer id="support"[\s\S]*?<\/footer>/) || [""])[0]);
+  for (const [name, html] of Object.entries(PAGES)) {
+    for (const m of frame(html).matchAll(/href="https:\/\/timestables\.hearthandwit\.com([^"]*)"/g)) {
+      assert.match(m[1], /^\/(?:privacy|accessibility)\/$/, name + " frame links the web app at " + m[1]);
+    }
+  }
+});
+
+test("the skip link has its rule in components.css, and an in-page anchor leaves room for the header (Step 3)", () => {
+  const comp = read("components.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.match(comp, /\.skip \{[^}]*position: absolute;/);
+  assert.match(comp, /\.skip:focus \{ transform: none; \}/);
+  assert.doesNotMatch(PAGE_CSS, /\.skip\b/, "the skip link's rule is in two stylesheets");
+  assert.match(comp, /\[id\] \{ scroll-margin-top: var\(--header-room\); \}/);
+});
+
+test("every in-page anchor, and every link to an anchor on Home, lands on an id that exists (Step 3)", () => {
+  const ids = (html) => new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  for (const [name, html] of Object.entries(PAGES)) {
+    for (const m of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids(html).has(m[1]), `${name}: #${m[1]} has no target`);
+    for (const m of html.matchAll(/href="\/#([^"]+)"/g)) assert.ok(ids(HOME).has(m[1]), `${name}: /#${m[1]} has no target on Home`);
   }
 });
