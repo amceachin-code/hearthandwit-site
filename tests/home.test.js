@@ -113,6 +113,19 @@ test("the Math Hound page: the home tile links to it (step 4.2)", () => {
   }
 });
 
+test("Home and the Math Hound page link no clickers, and no page names Fractions until a store build has it (launch plan, Step 0)", () => {
+  // PR #17 took the clickers off both pages; this holds it. /clickers/ itself stays, linked from the support page.
+  for (const [name, html] of [["index.html", HOME], ["math-hound/index.html", MH]]) {
+    assert.doesNotMatch(html, /href="[^"]*\/clickers\/|href="#make"|href="\/#make"/, name + " links the clickers or #make");
+  }
+  // The build on sale (2.1.0, build 30, commit f6a4d49) has three houses. The word comes back, with the art, when a
+  // store build has Fractions (decision 6 of the launch plan, Steps 5 and 6).
+  for (const [name, html] of Object.entries(PAGES)) {
+    // Comments are left out: the notes that explain a missing picture may name the word.
+    assert.doesNotMatch(html.replace(/<!--[\s\S]*?-->/g, ""), /fraction/i, name + " names Fractions, which the build on sale does not have");
+  }
+});
+
 test("Math Hound's App Store link is Apple's badge, on the home tile and the Math Hound page, once each", () => {
   const url = "https://apps.apple.com/us/app/math-hound/id6832071385";
   for (const [name, html] of [["index.html", HOME], ["math-hound/index.html", MH]]) {

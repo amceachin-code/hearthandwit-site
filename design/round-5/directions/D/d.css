@@ -1,0 +1,123 @@
+/* Direction D, "Street with a play reel". Layout only. Every color, face and size comes from tokens.css, and every
+   shared part (the badge, the footer tiles, the press buttons) comes from components.css. This file adds the street
+   hero, the three house cards, the trust line, the reel of clips, and the calm band for grown-ups.
+
+   Why media queries and not container queries: Safari 15 on iPadOS 15 (the iPad Air 2 the family still uses) does not
+   know container queries, so the layout would stay in one column there. Media queries work on Safari 15. The wide layout
+   is an enhancement, and every section still reads in one column without it. The breakpoint is in rem, and the grids use
+   auto-fit with minmax, so Larger Text reflows the content instead of needing a new breakpoint. */
+
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); }
+img, video { display: block; max-width: 100%; height: auto; }
+
+.wrap { max-width: var(--page-max); margin-inline: auto; padding-inline: var(--space-4); }
+
+/* Skip link: hidden until focused, then a visible button-sized target (48 px or more). */
+.skip { position: absolute; left: var(--space-4); top: -4rem; z-index: 10; min-height: 3rem; padding: var(--space-2) var(--space-4);
+  background: var(--card); color: var(--ink); border-radius: var(--radius-pill); box-shadow: var(--focus-ring); display: inline-flex; align-items: center; }
+.skip:focus { top: var(--space-2); }
+
+/* Frame: one quiet top line. Every link and button is at least 48 px (3rem) tall. */
+.top { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between;
+  max-width: var(--page-max); margin-inline: auto; padding: var(--space-3) var(--space-4); }
+.top nav { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.top nav a { display: inline-flex; align-items: center; min-height: 3rem; padding-inline: var(--space-2); color: var(--ink); }
+.top .brand { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 3rem; color: var(--ink); text-decoration: none; }
+
+/* The street hero: sky, the three-house street picture, and the one yellow Play action with its ink edge. */
+.scene { background: linear-gradient(to bottom, var(--sky-top) 0%, var(--sky-mid) 60%, var(--sky-low) 100%); padding-block: var(--space-6) var(--space-7); }
+.hero__inner { display: grid; gap: var(--space-5); align-items: center; }
+.hero__text { display: grid; gap: var(--space-4); }
+.hero .eyebrow { color: var(--ink); }
+.hero h1 { font-family: var(--font-head); font-size: var(--step-4); line-height: 1.05; letter-spacing: var(--tracking-head); margin: 0; text-wrap: balance; max-width: 16ch; }
+.hero__lead { font-size: var(--step-1); max-width: 40ch; margin: 0; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.hero__street { width: 100%; height: auto; border: var(--mh-edge); border-radius: var(--mh-radius); background: var(--sky-low); }
+
+.play { display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; min-width: 9rem; padding: 0.5em 1.4em;
+  background: var(--mh); color: var(--on-mh); border: var(--mh-edge); border-radius: 999px; box-shadow: 0 var(--mh-lip-size) 0 var(--ink);
+  font-family: var(--mh-font-brand); font-size: var(--step-2); text-decoration: none; }
+.play:hover { background: var(--mh-deep); }
+.play:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.play:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
+
+/* Trust line, directly under the hero: the store's own sentences, in one row on a wide screen. */
+.trust { background: var(--card); border-bottom: var(--hairline); }
+.trust__list { list-style: none; margin: 0; padding-block: var(--space-4); display: grid; gap: var(--space-3); grid-template-columns: minmax(0, 1fr); }
+.trust__list li { display: flex; gap: var(--space-2); align-items: flex-start; }
+.trust__list li::before { content: ""; flex: 0 0 0.6rem; height: 0.6rem; margin-top: 0.55em; border-radius: 50%; background: var(--ember); }
+
+.section { padding-block: var(--space-7); }
+.section--street { background: var(--band); }
+.section h2 { font-family: var(--font-head); font-size: var(--step-3); line-height: 1.1; letter-spacing: var(--tracking-head); margin: 0 0 var(--space-3); text-wrap: balance; }
+.section .lead { font-size: var(--step-1); max-width: 42ch; margin: 0 0 var(--space-5); }
+
+/* Pick a house: each card is one whole link, so the picture, the name and the words are all the target. */
+.houses { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.house { display: flex; flex-direction: column; height: 100%; min-height: 3rem; background: var(--card); border: var(--hairline); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card); overflow: hidden; color: var(--ink); text-decoration: none; }
+.house img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--sky-mid); }
+.house__body { display: grid; gap: var(--space-2); padding: var(--space-4); }
+.house__body h3 { font-family: var(--font-head); font-size: var(--step-2); margin: 0; line-height: 1.15; }
+.house__body p { margin: 0; color: var(--ink-soft); }
+.house__more { display: inline-flex; align-items: center; min-height: 3rem; color: var(--ember-deep); font-weight: 600; }
+.house:hover h3 { color: var(--ember-deep); }
+.house:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* The reel: six clips in drawn devices with the browser's own controls. Nothing autoplays. On a phone the reel is a
+   sideways strip that takes focus (tabindex 0) and is labeled, so a keyboard or switch user can scroll it. */
+.reel { display: flex; gap: var(--space-4); overflow-x: auto; scroll-snap-type: x mandatory; padding: var(--space-2) var(--space-1) var(--space-4); margin-inline: calc(var(--space-4) * -1); padding-inline: var(--space-4); list-style: none; }
+.reel:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: var(--radius-lg); }
+.reel__item { flex: 0 0 min(80vw, 18rem); scroll-snap-align: start; margin: 0; display: grid; gap: var(--space-3); align-content: start; }
+.device { padding: 0.5rem; background: var(--ink); border-radius: 1.6rem; box-shadow: 0 var(--space-2) 0 var(--line); }
+.device--phone::before { content: ""; display: block; width: 30%; height: 0.4rem; margin: 0.1rem auto 0.4rem; border-radius: 999px; background: var(--line); }
+.device--tablet { border-radius: 1.2rem; }
+.device video { border-radius: 1rem; width: 100%; height: auto; background: var(--card); }
+.reel__item figcaption { color: var(--ink); }
+.reel__item figcaption b { display: block; font-family: var(--font-head); font-size: var(--step-1); margin-bottom: var(--space-1); }
+.reel__item figcaption span { color: var(--ink-soft); }
+.reel__note { margin: var(--space-3) 0 0; color: var(--ink-soft); }
+
+/* The calm band for grown-ups: paper and ink, one product color at most. */
+.calm { background: var(--band); }
+.facts { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.facts li { background: var(--card); border: var(--hairline); border-radius: var(--radius-lg); padding: var(--space-4); box-shadow: var(--shadow-card); }
+.facts h3 { font-family: var(--font-head); font-size: var(--step-1); margin: 0 0 var(--space-1); }
+.facts p { margin: 0; color: var(--ink-soft); }
+
+.print { display: grid; gap: var(--space-3); padding: var(--space-5); background: var(--card); border: var(--hairline); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+.print h3 { font-family: var(--font-head); font-size: var(--step-2); margin: 0; }
+.print p { margin: 0; color: var(--ink-soft); }
+.press--ws { display: inline-flex; align-items: center; min-height: 3rem; padding-inline: var(--space-4); border-radius: var(--radius-pill); background: var(--ws); color: var(--on-ws); text-decoration: none; }
+
+.foot { border-top: var(--hairline); background: var(--band); }
+.foot__inner { max-width: var(--page-max); margin-inline: auto; padding: var(--space-6) var(--space-4); display: grid; gap: var(--space-4); }
+.foot h2 { font-family: var(--font-head); font-size: var(--step-1); margin: 0 0 var(--space-2); }
+.foot p { margin: 0; color: var(--ink-soft); }
+.foot ul { padding: 0; margin: var(--space-2) 0 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.foot a { display: inline-flex; align-items: center; min-height: 3rem; color: var(--ember-deep); }
+
+/* Math Hound's own page: its sky and its sign board on two posts, in its own faces (mh.css in direction A). */
+.mh-sign { display: grid; gap: var(--space-2); justify-items: start; max-width: 34rem; margin-bottom: var(--space-4); }
+.mh-sign h1 { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-family: var(--mh-font-brand); font-size: var(--step-4); line-height: 1; color: var(--ink); }
+.mh-sign p { margin: 0; font-family: var(--mh-font-head); font-size: var(--step-1); color: var(--ink); }
+.name-icon { width: 3.5rem; height: 3.5rem; }
+.support-page h1 { font-family: var(--font-head); font-size: var(--step-3); }
+.not-found h1 { font-family: var(--font-head); font-size: var(--step-3); }
+
+/* Larger rooms: an iPad in landscape and a desktop get the side-by-side hero, a three-up reel, and three-up sections.
+   Media queries use the root's default size, so this layout holds under Larger Text too; the grids reflow on their own. */
+@media (min-width: 48rem) {
+  .scene { padding-block: var(--space-8) var(--space-8); }
+  .hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .trust__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .reel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; scroll-snap-type: none; margin-inline: 0; padding-inline: 0; }
+  .reel__item { flex: none; }
+  .foot__inner { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .house, .play { transition: transform var(--dur-quick) var(--ease-out), background-color var(--dur-quick); }
+  .house:hover { transform: translateY(var(--lift)); }
+  .reel { scroll-behavior: smooth; }
+}
