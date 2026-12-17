@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth &amp; Wit: things to do together</title>
+<meta name="description" content="Math Hound is math practice you can play: adding and taking away, times tables and division, with a dog named Leo to walk to the park. No ads, chat or alerts, and progress stays on the device.">
+<meta property="og:title" content="Hearth &amp; Wit: things to do together">
+<meta property="og:description" content="Math Hound, math you can play with a dog named Leo. No ads, and progress stays on the device.">
+<meta property="og:url" content="https://hearthandwit.com/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fff9f3">
+<!-- Direction D mockup, Home. Stylesheets come from the site root (tokens, components) and this folder (d.css).
+     Videos are self-hosted MP4 and WebM with posters, muted, looping, with the browser's own controls. None autoplays. -->
+<link rel="stylesheet" href="../../../../tokens.css">
+<link rel="stylesheet" href="../../../../components.css">
+<link rel="stylesheet" href="d.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="page">
+<header class="top">
+  <a class="brand" href="index.html"><img src="../../../../logo.svg" alt="" width="30" height="30"><span class="wordmark">Hearth <span class="amp">&amp;</span> Wit</span></a>
+  <nav aria-label="Sections">
+    <a href="math-hound/index.html">Math Hound</a>
+    <a href="#sheets">Worksheets</a>
+    <a href="support/index.html">Support</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- The hero is the street: the three houses the app has on 2.1 (Plus and Minus, Times tables, Division), with Leo on the road.
+       The picture is cropped from the app's home-screen art so it shows no house that the build on sale does not have. -->
+  <section class="scene" aria-labelledby="hero-title">
+    <div class="wrap hero__inner">
+      <div class="hero__text">
+        <p class="eyebrow">A family of small things</p>
+        <h1 id="hero-title">Math you can play, with Leo the dog</h1>
+        <p class="hero__lead">Leo the dog wants to go to the park, and on a walk, every right answer moves him one step closer. Math Hound is practice for the facts children learn in class.</p>
+        <div class="hero__actions">
+          <a class="play" href="https://timestables.hearthandwit.com/">Play<span class="visually-hidden"> Math Hound on the web</span></a>
+          <a class="badge" href="https://apps.apple.com/us/app/math-hound/id6832071385"><img src="../../../../art/badges/download-on-the-app-store.svg" width="144" height="48" alt="Download Math Hound on the App Store"></a>
+        </div>
+      </div>
+      <img class="hero__street" src="art/street-three-houses.png" width="2060" height="2048" alt="The Math Hound street: three houses, Plus and Minus, Times tables and Division, under a sign that says Pick a house to start, with Leo the dog on the road.">
+    </div>
+  </section>
+
+  <!-- Trust, directly under the hero: the store's own sentences, nothing added. -->
+  <section class="trust" aria-label="What Math Hound does not do">
+    <ul class="wrap trust__list">
+      <li>There are no ads, chat or alerts to pull your child away.</li>
+      <li>You buy it once, and it plays offline, even in the car.</li>
+      <li>Progress stays on the device, and links out ask for a grown-up first.</li>
+      <li>After a miss, your child puts in the right answer once.</li>
+    </ul>
+  </section>
+
+  <!-- Pick a house: three whole cards, each one a link into the Math Hound page. Fractions is not in the build on sale, so it is not here. -->
+  <section class="section section--street" id="houses" aria-labelledby="houses-title">
+    <div class="wrap">
+      <h2 id="houses-title">Pick a house, then play</h2>
+      <p class="lead">Each house is one side of the game. Start with the one that fits your child.</p>
+      <ul class="houses">
+        <li><a class="house" href="math-hound/index.html#plus">
+          <img src="../../../../art/math-hound/house-plus.png" width="696" height="522" alt="">
+          <span class="house__body"><h3>Plus and Minus</h3><p>Adding and taking away up to 20, for about ages 5 to 7.</p><span class="house__more">Walk to this house</span></span>
+        </a></li>
+        <li><a class="house" href="math-hound/index.html#times">
+          <img src="../../../../art/math-hound/house-times.png" width="696" height="522" alt="">
+          <span class="house__body"><h3>Times tables</h3><p>Tables 1 to 12, for about grades 2 to 5, in twelve games.</p><span class="house__more">Walk to this house</span></span>
+        </a></li>
+        <li><a class="house" href="math-hound/index.html#division">
+          <img src="../../../../art/math-hound/house-div.png" width="696" height="522" alt="">
+          <span class="house__body"><h3>Division</h3><p>The same facts the other way round, with its own progress.</p><span class="house__more">Walk to this house</span></span>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- The reel: six real clips from the 2.1 build on sale, each in a drawn device with the browser's own controls.
+       On a phone the reel scrolls sideways; it is a labeled region that takes focus, so a keyboard user can move through it. -->
+  <section class="section" aria-labelledby="play-title">
+    <div class="wrap">
+      <h2 id="play-title">Watch the games played</h2>
+      <p class="lead">Short clips of the real game. Press play to start one, and pause to stop it.</p>
+      <ul class="reel" role="region" tabindex="0" aria-label="Game clips. Scroll sideways to see more.">
+        <li class="reel__item">
+          <div class="device device--phone"><video controls muted loop playsinline preload="metadata" poster="../../video/walk-iphone.jpg" src="../../video/walk-iphone.mp4" aria-describedby="clip-walk"><source src="../../video/walk-iphone.webm" type="video/webm"></video></div>
+          <figcaption id="clip-walk"><b>Walk with Leo</b><span>Each right answer moves Leo along the street. On an iPhone, a player answers on the keypad.</span></figcaption>
+        </li>
+        <li class="reel__item">
+          <div class="device device--phone"><video controls muted loop playsinline preload="metadata" poster="../../video/home-iphone.jpg" src="../../video/home-iphone.mp4" aria-describedby="clip-home"><source src="../../video/home-iphone.webm" type="video/webm"></video></div>
+          <figcaption id="clip-home"><b>The street</b><span>Pick a house to start. Here a child picks Times tables, and its menu opens.</span></figcaption>
+        </li>
+        <li class="reel__item">
+          <div class="device device--tablet"><video controls muted loop playsinline preload="metadata" poster="../../video/balloons-ipad.jpg" src="../../video/balloons-ipad.mp4" aria-describedby="clip-balloons"><source src="../../video/balloons-ipad.webm" type="video/webm"></video></div>
+          <figcaption id="clip-balloons"><b>Balloons</b><span>A sum or difference sits over four balloons. The child taps the one with the answer.</span></figcaption>
+        </li>
+        <li class="reel__item">
+          <div class="device device--tablet"><video controls muted loop playsinline preload="metadata" poster="../../video/map-ipad.jpg" src="../../video/map-ipad.mp4" aria-describedby="clip-map"><source src="../../video/map-ipad.webm" type="video/webm"></video></div>
+          <figcaption id="clip-map"><b>Leo's map</b><span>Tapping a place opens its map, and the next walk is shown on its road.</span></figcaption>
+        </li>
+        <li class="reel__item">
+          <div class="device device--tablet"><video controls muted loop playsinline preload="metadata" poster="../../video/tug-ipad.jpg" src="../../video/tug-ipad.mp4" aria-describedby="clip-tug"><source src="../../video/tug-ipad.webm" type="video/webm"></video></div>
+          <figcaption id="clip-tug"><b>Tug of war</b><span>Two children play on one screen. Each right answer pulls the rope their way.</span></figcaption>
+        </li>
+        <li class="reel__item">
+          <div class="device device--tablet"><video controls muted loop playsinline preload="metadata" poster="../../video/dash-ipad.jpg" src="../../video/dash-ipad.mp4" aria-describedby="clip-dash"><source src="../../video/dash-ipad.webm" type="video/webm"></video></div>
+          <figcaption id="clip-dash"><b>Leo's Dash</b><span>Each fact a child types in moves Leo along the trail to fetch the ball.</span></figcaption>
+        </li>
+      </ul>
+      <p class="reel__note">Each clip is under twelve seconds long, and none starts on its own.</p>
+    </div>
+  </section>
+
+  <!-- The grown-ups band: the store's own lines about what a grown-up sees and controls. -->
+  <section class="section calm" aria-labelledby="grown-title">
+    <div class="wrap">
+      <h2 id="grown-title">For the grown-ups</h2>
+      <ul class="facts">
+        <li><h3>A chart of every fact</h3><p>It shows each fact as Fast, Known, Still learning or Not tried.</p></li>
+        <li><h3>Diplomas</h3><p>Pass one, and a certificate shows on the screen. Every answer is typed against one timer.</p></li>
+        <li><h3>Clocks only where you choose</h3><p>Only the Speed test, the diplomas, Balloon pop's faster speeds and Tag Shuffle's timed turn use a clock.</p></li>
+        <li><h3>A Less motion switch</h3><p>It cuts down on movement, and answers can go in by themselves, without pressing Go.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="sheets" aria-labelledby="sheets-title">
+    <div class="wrap">
+      <h2 id="sheets-title">Sheets to print</h2>
+      <div class="print">
+        <h3>Printable worksheets</h3>
+        <p>Free times table, division, and color-by-number sheets. Pick the facts, then print, with an answer key if you want one.</p>
+        <div><a class="press--ws" href="https://worksheets.hearthandwit.com/">Open the worksheets</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="support" class="foot">
+  <div class="foot__inner">
+    <div>
+      <h2>Support</h2>
+      <p>Questions, bugs, or ideas? Email <a href="mailto:support@hearthandwit.com">support@hearthandwit.com</a>.</p>
+      <ul>
+        <li><a href="support/index.html">Help and questions</a></li>
+        <li><a href="https://timestables.hearthandwit.com/privacy/">Math Hound privacy</a></li>
+        <li><a href="https://worksheets.hearthandwit.com/privacy/">Worksheets privacy</a></li>
+      </ul>
+    </div>
+    <p class="wordmark">Hearth <span class="amp">&amp;</span> Wit</p>
+  </div>
+</footer>
+</div>
+</body>
+</html>

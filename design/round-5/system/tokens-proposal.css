@@ -1,0 +1,162 @@
+/*
+ * CANDIDATE tokens for the launch revision (round 5). Not wired into any page. Drop-in replacement for tokens.css
+ * once the owner accepts extension.md: every value that exists today is kept, except where extension.md says a value
+ * changes (--sky-low). New tokens are marked "new". tests/tokens.test.js still reads only the first :root block and the
+ * reduced-motion block, so the existing checks run unchanged against this file.
+ *
+ * Contrast of every new text pair is in extension.md, computed by a script (WCAG 2.x relative luminance).
+ */
+
+/* Fonts are served from the site itself, never from a font service, so the page makes no outside requests. */
+/* The frame: Cornice's faces. */
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("fonts/figtree-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("fonts/figtree-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("fonts/figtree-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+/* Math Hound's faces, for its own pictures and pages only. */
+@font-face { font-family: "Fredoka"; src: url("fonts/fredoka-600-latin.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Andika"; src: url("fonts/andika-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Andika"; src: url("fonts/andika-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-hyperlegible-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-hyperlegible-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  color-scheme: light;
+
+  /* ---- Ground and text (unchanged) ---- */
+  --paper: #fff9f3;
+  --band: #f7f0e6;
+  --card: #ffffff;
+  --ink: #17202b;
+  --ink-soft: #465060;       /* 7.2 to 1 or better on paper, band, card; 7.4 on --sky-low; NOT on --sky-top (5.5) */
+  --line: #eadfd3;
+  --control-edge: #7a6f62;
+
+  /* ---- The accent (unchanged) ---- */
+  --ember: #c2481a;
+  --ember-deep: #9a3510;
+
+  /* ---- Product colors (unchanged) ---- */
+  --mh: #f5c13e;      --mh-deep: #e0a91f;     --on-mh: var(--ink);
+  --ws: #b3261e;      --ws-deep: #8f1d17;     --on-ws: #ffffff;
+  --cn: #4f5722;      --cn-deep: #3b4119;     --on-cn: #ffffff;
+  --ck: #2c5ba6;      --ck-deep: #21478a;     --on-ck: #ffffff;
+  --brand: var(--ink); --brand-deep: #000000; --on-brand: #ffffff;
+
+  /* ---- Picture grounds (unchanged) ---- */
+  --cn-tint: #e9ecd9;
+  --print-ground: #eef1f5;
+  --cn-contour: rgba(255, 249, 243, 0.35);
+
+  /* ---- Math Hound's look, for its own pictures and pages (unchanged) ---- */
+  --mh-edge: 2.5px solid var(--ink);
+  --mh-lip-size: 4px;
+  --mh-radius: 22px;
+  --mh-font-brand: "Fredoka", "Avenir Next Rounded", system-ui, sans-serif;
+  --mh-font-head: "Andika", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --mh-font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* ---- Math Hound's scene palette, for drawings only, never for text.
+   * Copied from ios/look/look-art.js and look.css in times-tables-games. ---- */
+  --sky-top: #a9dcf7;        /* unchanged: look-art and look.css */
+  --sky-mid: #cfe9f9;        /* unchanged */
+  --sky-low: #e9f6fd;        /* CHANGED from #e4f3fb to match look.css --look-sky-low; owner to confirm (extension.md, open question 2) */
+  --hill-back: #b8dfae;      /* new: the far hill line, look-art.js HILLS.morning */
+  --grass: #9fd196;          /* unchanged: the near hill line, look-art.js GRASS and HILLS.morning */
+  --hedge: #5fa657;          /* unchanged */
+  --tree: #2f8a4c;           /* unchanged */
+  --trunk: #8b5e3c;          /* unchanged */
+  --wood: #a9784f;           /* unchanged: posts; never a text ground (ink on it is 4.3 to 1) */
+  --roof-plus: #16733d;      /* unchanged */
+  --roof-times: #2c5ba6;     /* unchanged; the same blue as --ck */
+  --roof-div: #6a4fa3;       /* unchanged */
+  --roof-frac: #b4471d;      /* new: the Fractions house, look-art.js SIDE.frac (Issue 358) */
+
+  /* ---- Video stage (new). A clip sits on ink so its edge reads on paper and on a band. ---- */
+  --video-ground: var(--ink);       /* the stage behind a clip, and under its poster */
+  --video-on: var(--paper);         /* the play and pause control's glyph on the stage (15.7 to 1) */
+  --play-ground: var(--card);       /* the control drawn over a clip: white */
+  --play-on: var(--ink);            /* its glyph: 16.4 to 1 */
+  --play-edge: var(--control-edge); /* its edge against a picture (4.9 to 1 on card; 3 to 1 is the floor) */
+
+  /* ---- Kid-facing action (new). The product yellow, with ink words, and an ink edge when it sits on paper (1.6 to 1 without one). ---- */
+  --lead-edge: 2px solid var(--ink);
+
+  /* ---- Type roles (unchanged) ---- */
+  --font-brand: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --font-head: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* ---- Type scale (unchanged) ---- */
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5rem;
+  --step-3: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+  --step-4: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
+  --leading-body: 1.6;
+  --leading-tight: 1.15;
+  --tracking-head: -0.02em;
+  --art-label: 14px;
+  --art-sheet: 240px;
+
+  /* ---- Space (unchanged) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --measure: 62ch;
+  --page-max: 1120px;
+  --header-room: 4rem;
+
+  /* ---- Touch targets (new). Components used literal 44px and 48px; these names say what they are for. ---- */
+  --target-min: 44px;        /* any pressable part, the floor (WCAG 2.5.5 AAA is 44 px) */
+  --target-press: 48px;      /* a button's own height, as now */
+  --target-lead: 56px;       /* the kid-facing action: a larger touch target for a child's hand and an iPad */
+
+  /* ---- Picture sizes (new). The tile picture height is 260 px; the style.css variants (210, 220, 240 px) are kept as named sizes. ---- */
+  --tile-art-h: 260px;
+  --tile-art-h-short: 210px; /* the home page's tiles */
+  --tile-art-h-clicker: 220px; /* removed with the clickers; keep until PR #17 lands, then delete */
+  --name-icon: 32px;
+  --door-panel-w: 96px;      /* a door's picture column in a narrow list */
+  --door-panel-h-wide: 150px; /* a door's picture height in a wide list */
+  --sign-post: 8px;          /* the sign's post width */
+
+  /* ---- Picture frames (new): the shape a screenshot or clip is given on the page. ---- */
+  --ratio-ipad: 4 / 3;       /* landscape iPad frames (the 13 inch iPad capture is 4:3) */
+  --ratio-phone: 9 / 19.5;   /* portrait iPhone frames */
+  --radius-shot: var(--radius-lg);
+  --shadow-shot: 0 1px 2px rgba(23, 32, 43, 0.06), 0 12px 32px rgba(23, 32, 43, 0.12);
+
+  /* ---- Width breakpoints (new, documentation only). Custom properties cannot be used inside @container or @media
+   * conditions, so each query writes the value in rem and this comment is the record of it. ---- */
+  /* --bp-doors: 43.75rem (700 px, the doors' three-across); --bp-wide: 47.5rem (760 px, the page's two columns). */
+
+  /* ---- Shape (unchanged) ---- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 1.5em;
+  --hairline: 1px solid var(--line);
+  --shadow-card: 0 1px 2px rgba(23, 32, 43, 0.06), 0 8px 24px rgba(23, 32, 43, 0.08);
+  --lift: -2px;
+
+  /* ---- Focus (unchanged) ---- */
+  --focus-ring: 0 0 0 3px var(--paper), 0 0 0 6px var(--ink);
+
+  /* ---- Motion (unchanged in value). Nothing moves on its own; a video plays only when motion is allowed. ---- */
+  --dur-quick: 120ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+/* Less motion: every duration goes to nothing, so anything built on these tokens stands still.
+ * The clip does not autoplay here either; its poster shows and the visitor's own play press starts it. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-quick: 0ms; --lift: 0px; }
+}

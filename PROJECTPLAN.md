@@ -1,3 +1,316 @@
+# Hearth & Wit launch revision (round 5)
+
+Status: waiting on the owner's approval, 2026-12-17.
+
+Repo: hearthandwit-site, worktree `launch-plan`. Application source: times-tables-games. Plan inputs: design/round-5/plan-draft.md (pass 2), design/round-5/system/, design/round-5/video/README.md.
+
+## Goal
+
+Launch Math Hound's public site: Home, /math-hound/, /support/, the 404 page and the shared frame. Each page must:
+
+1. Show real gameplay, self-hosted, so a parent or child sees the game before downloading it.
+2. Look closer to the 2.1 game scenes (the drawn street, Leo, the sign board) while keeping the studio's quiet type and voice.
+3. Give parents checkable trust lines, and give a child one clear way in: "Pick a house to start."
+
+Clickers are off Home and /math-hound/ (PR #17, merged on main as 0cf5b43). /clickers/ stays at its path, demoted. No Fractions anywhere until a store build with Fractions is live. Nothing is pushed or merged without the owner's yes. The first PRs open 2026-12-18 and no later than 2026-12-19, as the dated sequence below says; the PR push follows from there.
+
+## Decisions
+
+### Owner decisions (2026-12-17, final)
+
+- D1. Direction D, "Street with a play reel". Artifact https://claude.ai/artifact/NE4kR8RmqjuoGmaLHCsvvP, source design/round-5/directions/D/. Fix before or during build: the three house cards link to /math-hound/ (its sections); add a Home link in the nav; every claim not verified in build 30's code is checked at f6a4d49 or dropped (list below).
+- D2. Frame "scene bands" (design-system Option B). Sky and grass section grounds carry ink text only; one yellow Play action per screen with the game's ink edge; hairline screenshot and device frames. The frame's type (Bricolage Grotesque, Figtree) and company voice stay. DESIGN.md's frame rule and tests/components.test.js line 44 change in the same PR (Step 2).
+- D3. Remove every "Play on the website" button and every link to timestables.hearthandwit.com from Home and /math-hound/. The App Store badge is the one action. The web app stays at its own address. Privacy and accessibility links on timestables.hearthandwit.com stay, because they are the app's policy pages.
+- D4. Ages: one line on the site, "Ages 5 to 10". Each house keeps its own wording on its card: Plus and Minus "Ages 5 to 7" (see the open point below); Times tables "Tables 1 to 12". The store's age band is the owner's separate concern and this plan does not change it. Open point for the owner, not decided here: "as the app shows" is not literally true of the card. The app's own sentence is "For ages 5 to 7." (app.js:1028); "Ages 5 to 7" is a card label that no screen shows. Before the Step 5 PR the owner picks the card's wording: keep "Ages 5 to 7", or use "For ages 5 to 7." "Tables 1 to 12" is the app's tile and button wording (app.js:1321-1324), not a sentence; it is accurate as a card label.
+
+### Defaults (from the draft, not overridden by the owner)
+
+- Sky: `--sky-low` becomes #e9f6fd, the app's sky.
+- Dog: Leo. A caption names him only where he is on screen.
+- Houses: three (Plus and Minus, Times tables, Division) until a store build with Fractions is live. No Fractions card, art or alt text.
+- Testimonials: none at launch.
+- Every planned clip is recorded. No poster stands in for gameplay.
+- Video: 4 MB cap per clip; H.264 MP4 only (no WebM); `preload="metadata"`; no autoplay; native controls; no clip.js. The site gets no new script for video.
+- /clickers/: page kept at its path with a noindex tag; unlinked from nav and promotion; no footer link.
+- Parents' trust lines are page text in a trust block, in the store's wording.
+- Kids' line: "Pick a house to start."
+- Layout: Safari 15 safe. No container queries and no px breakpoints. Any breakpoint is a rem `@media` query. Larger Text must work.
+- Touch targets: 48 px minimum.
+- Reading level: a grade ceiling checked by a local test, plus a child walk-through and the learning-design-reviewer skill on the copy.
+- Store badge: Apple's official download artwork, unaltered; source recorded in the PR.
+- walk-ipad is trimmed to 12 s or less. If the trim loses the cat, the copy changes instead.
+- Clip provenance: every clip is recorded from commit f6a4d49 by the Step 1 script, in a Debug build with MARKETING_VERSION=2.1.0 and CURRENT_PROJECT_VERSION=30. Debug is required: Release builds ignore the -route and -seed launch arguments the script drives (times-tables-games ios/README.md, "Launch arguments"). Debug and Release draw the same screens from the same commit.
+- The staging harness moves into tracked times-tables-games `tools/record-site-clips.sh`. Staging copies are never the source of a published clip.
+- Artifacts are published only from copies in /Users/andrewmceachin/projects/times-tables-games/.claude/tmp/site-round5/.
+
+### Build on sale
+
+2.1.0 build 30, from f6a4d49, before Fractions. The sale date (2026-12-16, from the owner's notes) is cited from App Store Connect's version status, not from PROGRESS.md: the f6a4d49 PROGRESS.md does not record it. The store description and review notes describe the same three houses; their text is cited from App Store Connect, since neither file is in the f6a4d49 tree. The owner confirms the build in App Store Connect before the Step 5 copy merges.
+
+### Claims to check in code at f6a4d49, or drop
+
+Each page PR carries a claim table: claim, source file (games-core.js, look-art.js, app.js, description.txt, review-notes.txt), build and screen checked. description.txt and review-notes.txt are not in the f6a4d49 tree (ios/store holds only screenshots and a README), so a claim that cites them names the App Store Connect page for 2.1 build 30 instead.
+
+- "plays offline, even in the car" (app only, not the web version). Offline holds in code: the iOS app loads its files from the bundle, and tools/build-ios.js refuses to build unless signInLive is false. "Buy once" is not in the code; it is checked against the App Store Connect copy for 2.1 build 30, and that page is cited in the claim table, or the phrase is dropped from site copy.
+- "pass one, and a certificate shows on the screen" (use the store wording: "a certificate on screen in the app, and a printable one on the website")
+- "On a diploma, every answer is typed against one clock" (app.js:10530, 10548, 10571). Not a general claim: other games offer four-choice answers, and Balloon pop gives each question its own time.
+- Balloon pop's faster speeds (app.js:5632, games-core balloonLimit); Tag Shuffle's timed turn, marked "app only" (APP_ONLY_GAMES, app.js:695; no website version). The Tag Shuffle claim stays out of Home, /math-hound/ and /support/.
+- A Less motion switch; "answers that go in by themselves", named for Tug of war only (an answer goes in at its last digit with no Go: README, build 22 #251). No other game gets this line.
+- "Walk with Leo: each walk takes Leo down one street, and Another street walks the next" (app.js:11896-11900; games-core 8676, "Next: Oak Street"). The app says walk, not round, since "round" means something else here (Balloon pop, Lightning round).
+- Shell Beach and Snowy Hill; Puppy to Top Dog; Up and Away
+- "Tables 1 to 12" (app: tiles 1 to 12 and an "All 1 to 12" button, app.js:1321-1324); Plus and Minus "Ages 5 to 7" (app: "For ages 5 to 7." on the Grown-ups page, app.js:1028; no card label says it; see D4); the Division wording
+- "Tug of war: two players, one screen"; Leo's Dash; Leo's map
+- The chart: four states (Fast, Known, Still learning, Not tried); a fact is Known after three right in a row
+- "A wrong answer is never shown in red"; the typing sentence on /math-hound/ is qualified to Practice or dropped
+- "No account"; "no ads or tracking"; "progress stays on the device"
+
+## What exists today
+
+- Plain hand-written HTML and CSS on GitHub Pages. No build step. No inline style attributes.
+- Root pages: index.html, math-hound/index.html, support/index.html, clickers/index.html, 404.html. Shared: tokens.css (`?v=2`), components.css (`?v=4`), style.css (`?v=11`), favicon.svg (`?v=4`), DESIGN.md, README.md.
+- The launch-plan branch is based on 1beb942. Main has 0cf5b43 (PR #17). Rebase first.
+- Clicker remnants in the launch-plan tree: the "Make" nav link, the "Make and hold" door and section (index.html lines 28, 46, 83). Re-check the line numbers after the rebase.
+- math-hound/index.html lists three houses (lines 49 to 53); the hero alt text names four. Fixed in Step 5 and Step 6.
+- Container and media rules: components.css:103 is a px container query (must go); components.css:19 (body container) and :71 (.doors container-type) are container machinery too (must go); style.css:47 to 217 are rem `@container` rules (dropped by default); components.css:188 (forced colors) and style.css:15 and tokens.css:130 (reduced motion) stay.
+- Tests: tests/tokens.test.js (contrast), tests/components.test.js (token scope, line 44), tests/home.test.js (local links, no inline style, clicker assertions). The count changes; each PR states its own count.
+- Art: art/math-hound/street.png (2732x2048, about 84 KB), home-phone.png, SVG hills and trees. No Fractions house art.
+- Design system: design/round-5/system/ (audit.md: 22 findings, 62/100; extension.md; tokens-proposal.css).
+
+## Round 5 summary
+
+Directions. Scores come from the critique record (parents, kids and brand, accessibility and build). D has no score on file.
+
+| Direction | Artifact | Parents | Kids and brand | Access and build | Status |
+|---|---|---|---|---|---|
+| A, Step into the street | https://claude.ai/artifact/9phFKTs4kXYivNxRQJyhFY | 7 | 8 | 6 | Alternative. Later artifact https://claude.ai/artifact/7yU7gvmQ5ojJ1wEbQZj1fP has clean links and no phone file. |
+| B, Parent-trust first | https://claude.ai/artifact/6nz2pdv57Qx6qzgCJjh7Lm | 6 | 6 | 5 | Not chosen. Overview text only. |
+| C, Play reel | https://claude.ai/artifact/EiaTYM64f8WGr2YMLyHpzi | 5 | 7 | 7 | Not chosen. Empty canvas; production notes visible. |
+| D, Street with a play reel | https://claude.ai/artifact/NE4kR8RmqjuoGmaLHCsvvP | not scored | not scored | not scored | Chosen (D1). House links, Home link and claims to fix. |
+
+Clips. Checked 2026-12-17 from the pass-2 set. The existing clips are candidates only until re-recorded in Step 4.
+
+| File | Length, size, frame | Shows | Status |
+|---|---|---|---|
+| walk-ipad.mp4 | 16.1 s, 426 KB, 982x1280 | Tiptoe prompt 2 x 9 = 18, "A flip!", sleeping cat, houses | Trim to 12 s or less (default 25 in the draft) |
+| home-ipad.mp4 | 9.0 s, 124 KB, 982x1280 | Three houses, Leo on the road, Walk with Leo menu | Candidate; no Fractions |
+| dash-ipad.mp4 | 8.3 s, 149 KB, 1280x930 | Leo's Dash, "Yes! 6 x 4 = 24", "Leo found the ball!" | Candidate |
+| tug-ipad.mp4 | 9.6 s, 220 KB, 1280x930 | Blue and Yellow teams, "Right!" | Candidate; dog name not on screen, so caption does not name Leo |
+| balloons-ipad.mp4 | 10.0 s, 70 KB, 982x1280 | Plus and Minus Balloons, a difference over four balloons | Candidate; check the miss state at full size |
+| map-ipad.mp4 | 11.0 s, 167 KB, 982x1280 | Snowy Hill, Squishy Square, Encino Circle; Shell Beach with Sandy Cove next | Candidate |
+| walk-iphone.mp4 | 10.0 s, 140 KB, 604x1280 | 5 x 7 keypad, "Over!", tiptoe over the cat | Status bar cropped (owner, 2026-12-17); re-record in Step 4 |
+| home-iphone.mp4 | 10.0 s, 106 KB, 604x1280 | Three houses, Times tables menu | Status bar cropped; re-record in Step 4 |
+
+The /math-hound/ page shows six clips: walk-ipad, home-ipad, dash-ipad, tug-ipad, balloons-ipad, map-ipad. Home's video row shows the two iPhone clips (a plan choice; the owner confirms it in the Step 5 PR). The pass-1 clips (commit fcc4d8d3 in times-tables-games, not in this repo; home-ipad with Fractions, a settling screen) are superseded and are not carried over.
+
+## Risks
+
+- Video is the proof and is not yet recorded from the build on sale. Mitigation: Step 1 records all eight from a Debug build of f6a4d49; the owner watches one walk clip before the rest are recorded.
+- Claims not true of build 30. Mitigation: the claim table in each page PR; any claim that fails is dropped.
+- Safari 15 and Larger Text. Mitigation: no container queries and no px breakpoints; the iPad Air 2 check at the largest text size, with no horizontal overflow.
+- The frame relaxes toward the game. Mitigation: DESIGN.md and the frame test change in the same PR; ink-soft is banned on the sky, grass and hill grounds by a test.
+- Store and site age wording differ (site "Ages 5 to 10"; store Kids band "Ages 6 to 8" in the decision of 2026-11-10). Mitigation: the owner's separate decision; the site copy matches the app's own words.
+- Trust lines read as a privacy promise. Mitigation: store wording, checked against the 2.1 app and the privacy policy by the owner before merge.
+- Git history grows with each clip re-encode. Mitigation: a 40 MB folder budget; a retake only when a PR changes a screen a clip shows, or on each App Store version.
+- A failed GitHub Pages publish poisons its commit. Mitigation: push a new commit; never rerun. Wait for a merge's publish to finish before judging the live site. A live page can show the old code (publish lag).
+- Closing keywords. A PR body never says "close #N", even "does not close", because GitHub links the issue at creation.
+- Shared working tree. Each PR gets its own worktree under .claude/worktrees/, removed with its branches after the merge.
+- The worksheets footer link goes to a second product on a kids' site. Mitigation: a tracker check in Step 3; the link goes if the check fails.
+- Old /clickers/ links. Mitigation: the page stays at its path; a test checks it returns 200.
+
+## Steps in detail
+
+Each step is one pull request on hearthandwit-site unless it says otherwise. No merge happens without the owner's yes.
+
+Cache rule (every step that changes tokens.css, components.css or style.css): raise that file's `?v=` by one on all five HTML pages (index.html, 404.html, math-hound/index.html, support/index.html, clickers/index.html) in the same PR, after rebasing onto main. The tags on main at 0cf5b43 (after PR #17) are tokens 2, components 4 and style 12; Step 2 sets 3, 5 and 13, and each later step takes the next number on main.
+
+Model and effort for each step. The rule from the Plus and Minus look (issue 329): Opus 5.5 for drawing rounds and reviews, Sonnet 5.5 for building from a settled design. At the start of each step the session offers the switch with the session model tool, and the app asks the owner before it changes.
+
+| Step | Model | Effort |
+|---|---|---|
+| 0 | Sonnet 5.5 | medium |
+| 1 | Sonnet 5.5 | high |
+| 2 | Sonnet 5.5 | high |
+| 3 | Sonnet 5.5 | medium |
+| 4 | Sonnet 5.5 | low |
+| 5 | Sonnet 5.5, then Opus 5.5 for the screenshot review | high |
+| 6 | Sonnet 5.5, then Opus 5.5 for the screenshot review | high |
+| 7 | Sonnet 5.5 | medium |
+| 8 | Sonnet 5.5 | low |
+| 9 | Sonnet 5.5 | low |
+| 10 | Sonnet 5.5 | low |
+| 11 | Opus 5.5 | high |
+
+### Step 0. Rebase, decisions record and test tooling (hearthandwit-site)
+
+Model: Sonnet 5.5. Effort: medium. Why: a rebase, a decisions record and test tooling with named files; little judgment.
+
+1. Rebase launch-plan onto main (0cf5b43, PR #17). Where a conflict touches a clicker line, keep main's removal.
+2. Add design/round-5/decisions.md: D1 to D4 with the date, the defaults list, the build on sale and the claims list.
+3. Remove the clicker remnants still in the tree: the "Make" nav link, the "Make and hold" door and the clicker section (index.html lines 28, 46 and 83 before the rebase; re-checked after it), the math-hound/index.html door (door--ck door--solo, href /clickers/), and any anchor to #make.
+4. Fractions comes off the two pages that name it: index.html line 61 (alt text) and math-hound/index.html line 38 (alt text). Both pictures (art/math-hound/home-phone.png, art/math-hound/street.png) are checked by eye in this PR; if either shows a Fractions house, that tile or hero picture is hidden until Step 5 (no Fractions until a store build with Fractions is live). The alt text names the three live houses.
+5. tests/home.test.js: (a) retire the clicker assertions that break in this PR, by name and line: line 107 (Math Hound's door--ck link to /clickers/, in the test at lines 105 to 108); lines 132 to 135 (Home links to /clickers/ and its clicker tiles link to /clickers/#id, in the test at lines 129 to 137; its clickers-page assertions at lines 136 to 137 stay); lines 168 to 171 (each clicker named on Home links to its tile, which goes with Home's clicker tiles). The clickers-page tests at lines 139 to 161 test /clickers/ itself and stay. Line 108 (Math Hound's timestables link) is retired in Step 6 with the play action (D3). (b) Add one mechanical test: index.html and math-hound/index.html have no href to /clickers/ or #make, and no "fractions" (any case) appears on any of the five HTML pages. The clicker-word rule (meta, og, lead, visible text) is not tested here, because index.html still has those words at lines 7, 9 and 39 until Step 5; that test is added in Step 5.
+6. Test tooling for later steps: package.json with devDependencies playwright-core (pinned to the version whose Chromium is the cached 1208) and axe-core (pinned). tests/vendor/axe.min.js and tests/vendor/LICENSE-axe.txt are copied from the pinned axe-core package; the owner approves the file at the Step 3 PR. Browser tests live in tests/browser/ and run with `npm run test:browser` (`node --test tests/browser/`). Static tests stay on `node --test tests/*.test.js`, which does not read subfolders.
+7. Files: design/round-5/decisions.md, index.html, math-hound/index.html, tests/home.test.js, package.json, tests/vendor/axe.min.js, tests/vendor/LICENSE-axe.txt.
+8. Check: `node --test tests/*.test.js` passes; the PR states the new count; `npm ci` installs the pinned packages.
+
+### Step 1. Clip pipeline (times-tables-games, its own PR, parallel with Steps 0 and 2)
+
+Model: Sonnet 5.5. Effort: high. Why: Simulator and XCUITest driving is fiddly and each clip's frames must be looked at; the route is settled, so Opus is not needed.
+
+1. Add tools/record-site-clips.sh. It boots the named iPad and iPhone Simulators, installs a Debug build of commit f6a4d49 built with MARKETING_VERSION=2.1.0 and CURRENT_PROJECT_VERSION=30 (not main; Debug because Release ignores -route and -seed), drives the scripted routes from the seed (Leo, first blonde coat, seed-leo.json), records with `xcrun simctl io recordVideo`, and deletes its devices at the end. The harness is copied from times-tables-games .claude/tmp/site-round5/harness/ into tools/ in this PR; the copy under .claude/tmp is git-ignored and is not the source. The script must not refer to .claude/tmp.
+2. The script refuses to write a clip unless the build's commit is f6a4d49 and its version is 2.1.0 (30).
+3. The script reads the first frame: the house names must be the three live houses, and the dog's name is written into the clip's README.
+4. Add tools/encode.sh: ffmpeg, H.264 Main profile at level 3.1 or lower, yuv420p, faststart, no audio. ffprobe checks profile, level and pixel format. The iPhone clips crop the status bar band (height measured on a full-size first frame). walk-ipad is trimmed to 12 s or less. A poster JPG comes from a chosen frame.
+5. Each clip gets a generated README entry: route, seed, commit, configuration, duration, size, on-screen content, dog name, and a text description for screen readers. Output goes to ios/build (git-ignored) and is not committed.
+6. Add tools/check-clip-staleness.sh: compares each clip's commit with the build on sale and lists the stale ones.
+7. tools/README.md gets the retake rule: retake a clip when a PR changes ios/look/ or a screen a clip shows, and on every App Store version.
+8. Add tools/test-encode.sh: encodes a fixture and fails if the MP4 is over 4 MB, if the profile or level check fails, or if the poster is missing.
+9. seed-leo.json is not tracked (git ls-files finds nothing), so this PR tracks it: it moves to tools/ or tests/fixtures/, and the PR names its path. A check greps record-site-clips.sh for ".claude/tmp" and fails on a match.
+10. Files: tools/record-site-clips.sh, tools/encode.sh, tools/check-clip-staleness.sh, tools/test-encode.sh, tools/README.md, tools/seed-leo.json (or tests/fixtures/seed-leo.json).
+11. Check: tools/test-encode.sh passes; the grep for .claude/tmp finds nothing; the staleness script runs; `xcrun simctl list devices` shows no devices left from the run. Owner gate: one walk clip is reviewed for the build, the houses and the dog's name before the rest are recorded.
+
+### Step 2. Tokens and components (hearthandwit-site, after Step 0)
+
+Model: Sonnet 5.5. Effort: high. Why: builds from the settled design-system extension, but contrast math and the token and component tests must be exact.
+
+1. Remove the container machinery and the px breakpoint: components.css:103 (the px `@container` rule); the body `container: page / inline-size` at components.css:19 and the `container-type: inline-size` on .doors at components.css:71, with the comments at components.css:17 and 67 to 68 that describe them; and the rem `@container` rules at style.css:47, 54, 61, 72, 113, 125, 180, 196, 197 and 217. The comment at style.css:7 to 8 describes them and is rewritten. Check style.css for `cqw`, `cqi` and `container-name` before the PR (none expected). Replace the layout with flow layout (`repeat(auto-fit, minmax(min(100%, 16rem), 1fr))` or similar). Keep the forced-colors rule (components.css:188) and the reduced-motion rules (style.css:15, tokens.css:130).
+2. tokens.css: apply tokens-proposal.css, changing only `--sky-low` to #e9f6fd. Add `--hill-back` (#b8dfae), `--roof-frac` (#b4471d), `--video-ground`, `--video-on`, `--play-ground`, `--play-on`, `--play-edge`, `--lead-edge` (2px solid ink), `--target-min` (48px), `--press-sink` (0 under reduced motion), `--ratio-ipad` (4 / 3), `--ratio-phone` (9 / 19.5), `--radius-shot`, `--shadow-shot`. `--bp-doors` and `--bp-wide` are documentation only; each query writes its rem value.
+3. components.css: add the scene band, lead action, shot frame, feature row, trust block, FAQ (native details, no script) and clip (figure with native controls; no clip.js). Each has its states, keyboard use, forced-colors outline, Larger Text rule and reduced-motion rule. `a.sign:active` uses `--press-sink`.
+4. DESIGN.md: the frame rule is rewritten for D2. Scene grounds carry ink text only. ink-soft is not used on sky-top, grass or hill-back. The Math Hound edge, lip and radius tokens appear only on `.sign`, on the lead action and inside the app's own screenshots. The Math Hound faces stay out of the frame's type.
+5. tests/components.test.js line 44 changes to the exact allowed selector set (`.sign`, `.lead`).
+6. Cache tags: tokens.css `?v=2` becomes `?v=3`, components.css `?v=4` becomes `?v=5`, and style.css `?v=11` becomes `?v=12`, on all five HTML pages (index.html, 404.html, math-hound/index.html, support/index.html, clickers/index.html). The test at tests/home.test.js lines 76 to 83 fails if the tags differ.
+7. tests/tokens.test.js: add PAIRS (ink on `--sky-low` at 7; ink-soft on `--sky-low` at 7; ember-deep on `--sky-low` at 4.5; ink on `--hill-back` at 7; `--control-edge` on `--sky-top` at 3; `--play-on` on `--play-ground` at 7). Add a negative test that DESIGN.md forbids ink-soft on sky-top, grass and hill-back.
+8. tests/components.test.js: (a) no px in any `@media` or `@container` rule in any .css file; (b) the lead action's min-height is 48px; (c) `--press-sink` is 0 under reduced motion; (d) each new part has a forced-colors rule; (e) the Math Hound edge test (lines 44 to 49) matches `--(mh|lead|play)-(edge|lip-size|radius|font-)`, since `--lead-edge` and `--play-edge` do not match the old pattern; the allowed selectors are exactly `.sign` and `.lead` (`^a?\.(sign|lead)\b`), per D2. (f) the test at lines 77 to 79 ("the body is the rem container") keeps its `overflow-wrap` assertion and asserts that body has no `container:` declaration.
+9. tests/home.test.js: (a) no `style=` attribute in any page or CSS file; (b) no src, srcset, url() or stylesheet link to another host (outbound `a href` is allowed); (c) lines 214 to 217 (the Larger Text test) change to: no `@container` rule remains, and no px media query. Step 2 removes the rem container queries, so the old assertion that each `@container` is `page (min-width: rem)` no longer holds.
+10. Baseline: record the first-load bytes of the current Home and Math Hound (HTML, CSS, fonts, images at display size) in the PR. Add no WebP or srcset unless the baseline says it is at risk.
+11. Files: tokens.css, components.css, style.css, DESIGN.md, tests/tokens.test.js, tests/components.test.js, tests/home.test.js, and the five HTML pages (index.html, 404.html, math-hound/index.html, support/index.html, clickers/index.html; cache tags only).
+12. Check: `node --test tests/*.test.js` passes with the stated count; `grep -c 'style="'` is 0; the baseline is in the PR; owner gate: screenshots of the frame at 320, 390 and 1280 px, kept in .claude/tmp and not committed.
+
+### Step 3. Shared frame, nav, footer and skip link (hearthandwit-site, after Steps 0 and 2)
+
+Model: Sonnet 5.5. Effort: medium. Why: the same header, nav and footer on five pages, held by tests.
+
+1. Nav on every page: Home, Math Hound, Support. No "Make", no Clickers, no Play on the web (D3). The Home link is added to the nav on /math-hound/ (D1).
+2. Footer: privacy, support, the store link and the company line. The store link is new work in this repo (the footer has none today). The store link on the times-tables-games privacy page is PR #387 in times-tables-games, a different repo, and this PR does not depend on it. The worksheets link stays only if the tracker check passes; the result goes in the PR. The Etsy legal link on the support page is replaced by the studio's own statement or removed.
+3. A skip link styled in components.css, so it gets the page's real stylesheet (the a.css problem does not repeat). It shows on focus and points at the main element.
+4. `scroll-margin-top: var(--header-room)` on every in-page anchor target.
+5. The badge: art/badges/download-on-the-app-store.svg is Apple's official artwork, unaltered and sized to Apple's badge rules; its source is recorded in the PR. The link goes only to the live listing (id6832071385). If the file is replaced, its ?v= tag goes up on every page that uses it. tests/home.test.js lines 117 to 128 still require Apple's title (Download_on_the_App_Store_Badge) and one badge link per page.
+6. Cache tags for any changed shared file (Step 2 rule).
+7. Files: index.html, math-hound/index.html, support/index.html, clickers/index.html, 404.html, style.css, components.css, tests/browser/axe.test.js (new).
+8. Check: tests/home.test.js: every internal href and anchor resolves, including the skip link; neither index.html nor math-hound/index.html links to timestables.hearthandwit.com except /privacy/ and /accessibility/ (D3). axe runs from tests/vendor/axe.min.js (vendored in Step 0; the owner approves the file) in tests/browser/axe.test.js, with the cached Chromium (Playwright chromium 1208), on each page at 320, 390 and 1280 px. Tab order is checked in a screenshot gate. The worksheets tracker result is in the PR.
+
+### Step 4. Clips into video/ (hearthandwit-site, after Step 1 is merged and the clips are recorded)
+
+Model: Sonnet 5.5. Effort: low. Why: copies the recorded clips and posters in, with a size and format test.
+
+1. Copy the eight MP4 files and their JPG posters from ios/build into video/ at the site root. This worktree has no video/ folder, so this PR creates it. No WebM (default). No pass-1 clip is tracked here (git ls-files video finds none at launch-plan); the pass-1 clips are in times-tables-games, commit fcc4d8d3, so nothing is removed in this PR. If a tracked pass-1 clip turns up, the PR names it for removal before merge.
+2. video/README.md is replaced by the generated per-clip entries. It is the caption source, not a report file.
+3. Each clip has a visible caption under it and a text description. Each alt text is checked by eye against the clip. "Pick a house" appears only where a pick is on screen. The dog is named only where he is shown.
+4. Files: video/*.mp4, video/*.jpg, video/README.md, tests/video.test.js (new: the reference check in item 5).
+5. Check: a test confirms every video reference (video src, source src, poster) exists in video/, and a fixture with a deliberately missing clip fails it. Each file is under 4 MB; the folder is under 40 MB; each file is under 100 MB. Each clip plays from its MP4 alone on the iPad Air 2 (Safari 15), checked by hand. Owner gate: the owner watches each clip once.
+
+### Step 5. Home (hearthandwit-site, after Steps 2, 3 and 4 and the owner's build check)
+
+Model: Sonnet 5.5, then Opus 5.5 for the screenshot review. Effort: high. Why: Sonnet builds Home from Direction D; Opus reviews the 320, 390 and 1280 screenshots and the claims, as in the drawing rounds, where review caught subtle layout bugs.
+
+1. Hero: art/math-hound/street.png on a sky band. The sign's kid line is "Pick a house to start." The hero line names only the three live houses; "covers fractions" is dropped. Hero copy is drafted in the PR and checked against build 30's screens.
+2. One lead action: "Pick a house to start." links to /math-hound/. The App Store badge is the one store action. No Play on the website (D3): remove the button at index.html line 65 ("Play on the website"); the timestables links at lines 66 and 128 stay only for /privacy/ and /accessibility/.
+3. Age line: "Ages 5 to 10" as one line (D4).
+4. House cards: Plus and Minus ("Ages 5 to 7"), Times tables ("Tables 1 to 12"), Division (wording taken from the app's own screen at f6a4d49). Each card is a whole link to its section on /math-hound/ (D1), with a picture and a name.
+5. Trust block directly under the hero, in the store's wording: no account; no ads or tracking; progress stays on the device. The offline line is included only if the app's code supports it (the store line covers the app, not the web version).
+6. Video row: walk-iphone and home-iphone with native controls, muted, playsinline, `preload="metadata"`, a poster, no autoplay, a visible caption and a text description. MP4 only.
+7. Grown-ups band: the store lines. The chart line uses the four states. The certificate line reads "a certificate on screen in the app, and a printable one on the website".
+8. Meta description (index.html line 7), og:description (line 9) and the lead (line 39) are rewritten without the word clickers. Step 0 does not test this, since these lines remain until this step; the word test is added here (see the check).
+9. Reading level: tests/reading-level.test.js reads tests/kid-lines.json (every kid-facing line on the page) and fails above a grade ceiling set in the test, which the owner confirms in the PR. The learning-design-reviewer skill runs on the copy.
+10. Files: index.html, style.css, components.css, tests/home.test.js, tests/reading-level.test.js, tests/kid-lines.json, tests/browser/layout.test.js (new: the scrollWidth check), and the five HTML pages if a shared CSS file changes (cache rule).
+11. Check: tests/home.test.js and tests/reading-level.test.js pass. The PR body holds the claim table (claim, source file, build, screen) and no closing keyword. Screenshots at 320, 390 and 1280 px are reviewed by the owner. At the largest Larger Text setting, scrollWidth equals clientWidth at 320 and 390 px. tests/browser/layout.test.js sets the root font size to 200 percent at run time (on the test page's document, not in any file, so no style attribute appears). axe and the contrast test pass. The iPad Air 2 (Safari 15) screenshot gate passes. A child walk-through is done (gate). tests/home.test.js gets a clicker-word test for index.html's meta, og and visible text; it passes only after items 1 to 8.
+
+### Step 6. /math-hound/ (hearthandwit-site, after Steps 2, 3 and 4)
+
+Model: Sonnet 5.5, then Opus 5.5 for the screenshot review. Effort: high. Why: same as Step 5: the six clips, true copy and og:image need a careful review pass.
+
+1. The sign board on the street. The ink edge and lip go on the pressable part only (D2).
+2. The houses list shows the three live houses (math-hound/index.html lines 49 to 53). The title states the live count and does not say "Three houses" next to a fourth house. No Fractions.
+3. Six clips: walk-ipad, home-ipad, dash-ipad, tug-ipad, balloons-ipad, map-ipad, each with native controls and a caption. walk-ipad is 12 s or less.
+4. The clicker link (`door--ck door--solo` with href="/clickers/") and its copy are removed (also Step 0).
+5. The App Store badge is the one action. No Play on the web (D3): remove the "Play on the website" button at math-hound/index.html line 41; the timestables links at lines 71 and 94 stay only for /privacy/ and /accessibility/ (re-checked after the rebase). The "misses are never red" card keeps "A wrong answer is never shown in red"; the typing sentence is qualified to Practice or dropped.
+6. Open Graph: og:title, og:description (no clickers), og:image as an absolute URL to art/og/math-hound-1200x630.png, og:url and the twitter card. Neither page has an og:image today (both have only og:url, at line 10); the tree has no art/og/ folder or source image, so the file is new in this PR, drawn with the three live houses.
+7. The grown-ups band, as on Home.
+8. Files: math-hound/index.html, style.css (math-hound/mh.css does not exist in the tree), art/og/math-hound-1200x630.png (new), tests/home.test.js (line 108 is retired here, with the play link), and the five HTML pages (cache rule).
+9. Check: an og test (tags present; the image file exists and is 1200x630 from its PNG header); no link to timestables.hearthandwit.com except /privacy/ and /accessibility/ (D3); the Home-to-Math-Hound link works; the claim table is in the PR; axe and screenshot gates at 320, 390 and 1280 px; cache tags current.
+
+### Step 7. /support/ (hearthandwit-site, after Steps 2 and 3; parallel with Steps 8 and 9)
+
+Model: Sonnet 5.5. Effort: medium. Why: one page on the new frame, with its existing tests.
+
+1. The frame is updated. The support contact is support@hearthandwit.com only.
+2. Plain-language help: what the app needs, the store link, the privacy link, and a FAQ (the native details component).
+3. The Etsy legal link is replaced or removed (Step 3).
+4. Files: support/index.html, tests/home.test.js (lines 184 to 186: the block list loses the Etsy "clickers" block, and line 187's privacy link assertion stays), and style.css or components.css only if needed (then the cache rule applies to all five pages, and Step 8 waits for this PR to merge).
+5. Check: local links pass; the email link is exact; axe passes at 320, 390 and 1280 px; the contrast test passes; the Larger Text overflow check passes.
+
+### Step 8. 404 page (hearthandwit-site, after Steps 2 and 3; parallel)
+
+Model: Sonnet 5.5. Effort: low. Why: a small page on the new frame.
+
+1. 404.html in the new frame: Leo (the default name) in one line and a link home.
+2. Add tests/404.test.js: a small static server serves the folder; an unknown path returns the 404 page; the home link works; axe passes.
+3. Files: 404.html, components.css (only if a rule is needed; then the cache rule applies to all five pages), tests/404.test.js.
+
+### Step 9. /clickers/ demoted, intact (hearthandwit-site, after Step 3; parallel)
+
+Model: Sonnet 5.5. Effort: low. Why: a noindex tag and removed links, held by tests.
+
+1. Keep the page and its content at its path. Change only the frame, and add a noindex meta tag.
+2. No link to /clickers/ on any page except the clickers page itself (the Step 0 test covers Home and Math Hound; this step extends it to the 404 and support pages, which are clean after Steps 7 and 8). No footer link.
+3. Remove the clicker-only system parts (.door--ck, .tile--ck, .clickers, --print-ground, --ck-deep, --on-ck) if no page uses them. Keep --ck as the times-house blue.
+4. Files: clickers/index.html, components.css, tests/home.test.js, and the five HTML pages (cache rule).
+5. Check: /clickers/ returns 200 from a local server; the noindex tag is present; the grep test finds no link to /clickers/ on any page.
+
+### Step 10. README and PROGRESS (hearthandwit-site and times-tables-games)
+
+Model: Sonnet 5.5. Effort: low. Why: writing up what was done; in the main session, not a background agent.
+
+1. At the end of the session, once, as the owner's rule says: README.md gets the frame change, the removal of container queries and the clip pipeline. PROGRESS.md gets the changes, decisions, files touched, next steps and open items (the store age band; Fractions). times-tables-games gets the matching tool notes.
+2. Check: both files list every PR merged in the round and each open decision.
+
+### Step 11. Launch check (hearthandwit-site)
+
+Model: Opus 5.5. Effort: high. Why: judgment across the whole site: accessibility review, iPad Safari 15 and VoiceOver, claims, page weight and links.
+
+1. Local link test over every page, including the 404 and /clickers/. The owner runs tools/check-links.sh with network for outside links.
+2. Page weight: Home and Math Hound first load is under 600 KB without video. The video folder is checked against its budget.
+3. axe on every page at 320, 390 and 1280 px in the cached Chromium.
+4. iPad: the owner's iPad Air 2 (iPadOS 15, Safari 15) and one current iPad. Each page at the largest text size, with reduced motion on and no horizontal overflow. Each clip is played and paused by hand.
+5. VoiceOver on iPad: each page is read through once; each clip's description and its play or pause control are announced.
+6. Publish: after merge, wait for the Pages publish to finish green. If it fails, push a new commit; never rerun it. Check the live page for the new code before diagnosing any old look.
+7. Run tools/check-clip-staleness.sh against the build on sale.
+8. Check: all of the above pass, or each failure has an owner decision.
+
+## Parallel work and dated sequence
+
+Parallel groups:
+- Start: Step 0 (hearthandwit-site) and Step 1 (times-tables-games) at once. Step 2 follows Step 0 and is rebased on it before it merges.
+- After Step 2 and Step 0 merge: Step 3.
+- After Step 1 is merged and the clips are recorded: Step 4.
+- After Steps 3 and 4: Steps 7, 8 and 9 one after another, in that order (each bumps the same cache tags and edits tests/home.test.js); then Steps 5 and 6 in series (both touch style.css and components.css; the second PR rebases after the first merges).
+- Then Step 11, Step 10, and launch on the owner's word.
+
+Dates are targets. They assume the plan is approved on 2026-12-18 and the owner's yes comes the same day for each PR.
+
+- 2026-12-18: owner approves the plan. Step 0 PR and Step 1 PR open. Step 2 PR opens once Step 0 is rebased.
+- 2026-12-19 to 2026-12-21: Step 1 records all eight clips from a Debug build of f6a4d49. Owner gate on one walk clip (by 2026-12-21).
+- 2026-12-22: Step 0 merges. 2026-12-23: Step 2 merges, rebased on Step 0. 2026-12-24: Step 3 (opened after Step 2 merges) merges.
+- 2026-12-23: Step 4 PR (clips into video/) opens, after the Step 1 PR merges.
+- 2026-12-24 to 2026-12-29: Steps 7, 8 and 9 open and merge one after another, in that order.
+- 2026-12-29 to 2027-01-05: Step 5 (Home), then Step 6 (/math-hound/). The owner confirms build 30 and the claims table before Step 5 merges.
+- 2027-01-05 to 2027-01-08: Step 11 launch check, with the iPad and VoiceOver gates.
+- 2027-01-08 onward: Step 10 record, and launch when the owner says go.
+
+---
+
+# Earlier: the 2026-12-06 redesign
+
 # Hearth & Wit site redesign
 
 Status: draft, 2026-12-06. The owner answered D1 to D4 the same day (see "Decisions"); the plan waits on their approval. Nothing in it is built yet.
