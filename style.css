@@ -87,32 +87,8 @@ html { scroll-padding-top: var(--header-room); } /* an anchor lands below the st
 }
 .sheet b { grid-column: 1 / -1; font-family: var(--font-head); }
 
-/* ---------- Make and hold: the clickers ----------
- * On a phone, a row that scrolls sideways and snaps to each clicker, with the next one peeking in so the row reads as
- * more. On a wide screen, four across with nothing to scroll.
- */
-.soon { color: var(--ink); }
-.clickers {
-  display: grid; grid-auto-flow: column; grid-auto-columns: min(72%, 17rem); gap: var(--space-4);
-  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
-  margin-inline: calc(-1 * var(--space-4)); padding: var(--space-2) var(--space-4) var(--space-4);
-  scroll-padding-inline: var(--space-4);
-}
-.clickers > .tile { scroll-snap-align: start; }
-.clickers .tile__art { height: 220px; }
-.clickers .tile__body h3, .designs .tile__body h3 { font-size: var(--step-1); }
-/* A clicker's name on Home links to its tile on /clickers/. The link keeps the heading's color, and its ::after
- * covers the whole tile, so the target is the card (well over 44 px) while the link's name stays the design's name. */
-.clickers .tile { position: relative; }
-.clickers .tile__body h3 a { color: inherit; text-decoration: none; }
-.clickers .tile__body h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-lg); }
-.clickers .tile__body h3 a:hover { text-decoration: underline; }
-.clickers .tile__body h3 a:focus-visible { box-shadow: none; }
-.clickers .tile__body h3 a:focus-visible::after { box-shadow: var(--focus-ring); }
-.clickers:focus-visible { box-shadow: var(--focus-ring); border-radius: var(--radius-lg); }
-@container page (min-width: 56.25rem) {
-  .clickers { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding-inline: 0; }
-}
+/* ---------- The clickers page's design names, and the small print under its tiles ---------- */
+.designs .tile__body h3 { font-size: var(--step-1); }
 .note { font-size: var(--step--1); color: var(--ink-soft); margin: var(--space-3) 0 0; }
 
 /* ---------- The promises ----------
