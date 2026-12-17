@@ -225,9 +225,24 @@ test("no grid column has a fixed rem minimum, which grows past a phone's width a
 // ---------- Larger Text (step 6.1) ----------
 // The base-style and token parts are in components.test.js and tokens.test.js.
 
-test("breakpoints are container queries in rem, so they move with the text size; no layout media query in px (step 6.1)", () => {
-  // A px media query ignores Larger Text, so a big size kept four narrow columns and words spilled out of them.
+test("no layout query remains: no container query and no px media query (launch plan, Step 2; step 6.1's goal kept)", () => {
+  // Step 6.1 used rem container queries so a big text size got the narrow layout. Safari 15 on an old pilot iPad has no
+  // container queries, so the layout is intrinsic now: auto-fit grids with a rem minimum capped at 100%.
+  assert.doesNotMatch(PAGE_CSS, /@container/);
   assert.doesNotMatch(PAGE_CSS, /@media \((?:min|max)-width/);
-  for (const q of PAGE_CSS.match(/@container [^{]+/g) || []) assert.match(q, /^@container page \(min-width: [\d.]+rem\) $/, q);
   assert.doesNotMatch(PAGE_CSS, /hyphens: auto/); // hyphens split words at the default size too ("togeth-er")
+});
+
+test("no page or stylesheet sets an inline style, and nothing loads from another host", () => {
+  for (const [name, html] of Object.entries(PAGES)) {
+    assert.doesNotMatch(html, /\sstyle=/, name + " has an inline style");
+    // src, srcset, a stylesheet or preload link, and url() each make a request on load; an outbound a href does not.
+    for (const m of html.matchAll(/\b(?:src|srcset)="([^"]+)"|<link[^>]+href="([^"]+)"/g)) {
+      const ref = m[1] || m[2];
+      assert.doesNotMatch(ref, /^(?:https?:)?\/\//, name + " loads " + ref + " from another host");
+    }
+  }
+  for (const f of ["tokens.css", "components.css", "style.css"]) {
+    for (const m of read(f).matchAll(/url\(["']?([^)"']+)/g)) assert.doesNotMatch(m[1], /^(?:https?:)?\/\//, f + " loads " + m[1]);
+  }
 });

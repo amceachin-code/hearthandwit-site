@@ -1,11 +1,18 @@
 /*
  * Hearth & Wit components (PROJECTPLAN.md, steps 1.3 and 4.0; documented in DESIGN.md): the button, the door, the
- * product tile, the paper card, and Math Hound's sign board. They use only tokens.css, which must load first. Page
- * layout is not here: each page's own stylesheet places these parts.
+ * product tile, the paper card, and Math Hound's sign board, and, since the launch revision (round 5), the scene
+ * band, the play action, the shot frame, the clip, the feature row, the trust block, and the FAQ. They use only
+ * tokens.css, which must load first. Page layout is not here: each page's own stylesheet places these parts.
  *
- * The frame is a quiet studio (decision D7): thin lines, soft shadows, flat round buttons, Cornice's type. Math
- * Hound's ink edge and lip appear only on its sign board (for Math Hound's own pages), so the app keeps its look
- * where it is shown and the rest of the site reads as made for grown-ups too. tests/components.test.js holds that.
+ * The frame is a quiet studio (decision D7): thin lines, soft shadows, flat round buttons, Cornice's type. Since
+ * launch decision D2 it may stand on the app's scene (sky and hills behind ink text), and one yellow play action
+ * wears Math Hound's ink edge. Math Hound's ink edge, lip, and faces appear only on the sign board and the play
+ * action (and inside the app's own pictures), so the rest of the site still reads as made for grown-ups too.
+ * tests/components.test.js holds that.
+ *
+ * Nothing here or in style.css changes layout by a query on the window or the text size: grids are intrinsic
+ * (auto-fit with a rem minimum capped at 100%), so a phone, a large text size, and Safari 15 on an old iPad all get a
+ * layout that fits without a breakpoint (launch plan, Step 2).
  */
 
 /* ---------- Base: the few element rules every page shares ---------- */
@@ -14,9 +21,9 @@
  * (iOS and iPadOS): on a Mac the same keyword is a fixed 13 px, smaller than the site's 16. */
 @supports (font: -apple-system-body) and (-webkit-touch-callout: none) { html { font: -apple-system-body; } }
 /* A word longer than its line breaks rather than running past a card's edge (the largest text sizes), and the body is
- * the container the page layout measures in rem (style.css), so columns give way as the text grows. */
+ * the page layout stays intrinsic, so columns give way as the text grows. */
 body { margin: 0; background: var(--paper); color: var(--ink); font: var(--step-0)/var(--leading-body) var(--font-body);
-  overflow-wrap: break-word; container: page / inline-size; }
+  overflow-wrap: break-word; }
 /* A heading's word may break anywhere when it is wider than the line. Several headings are flex boxes (an icon beside
  * the name), and break-word alone cannot shrink a flex item's text, so at the largest text sizes it ran past the card. */
 h1, h2, h3 { overflow-wrap: anywhere; font-family: var(--font-head); font-weight: 700; line-height: var(--leading-tight); letter-spacing: var(--tracking-head); margin: 0 0 var(--space-3); }
@@ -64,12 +71,11 @@ a:hover { text-decoration-thickness: 2px; }
 /* ---------- Doors ----------
  * The home page's way in: one white card per theme, the whole card a link. A picture panel in that product's own look
  * (Math Hound's sky and Leo, Cornice's moss, the workshop's blue), then the theme's name, what is in
- * it, and an arrow. The list is a size container, so the doors lay themselves out by the room the list has: stacked
- * with the panel at the left when it is narrow, three across with the panel on top when it is wide. (A container
- * cannot restyle itself, only what is inside it, so the list is a wrapping flex row and its items change width.)
+ * it, and an arrow. The list is a wrapping flex row: each door is a card with its picture at the left, and as many
+ * doors sit side by side as the room allows (each wants 20rem), so no query is needed.
  */
-.doors { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); container-type: inline-size; }
-.doors > li { flex: 1 1 100%; min-width: 0; display: flex; }
+.doors { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); }
+.doors > li { flex: 1 1 20rem; min-width: 0; display: flex; }
 .doors > li > .door { flex: 1; }
 .door {
   display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; align-items: center; gap: var(--space-3);
@@ -99,16 +105,6 @@ a:hover { text-decoration-thickness: 2px; }
 /* The workshop's panel: blue, with a print on its grey card in the middle. */
 .door--ck .door__panel { background: var(--ck); }
 .door--ck .door__panel img { left: 50%; top: 8px; translate: -50% 0; height: calc(100% - 16px); border-radius: var(--radius-sm); background: var(--print-ground); padding: 3px; }
-/* Wide enough for three doors side by side: each door stands up, picture on top. */
-@container (min-width: 700px) {
-  .doors > li { flex-basis: 0; }
-  .door { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 150px auto; row-gap: var(--space-3); padding: 0 0 var(--space-4); }
-  .door__panel { grid-column: 1 / -1; }
-  .door__words { padding: 0 0 0 var(--space-4); }
-  .door__go { padding-right: var(--space-4); }
-  .door--mh .door__panel img { height: 110px; }
-  .door--cn .door__panel img { width: 72px; height: 72px; border-radius: var(--radius-lg); }
-}
 
 /* ---------- Paper card ----------
  * A plain white card for text: About, a support block. No edge, a soft shadow, so it reads as paper and not as
@@ -172,8 +168,101 @@ a.sign {
 /* Room for the lip under a link board; a board on posts already leaves more room for its posts. */
 a.sign:not(.sign--posts) { margin-bottom: var(--mh-lip-size); }
 a.sign:hover { transform: translateY(var(--lift)); box-shadow: 0 calc(var(--mh-lip-size) - var(--lift)) 0 var(--ink); }
-a.sign:active { transform: translateY(calc(var(--mh-lip-size) - 1px)); box-shadow: 0 1px 0 var(--ink); }
+/* Pressed, the board sinks by --press-sink and its lip shrinks to match; under Less motion the sink is 0, so it stays put. */
+a.sign:active { transform: translateY(var(--press-sink)); box-shadow: 0 calc(var(--mh-lip-size) - var(--press-sink)) 0 var(--ink); }
 a.sign:focus-visible { box-shadow: 0 var(--mh-lip-size) 0 var(--ink), var(--focus-ring); }
+
+/* ---------- Scene band ----------
+ * A section that stands on the app's scene: the sky running down to a pale low sky, with the two hill lines at its
+ * foot, behind ink words and one action. The sky and hills are a background and a drawing; they carry no text and
+ * are not announced. Ink, never ink-soft, sits on the sky and the hills (ink-soft is under 7 to 1 there).
+ * Under forced colors the gradient goes, so the band keeps a real border.
+ */
+.scene { position: relative; background: linear-gradient(var(--sky-top), var(--sky-low)); color: var(--ink); border-bottom: var(--hairline); overflow: hidden; }
+.scene__body { box-sizing: border-box; width: 100%; max-width: var(--page-max); margin-inline: auto; padding: var(--space-7) var(--space-4); position: relative; }
+.scene__body p { max-width: var(--measure); }
+.scene__hills { display: block; width: 100%; height: auto; }
+/* The far hill and the near hill, drawn as two layers of the band's own foot; a page puts an svg inside. */
+.scene .hill-back { fill: var(--hill-back); }
+.scene .hill-near { fill: var(--grass); }
+.scene a:not(.press):not(.play) { color: var(--ember-deep); }
+
+/* ---------- Play action ----------
+ * The one thing a child should press on a page: Math Hound yellow with ink words, and the game's own ink edge so it
+ * reads as a shape on paper and on sky (yellow alone is 1.6 to 1 on paper). A link; flat, like the other buttons, but
+ * bigger. At most one a screen. Hover and press go to the deep yellow.
+ */
+.play {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--target-min); padding: var(--space-3) var(--space-6);
+  overflow-wrap: anywhere;
+  font: 700 var(--step-1)/1.2 var(--font-body); text-decoration: none;
+  color: var(--on-mh); background: var(--mh);
+  border: var(--lead-edge); border-radius: var(--radius-pill);
+  cursor: pointer; transition: background-color var(--dur-quick) var(--ease-out);
+}
+.play:is(:hover, :active) { background: var(--mh-deep); }
+
+/* ---------- Shot frame ----------
+ * A screenshot of the app as a picture: a hairline, round corners, a soft shadow. The picture already carries the
+ * app's own ink edge, so the frame adds no device bezel and no label on top. The frame keeps its ratio, so it does
+ * not grow with the text; its caption does.
+ */
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; object-fit: contain; background: var(--print-ground); border: var(--hairline); border-radius: var(--radius-shot); box-shadow: var(--shadow-shot); }
+.shot--ipad img { aspect-ratio: var(--ratio-ipad); }
+.shot--phone { max-width: 20rem; margin-inline: auto; }
+.shot--phone img { aspect-ratio: var(--ratio-phone); }
+.shot figcaption, .clip figcaption { margin-top: var(--space-3); font-size: var(--step--1); color: var(--ink-soft); }
+
+/* ---------- Clip ----------
+ * A short gameplay video, self-hosted: muted, looping, no autoplay, with the browser's own controls (they give every
+ * visitor, on every device, a pause button, and need no script). Its poster shows until a visitor presses play, so
+ * under Less motion and in Low Power Mode nothing moves on its own. The figcaption says what the clip shows, for
+ * anyone who cannot watch it.
+ */
+.clip { margin: 0; }
+.clip__stage { background: var(--video-ground); border-radius: var(--radius-shot); box-shadow: var(--shadow-shot); overflow: hidden; }
+.clip video { display: block; width: 100%; height: auto; }
+.clip--ipad video { aspect-ratio: var(--ratio-ipad); }
+.clip--phone { max-width: 20rem; margin-inline: auto; }
+.clip--phone video { aspect-ratio: var(--ratio-phone); }
+.clip video:focus-visible { box-shadow: var(--focus-ring); }
+
+/* ---------- Feature row ----------
+ * One picture (a clip or a shot) beside a heading and a few lines, repeated down the page. The row wraps by itself:
+ * the picture takes at least 18rem, the words the rest, and a narrow screen or a big text size stacks them.
+ */
+.features { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-7); }
+.feature { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5) var(--space-6); }
+.feature__media { flex: 1 1 18rem; min-width: 0; }
+.feature__words { flex: 1 1 18rem; min-width: 0; }
+.feature__words h3 { margin-bottom: var(--space-2); }
+.feature__words p { color: var(--ink-soft); margin: 0; }
+/* Every second row puts its picture on the other side where the row is wide enough to have two sides. */
+.feature:nth-child(even) .feature__media { order: 2; }
+
+/* ---------- Trust block ----------
+ * A few short, checkable facts a parent looks for, on the band ground with a hairline. It states what the app does
+ * and does not do; it never says "safe" or "approved", and it holds no testimonial.
+ */
+.trust { background: var(--band); border: var(--hairline); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: var(--space-6); }
+.trust > :last-child { margin-bottom: 0; }
+.trust__list { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; gap: var(--space-3); max-width: var(--measure); }
+.trust__list b { font-family: var(--font-head); letter-spacing: var(--tracking-head); }
+
+/* ---------- FAQ ----------
+ * A list of questions, each a native disclosure (details and summary): no script, and the browser announces open and
+ * closed. The summary is a full-height target with a plus that turns to a minus when open, drawn with the text itself.
+ */
+.faq { display: grid; gap: var(--space-3); }
+.faq__item { background: var(--card); border: var(--hairline); border-radius: var(--radius-md); }
+.faq__item summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--target-min); padding: var(--space-2) var(--space-4); font-weight: 600; cursor: pointer; list-style: none; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after { content: "+"; flex: none; font-size: var(--step-1); color: var(--ember-deep); }
+.faq__item[open] summary::after { content: "\2212"; }
+.faq__item summary:focus-visible { box-shadow: var(--focus-ring); border-radius: var(--radius-md); }
+.faq__item p { margin: 0; padding: 0 var(--space-4) var(--space-4); color: var(--ink-soft); }
 
 /* ---------- Words for screen readers only ----------
  * Off screen but still read, for example the end of a short button's name ("Coming soon" plus ": email us about
@@ -188,6 +277,11 @@ a.sign:focus-visible { box-shadow: 0 var(--mh-lip-size) 0 var(--ink), var(--focu
 @media (forced-colors: active) {
   .press, a.sign, .door { border: 2px solid ButtonText; box-shadow: none; }
   .press[aria-disabled="true"] { border-color: GrayText; color: GrayText; }
-  .tile, .sign, .paper { border: 2px solid CanvasText; }
+  .tile, .sign, .paper, .trust, .faq__item { border: 2px solid CanvasText; }
+  .play { border: 2px solid ButtonText; }
+  .scene { border-bottom: 2px solid CanvasText; }
+  .clip__stage { border: 1px solid CanvasText; }
+  .shot img { border: 1px solid CanvasText; box-shadow: none; }
+  .feature__media { outline: 1px solid CanvasText; }
   :focus-visible { outline: 3px solid Highlight; outline-offset: 3px; }
 }

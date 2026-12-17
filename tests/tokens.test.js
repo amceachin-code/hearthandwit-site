@@ -83,6 +83,11 @@ const PAIRS = [
   ["--control-edge", "--paper", 3], ["--control-edge", "--card", 3],
   // Ink on Math Hound's sky and grass, for words in its scenes: 7 to 1.
   ["--ink", "--sky-top", 7], ["--ink", "--grass", 7],
+  // The scene band and the play action (launch plan, Step 2).
+  ["--ink", "--sky-low", 7], ["--ink-soft", "--sky-low", 7], ["--ember-deep", "--sky-low", 4.5],
+  ["--ink", "--hill-back", 7],
+  ["--control-edge", "--sky-top", 3],
+  ["--play-on", "--play-ground", 7],
 ];
 
 for (const [fg, bg, floor] of PAIRS) {
@@ -167,3 +172,24 @@ test("a wrapped button is a rounded box, not an oval, and drawn words stay pictu
   assert.match(CSS, /--header-room: [\d.]+rem;/);
 });
 
+
+test("Less motion takes the sign board's press sink to nothing", () => {
+  assert.ok(tokens["--press-sink"], "no --press-sink token");
+  assert.match(reducedMotionRoot(CSS), /--press-sink:\s*0px/);
+});
+
+test("the scene colors the launch adds are the app's (look-art.js), and the sky's low end matches look.css", () => {
+  assert.equal(tokens["--sky-low"].toLowerCase(), "#e9f6fd");
+  assert.equal(tokens["--hill-back"].toLowerCase(), "#b8dfae");
+  assert.equal(tokens["--roof-frac"].toLowerCase(), "#b4471d");
+  assert.equal(tokens["--target-min"], "48px");
+});
+
+test("DESIGN.md forbids ink-soft on the sky's top, the grass, and the far hill, where it is under 7 to 1", () => {
+  const design = fs.readFileSync(path.join(__dirname, "..", "DESIGN.md"), "utf8");
+  assert.match(design, /ink-soft[^.\n]*(?:never|not|forbid)[^.\n]*sky-top[^.\n]*grass[^.\n]*hill-back/i);
+  // And the numbers behind it: those three grounds really are under the 7 to 1 floor for ink-soft.
+  for (const g of ["--sky-top", "--grass", "--hill-back"]) {
+    assert.ok(contrast(resolve(tokens, "--ink-soft"), resolve(tokens, g)) < 7, "ink-soft on " + g + " is not under 7, so the ban may be stale");
+  }
+});

@@ -65,7 +65,8 @@
   /* Math Hound's scene palette (look-art.js), for drawings only, never for text */
   --sky-top: #a9dcf7;
   --sky-mid: #cfe9f9;
-  --sky-low: #e4f3fb;
+  --sky-low: #e9f6fd;          /* the app's look.css --look-sky-low (was #e4f3fb; changed 2026-12-17, launch plan D defaults) */
+  --hill-back: #b8dfae;        /* the far hill line behind the grass, look-art.js HILLS.morning */
   --grass: #9fd196;
   --hedge: #5fa657;
   --tree: #2f8a4c;
@@ -74,6 +75,26 @@
   --roof-plus: #16733d;
   --roof-times: #2c5ba6;
   --roof-div: #6a4fa3;
+  --roof-frac: #b4471d;        /* the Fractions house, held back from the pages until a store build has it */
+
+  /* ---- A clip on its stage (a self-hosted gameplay video). The stage is ink so the clip's edge reads on paper and on
+   * a band; the control drawn over it is white with an edge that holds against a picture. ---- */
+  --video-ground: var(--ink);
+  --video-on: var(--paper);
+  --play-ground: var(--card);
+  --play-on: var(--ink);
+  --play-edge: var(--control-edge);
+
+  /* ---- The kid-facing action: Math Hound yellow with ink words and an ink edge (yellow on paper is only 1.6 to 1) ---- */
+  --lead-edge: 2px solid var(--ink);
+
+  /* ---- Touch and picture sizes ---- */
+  --target-min: 48px;        /* the least height of any pressable part; the launch plan's floor, over WCAG's 44 */
+  --press-sink: 3px;         /* how far a sign board sinks when pressed; 0 under Less motion */
+  --ratio-ipad: 4 / 3;       /* a landscape iPad frame */
+  --ratio-phone: 9 / 19.5;   /* a portrait iPhone frame */
+  --radius-shot: var(--radius-lg);
+  --shadow-shot: 0 1px 2px rgba(23, 32, 43, 0.06), 0 12px 32px rgba(23, 32, 43, 0.12);
 
   /* ---- Type roles: the frame speaks in Cornice's faces ---- */
   --font-brand: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;   /* the name */
@@ -128,5 +149,5 @@
 
 /* Less motion: every duration goes to nothing, so anything built on these tokens stands still. */
 @media (prefers-reduced-motion: reduce) {
-  :root { --dur-quick: 0ms; --lift: 0px; }
+  :root { --dur-quick: 0ms; --lift: 0px; --press-sink: 0px; }
 }
