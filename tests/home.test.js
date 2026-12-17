@@ -102,9 +102,8 @@ test("each page has one H1 and a skip link first", () => {
   }
 });
 
-test("the Math Hound page: the home tile links to it, and it leads on to the clickers (step 4.2)", () => {
+test("the Math Hound page: the home tile links to it (step 4.2)", () => {
   assert.match(HOME, /<article id="math-hound"[\s\S]*?href="\/math-hound\/"[\s\S]*?<\/article>/);
-  assert.match(MH, /class="door door--ck door--solo" href="\/clickers\/"/);
   assert.match(MH, /href="https:\/\/timestables\.hearthandwit\.com\/"/);
   // Until 2.0 is in the App Store the page says so and links no listing; after (step 7.3) the line goes. Never both.
   for (const [name, html] of [["math-hound/index.html", MH], ["support/index.html", SUP]]) {
@@ -126,14 +125,22 @@ test("Math Hound's App Store link is Apple's badge, on the home tile and the Mat
   assert.doesNotMatch(svg, /<script|href=|onload/i);
 });
 
-test("the clickers page: one tile per design, and Home leads to it (step 4.4)", () => {
+test("the clickers page: one tile per design, and it leads on to Math Hound (step 4.4)", () => {
   const tiles = [...CK.matchAll(/<article id="([a-z-]+)" class="tile tile--ck">/g)].map((m) => m[1]);
   assert.deepStrictEqual(tiles, ["leos-house", "leos-walk", "collar-tag", "up-and-away"]);
-  assert.match(HOME, /href="\/clickers\/"/);
-  // Each clicker named on Home links to its own tile on the clickers page.
-  const homeLinks = [...HOME.matchAll(/href="\/clickers\/#([a-z-]+)"/g)].map((m) => m[1]);
-  assert.deepStrictEqual(homeLinks, tiles);
   assert.match(CK, /href="\/math-hound\/"/);
+});
+
+test("Home and the Math Hound page say nothing of the clickers, and no nav has a Make link (owner, 2026-12-17)", () => {
+  // The clickers left both pages before the app's public launch. /clickers/ stays up, reached from the support page.
+  for (const [name, html] of [["index.html", HOME], ["math-hound/index.html", MH]]) {
+    assert.doesNotMatch(html, /clicker|\/clickers\/|door--ck|tile--ck/i, name + " still mentions the clickers");
+  }
+  assert.doesNotMatch(HOME, /id="make"/, "Home's Make and hold section is gone");
+  for (const [name, html] of Object.entries(PAGES)) {
+    assert.doesNotMatch(html, /#make"/, name + " still links to Home's Make section");
+  }
+  assert.match(SUP, /href="\/clickers\/"/, "the support page still leads to the clickers page");
 });
 
 test("until the Etsy listings are up, every design's button is Coming soon and opens an email (steps 4.4, 5.3)", () => {
@@ -163,12 +170,6 @@ test("the clickers page names no price and no age until decisions D5 and D6", ()
 test("style.css has no comment inside a selector list (one once swallowed a rule whole)", () => {
   const raw = read("style.css");
   assert.doesNotMatch(raw, /,\s*\/\*/, "a comma followed by a comment: a selector list was cut in two");
-});
-
-test("each clicker named on Home is a link whose target covers its whole tile", () => {
-  const css = PAGE_CSS;
-  assert.match(css, /\.clickers \.tile \{ position: relative; \}/);
-  assert.match(css, /\.clickers \.tile__body h3 a::after \{[^}]*position: absolute; inset: 0;/);
 });
 
 test("every page has the same footer, with id support, and its nav leads to the support page (step 4.5)", () => {
