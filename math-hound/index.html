@@ -9,13 +9,21 @@
 <meta property="og:description" content="Adding and taking away, times tables, and division, with a dog named Leo. No ads, no account, and nothing collected.">
 <meta property="og:url" content="https://hearthandwit.com/math-hound/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://hearthandwit.com/art/og/math-hound-1200x630.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Math Hound street: three houses, Plus and Minus, Times tables and Division, with Leo the dog on the road.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Math Hound: math you can play">
+<meta name="twitter:description" content="Adding and taking away, times tables, and division, with a dog named Leo. No ads, no account, and nothing collected.">
+<meta name="twitter:image" content="https://hearthandwit.com/art/og/math-hound-1200x630.png?v=1">
 <meta name="theme-color" content="#fff9f3">
 <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
 <!-- Paths start at the site root, as on the 404 page. The stylesheets and their ?v= tags match index.html; raise
      them together (tests/home.test.js holds that). -->
 <link rel="stylesheet" href="/tokens.css?v=3">
 <link rel="stylesheet" href="/components.css?v=6">
-<link rel="stylesheet" href="/style.css?v=15">
+<link rel="stylesheet" href="/style.css?v=16">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -29,18 +37,19 @@
 </header>
 
 <main id="main">
-  <!-- Math Hound's own page, so Math Hound's own look (DESIGN.md, "Sign board"): its sky, its sign board on posts for
-       the name, and the app's street. The rest of the page keeps the company frame. -->
-  <section class="mh-hero" aria-labelledby="mh-title">
-    <div class="mh-hero__inner">
-      <!-- The board holds the H1 and the tagline as two elements, so the heading a screen reader lists is the name alone. -->
-      <div class="sign sign--posts mh-sign"><h1 id="mh-title"><img class="name-icon" src="/apps/math-hound-icon.png?v=1" alt="" width="256" height="256">Math Hound</h1><p>Math you can play, with a dog named Leo</p></div>
-      <!-- Hidden until Step 6 (PROJECTPLAN.md): this picture shows a Fractions house, and the build on sale (2.1.0, build 30) has three houses. -->
-      <img class="mh-hero__street" src="/art/math-hound/street.png?v=2" width="2732" height="2048" alt="" hidden>
-      <div class="mh-hero__actions">
-        <a class="badge" href="https://apps.apple.com/us/app/math-hound/id6832071385"><img src="/art/badges/download-on-the-app-store.svg?v=1" width="144" height="48" alt="Download Math Hound on the App Store"></a>
-        <a class="press press--quiet" href="https://timestables.hearthandwit.com/">Play on the website</a>
+  <!-- Math Hound's own page stands on the app's scene (launch decision D2): its sky, the name, the street cropped from the app so it
+       shows only the three houses build 30 has, and the App Store badge as the one action (D3: no web play). The street picture's
+       own sign says "Pick a house to start."; it is in the picture's alt text. -->
+  <section class="scene" aria-labelledby="mh-title">
+    <div class="scene__body hero2">
+      <div class="hero2__text">
+        <h1 id="mh-title" class="mh-name"><img class="name-icon" src="/apps/math-hound-icon.png?v=1" alt="" width="256" height="256">Math Hound</h1>
+        <p class="lead">Math you can play, with a dog named Leo. Plus and minus, times tables and division, for ages 5 to 10.</p>
+        <div class="hero2__actions">
+          <a class="badge" href="https://apps.apple.com/us/app/math-hound/id6832071385"><img src="/art/badges/download-on-the-app-store.svg?v=1" width="144" height="48" alt="Download Math Hound on the App Store"></a>
+        </div>
       </div>
+      <img class="hero2__street" src="/art/math-hound/street-three-houses.png?v=1" width="2060" height="2048" alt="The Math Hound street: three houses, Plus and Minus, Times tables and Division, under a sign that says Pick a house to start, with Leo the dog on the road.">
     </div>
   </section>
 
@@ -48,15 +57,15 @@
     <h2 id="child-title">What a child does</h2>
     <p class="lead">Pick a house on the street, then play. Each house is a side of the game.</p>
     <ul class="houses">
-      <li class="house--plus"><h3>Plus and Minus</h3><p>Adding and taking away up to 20, for ages 5 to 7.</p></li>
-      <li class="house--times"><h3>Times tables</h3><p>Tables 1 to 12: learn a table, practice it, then try a speed test.</p></li>
-      <li class="house--div"><h3>Division</h3><p>The same facts the other way round.</p></li>
+      <li id="plus" class="house--plus"><h3>Plus and Minus</h3><p>Adding and taking away up to 20, for ages 5 to 7.</p></li>
+      <li id="times" class="house--times"><h3>Times tables</h3><p>Tables 1 to 12: learn a table, practice it, then try a speed test.</p></li>
+      <li id="division" class="house--div"><h3>Division</h3><p>The same facts the other way round.</p></li>
     </ul>
     <div class="walk">
       <img src="/art/math-hound/leo.png?v=1" width="783" height="549" alt="">
       <div>
         <h3>Walk with Leo</h3>
-        <p>Each round of facts walks Leo another street toward the park. Leo grows from Puppy to Top Dog, and new places open on the way, like Shell Beach and Snowy Hill. Along the path wait puzzles like Secret Squares and Leo's Dash, and Tug of war, where two children play on one screen.</p>
+        <p>Each walk takes Leo down one street, and Another street walks the next. Leo grows from Puppy to Top Dog, and new places open on the way, like Shell Beach and Snowy Hill. Along the path wait puzzles like Secret Squares and Leo's Dash, and Tug of war, where two children play on one screen.</p>
       </div>
     </div>
   </section>
@@ -64,10 +73,10 @@
   <section class="theme" aria-labelledby="grown-title">
     <h2 id="grown-title">What a grown-up sees</h2>
     <ul class="facts">
-      <li><h3>A chart of every fact</h3><p>Each fact is marked learned or still learning, so you can see where to help.</p></li>
-      <li><h3>Diplomas</h3><p>Diplomas to earn as tables are learned, with a certificate to print on the website.</p></li>
-      <li><h3>Misses are never red</h3><p>A wrong answer is never shown in red. The game shows the right answer and the child types it in, and the end of a round says plainly how it went.</p></li>
-      <li><h3>Nothing collected</h3><p>No account, no ads, no tracking. Progress stays on your own device.</p></li>
+      <li><h3>A chart of every fact</h3><p>It shows each fact as Fast, Known, Still learning or Not tried, so you can see where to help.</p></li>
+      <li><h3>Diplomas</h3><p>Pass one, and you get a certificate on screen in the app, and a printable one on the website.</p></li>
+      <li><h3>Misses are never red</h3><p>A wrong answer is never shown in red. The game shows the right answer instead, and in Practice the child types it in.</p></li>
+      <li><h3>Nothing collected</h3><p>No account, no ads, no tracking. Progress stays on your own device, and the app works without internet.</p></li>
     </ul>
     <div class="tile__links"><a href="https://timestables.hearthandwit.com/privacy/">Privacy and data</a><a href="https://timestables.hearthandwit.com/accessibility/">Accessibility</a></div>
   </section>
