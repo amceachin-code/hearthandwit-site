@@ -264,6 +264,20 @@ a.sign:focus-visible { box-shadow: 0 var(--mh-lip-size) 0 var(--ink), var(--focu
 .faq__item summary:focus-visible { box-shadow: var(--focus-ring); border-radius: var(--radius-md); }
 .faq__item p { margin: 0; padding: 0 var(--space-4) var(--space-4); color: var(--ink-soft); }
 
+/* ---------- Skip link: hidden until a keyboard user tabs to it ----------
+ * Here, with the other shared parts, so every page gets it from the stylesheet it already loads (a mockup once showed it
+ * unstyled because its own sheet lacked the rule). It points at the main element and is the first stop in the Tab order.
+ */
+.skip {
+  position: absolute; left: var(--space-3); top: var(--space-3); z-index: 10;
+  padding: var(--space-3) var(--space-4); background: var(--ink); color: var(--card); border-radius: var(--radius-md);
+  transform: translateY(calc(-100% - var(--space-5)));
+}
+.skip:focus { transform: none; }
+
+/* A heading or section an in-page link lands on stops a header's height short of the top edge. */
+[id] { scroll-margin-top: var(--header-room); }
+
 /* ---------- Words for screen readers only ----------
  * Off screen but still read, for example the end of a short button's name ("Coming soon" plus ": email us about
  * Leo's House"). The visible words come first, so the name a voice-control user says still matches.
