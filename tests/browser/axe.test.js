@@ -11,32 +11,12 @@
 const test = require("node:test");
 const assert = require("node:assert");
 const fs = require("node:fs");
-const http = require("node:http");
-const os = require("node:os");
 const path = require("node:path");
 const { chromium } = require("playwright-core");
 
-const ROOT = path.join(__dirname, "..", "..");
-const CHROMIUM = process.env.CHROMIUM_PATH ||
-  path.join(os.homedir(), "Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell");
+const { ROOT, CHROMIUM, serve } = require("./helpers");
 const PAGES = ["/", "/math-hound/", "/support/", "/clickers/", "/404.html"];
 const WIDTHS = [320, 390, 1280];
-const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".mp4": "video/mp4" };
-
-/** A static server for the repository root: a folder's index.html, and no path outside the root. */
-function serve() {
-  return new Promise((resolve) => {
-    const server = http.createServer((req, res) => {
-      let file = path.normalize(path.join(ROOT, decodeURIComponent(req.url.split("?")[0])));
-      if (!file.startsWith(ROOT)) { res.writeHead(403).end(); return; }
-      if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
-      if (!fs.existsSync(file)) { res.writeHead(404).end(); return; }
-      res.writeHead(200, { "content-type": TYPES[path.extname(file)] || "application/octet-stream" }).end(fs.readFileSync(file));
-    });
-    server.listen(0, "127.0.0.1", () => resolve(server));
-  });
-}
-
 test("axe finds no violation on any page at 320, 390 and 1280 px, and the Tab order starts at the skip link", { timeout: 240000 }, async (t) => {
   assert.ok(fs.existsSync(CHROMIUM), "no Chromium at " + CHROMIUM + " (set CHROMIUM_PATH)");
   const server = await serve();

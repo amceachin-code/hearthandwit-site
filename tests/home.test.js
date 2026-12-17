@@ -103,7 +103,9 @@ test("each page has one H1 and a skip link first", () => {
 });
 
 test("the Math Hound page: the home tile links to it (step 4.2)", () => {
-  assert.match(HOME, /<article id="math-hound"[\s\S]*?href="\/math-hound\/"[\s\S]*?<\/article>/);
+  // Launch plan Step 5: the lead action and the three house cards each link into the Math Hound page.
+  assert.match(HOME, /<a class="play" href="\/math-hound\/">/);
+  assert.equal((HOME.match(/<a class="pick" href="\/math-hound\/#(?:plus|times|division)">/g) || []).length, 3);
   assert.match(MH, /href="https:\/\/timestables\.hearthandwit\.com\/"/);
   // Until 2.0 is in the App Store the page says so and links no listing; after (step 7.3) the line goes. Never both.
   for (const [name, html] of [["math-hound/index.html", MH], ["support/index.html", SUP]]) {
@@ -296,4 +298,40 @@ test("every in-page anchor, and every link to an anchor on Home, lands on an id 
     for (const m of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids(html).has(m[1]), `${name}: #${m[1]} has no target`);
     for (const m of html.matchAll(/href="\/#([^"]+)"/g)) assert.ok(ids(HOME).has(m[1]), `${name}: /#${m[1]} has no target on Home`);
   }
+});
+
+// ---------- Launch plan, Step 5: Home ----------
+
+test("Home never says clickers: not in its meta, its social text, or anything a visitor reads (Step 5)", () => {
+  const visible = HOME.replace(/<!--[\s\S]*?-->/g, "");
+  assert.doesNotMatch(visible, /clicker/i);
+  assert.doesNotMatch(HOME, /<meta[^>]+clicker/i);
+});
+
+test("Home's one lead action goes to the Math Hound page, and the store badge is the one store action (Step 5, D3)", () => {
+  assert.equal((HOME.match(/class="play"/g) || []).length, 1);
+  assert.match(HOME, /<a class="play" href="\/math-hound\/">Pick a house to start\.<\/a>/);
+  const body = (HOME.match(/<main[\s\S]*<\/main>/) || [""])[0];
+  assert.equal((body.match(/apps\.apple\.com/g) || []).length, 1, "one store link in the page body (the footer's text link is the frame's)");
+  assert.doesNotMatch(HOME.replace(/<!--[\s\S]*?-->/g, ""), /Play on the website|Play Math Hound on the web/i);
+});
+
+test("Home links the web app only for its privacy and accessibility pages (Step 5, D3)", () => {
+  for (const m of HOME.matchAll(/href="https:\/\/timestables\.hearthandwit\.com([^"]*)"/g)) assert.match(m[1], /^\/(?:privacy|accessibility)\/$/, "links the web app at " + m[1]);
+});
+
+test("Home has three house cards, with the ages and tables the app states, and no Fractions (Step 5, D4)", () => {
+  const cards = [...HOME.matchAll(/<a class="pick" href="([^"]+)">[\s\S]*?<b>([^<]+)<\/b><span>([^<]+)<\/span>/g)].map((m) => [m[1], m[2], m[3]]);
+  assert.deepStrictEqual(cards.map((c) => c[1]), ["Plus and Minus", "Times tables", "Division"]);
+  assert.match(cards[0][2], /Ages 5 to 7/);
+  assert.match(cards[1][2], /Tables 1 to 12/);
+  assert.match(text(HOME), /Ages 5 to 10/);
+  assert.doesNotMatch(HOME.replace(/<!--[\s\S]*?-->/g, ""), /fraction/i);
+});
+
+test("the trust block sits directly under the hero and makes only the three claims the privacy page backs (Step 5)", () => {
+  const hero = HOME.indexOf('aria-labelledby="hero-title"'), trust = HOME.indexOf('class="theme trusted"'), houses = HOME.indexOf('class="picks"');
+  assert.ok(hero < trust && trust < houses, "the trust block is not between the hero and the houses");
+  const block = HOME.slice(trust, houses);
+  for (const claim of ["No account.", "No ads or tracking.", "Progress stays on the device."]) assert.ok(block.includes(claim), claim);
 });
