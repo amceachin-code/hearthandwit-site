@@ -182,3 +182,29 @@
  */
 a[href^="mailto:"] { overflow-wrap: anywhere; }
 .foot__inner > div { min-width: 0; }
+
+/* ---------- Home, launch revision (Step 5) ----------
+ * The scene-band hero, the trust list, the three house cards and the grown-ups list. All intrinsic: auto-fit grids with a rem
+ * minimum capped at 100%, so Larger Text and a narrow phone each get fewer columns without a query.
+ */
+.hero2 { display: grid; gap: var(--space-6); align-items: center; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); padding-block: clamp(var(--space-5), 5vw, var(--space-7)); }
+.hero2__text > :last-child { margin-bottom: 0; }
+.hero2 .lead { color: var(--ink); }
+.hero2__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.hero2__street { display: block; width: 100%; height: auto; border: var(--hairline); border-radius: var(--radius-shot); box-shadow: var(--shadow-shot); background: var(--sky-low); }
+.trusted { padding-block: var(--space-5); }
+.trusted__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3) var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.trusted__list b { display: block; font-family: var(--font-head); letter-spacing: var(--tracking-head); }
+.picks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.pick { display: flex; flex-direction: column; height: 100%; background: var(--card); border: var(--hairline); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); color: var(--ink); text-decoration: none; overflow: hidden; transition: transform var(--dur-quick) var(--ease-out); }
+.pick:hover { transform: translateY(var(--lift)); }
+.pick img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: var(--sky-low); }
+.pick__body { display: grid; gap: var(--space-2); padding: var(--space-4); }
+.pick__body b { font: 700 var(--step-2)/1.15 var(--font-head); letter-spacing: var(--tracking-head); overflow-wrap: anywhere; }
+.pick__go { display: inline-flex; align-items: center; min-height: var(--target-min); color: var(--ember-deep); font-weight: 700; text-decoration: underline; }
+.pick:hover .pick__go { text-decoration-thickness: 2px; }
+/* One worksheet tile: a readable width, not the whole row. */
+#worksheets .theme__tiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 36rem)); }
+@media (forced-colors: active) {
+  .pick, .hero2__street { border: 2px solid CanvasText; box-shadow: none; }
+}

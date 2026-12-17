@@ -1,0 +1,15 @@
+{
+  "_about": "Every line on Home meant for a child to read. 'names' are labels (house names, a button); 'sentences' are graded by tests/reading-level.test.js. Each must appear on the page.",
+  "names": [
+    "Plus and Minus",
+    "Times tables",
+    "Division",
+    "Walk to this house"
+  ],
+  "sentences": [
+    "Pick a house to start.",
+    "Add and take away, up to 20.",
+    "Tables 1 to 12. Play games with them.",
+    "The same facts the other way round, with its own progress."
+  ]
+}

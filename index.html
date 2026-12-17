@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hearth &amp; Wit: things to do together</title>
-<meta name="description" content="Games for the table and sheets to print. Math Hound and printable worksheets, from a small studio with no ads and nothing to chase.">
+<meta name="description" content="Math Hound is a math game for ages 5 to 10: plus and minus, times tables and division, with a dog named Leo. No ads, no account. Printable worksheets too.">
 <meta property="og:title" content="Hearth &amp; Wit: things to do together">
-<meta property="og:description" content="Games for the table and sheets to print. From a small studio with no ads and nothing to chase.">
+<meta property="og:description" content="A math game for ages 5 to 10, with a dog named Leo. No ads, no account, and printable worksheets.">
 <meta property="og:url" content="https://hearthandwit.com/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#fff9f3">
@@ -15,7 +15,7 @@
      GitHub Pages lets browsers keep a copy for ten minutes. -->
 <link rel="stylesheet" href="tokens.css?v=3">
 <link rel="stylesheet" href="components.css?v=6">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -31,38 +31,71 @@
 </header>
 
 <main id="main">
-  <!-- The hero: a short headline, then a door for each theme (PROJECTPLAN.md, round 4's I, decision D7; one door since 2026-12-17, when Make and hold left the page). Each door's
-       picture is in its own product's look and is decoration; the words are the link's name. -->
-  <section class="hero" aria-labelledby="hero-title">
-    <p class="eyebrow">A family of small things</p>
-    <h1 id="hero-title">Things to do together</h1>
-    <p class="lead">Games for the table and sheets to print. Made by a small studio, with no ads and nothing to chase.</p>
-    <ul class="doors">
-      <li><a class="door door--mh door--solo" href="#learn">
-        <span class="door__panel"><img src="art/math-hound/leo.png?v=1" alt="" width="783" height="549"></span>
-        <span class="door__words"><b>Learn together</b><span>Math Hound and printable worksheets</span></span>
-        <span class="door__go" aria-hidden="true">→</span>
-      </a></li>
+  <!-- The hero stands on the app's scene (launch decision D2). The picture is cropped from the app's own home screen so it shows
+       only the three houses the build on sale has (2.1.0 build 30: Plus and Minus, Times tables, Division). The one action is
+       the yellow link to the Math Hound page; the App Store badge is the one store action (D3: no web play). -->
+  <section class="scene" aria-labelledby="hero-title">
+    <div class="scene__body hero2">
+      <div class="hero2__text">
+        <p class="eyebrow">A family of small things</p>
+        <h1 id="hero-title">Math you can play, with a dog named Leo</h1>
+        <p class="lead">Plus and minus, times tables and division. Leo wants to walk to the park, and every right answer takes him a step closer. Ages 5 to 10.</p>
+        <div class="hero2__actions">
+          <a class="play" href="/math-hound/">Pick a house to start.</a>
+          <a class="badge" href="https://apps.apple.com/us/app/math-hound/id6832071385"><img src="art/badges/download-on-the-app-store.svg?v=1" width="144" height="48" alt="Download Math Hound on the App Store"></a>
+        </div>
+      </div>
+      <img class="hero2__street" src="art/math-hound/street-three-houses.png?v=1" width="2060" height="2048" alt="The Math Hound street: three houses, Plus and Minus, Times tables and Division, under a sign that says Pick a house to start, with Leo the dog on the road.">
+    </div>
+  </section>
+
+  <!-- Trust, directly under the hero. Each line is checked against build 30 and the privacy pages (the claim table is in the PR):
+       no account and nothing sent (privacy page), no ads (the store listing), offline (the iOS build loads its files from the app). -->
+  <section class="theme trusted" aria-label="What Math Hound does not do">
+    <ul class="trusted__list">
+      <li><b>No account.</b> Your child can start right away.</li>
+      <li><b>No ads or tracking.</b> Nothing is collected or sent.</li>
+      <li><b>Progress stays on the device.</b> The app works without internet.</li>
     </ul>
   </section>
 
-  <!-- Learn together. The old page's anchors (#math-hound, #worksheets, #times-tables-games) still land here, so
-       links shared before the redesign keep working. -->
+  <!-- Pick a house: three whole cards, each one a link to its place on the Math Hound page. Fractions is not in the build on sale,
+       so it is not here (no card, picture or alt text). The kid-facing words are in tests/kid-lines.json. -->
   <section id="learn" class="theme" aria-labelledby="learn-title">
-    <h2 id="learn-title">Learn together</h2>
+    <!-- The old page's anchors (#math-hound, #times-tables-games) still land here, so links shared before the redesign keep working. -->
+    <span id="math-hound"></span><span id="times-tables-games"></span>
+    <h2 id="learn-title">Pick a house to start</h2>
+    <ul class="picks">
+      <li><a class="pick" href="/math-hound/#plus">
+        <img src="art/math-hound/house-plus.png?v=1" width="696" height="522" alt="">
+        <span class="pick__body"><b>Plus and Minus</b><span>Add and take away, up to 20. Ages 5 to 7.</span><span class="pick__go">Walk to this house</span></span>
+      </a></li>
+      <li><a class="pick" href="/math-hound/#times">
+        <img src="art/math-hound/house-times.png?v=1" width="696" height="522" alt="">
+        <span class="pick__body"><b>Times tables</b><span>Tables 1 to 12. Play games with them.</span><span class="pick__go">Walk to this house</span></span>
+      </a></li>
+      <li><a class="pick" href="/math-hound/#division">
+        <img src="art/math-hound/house-div.png?v=1" width="696" height="522" alt="">
+        <span class="pick__body"><b>Division</b><span>The same facts the other way round, with its own progress.</span><span class="pick__go">Walk to this house</span></span>
+      </a></li>
+    </ul>
+    <p class="theme__more"><a href="/math-hound/">More about Math Hound</a> &middot; <a href="https://timestables.hearthandwit.com/privacy/">Privacy</a> &middot; <a href="https://timestables.hearthandwit.com/accessibility/">Accessibility</a></p>
+  </section>
+
+  <!-- For the grown-ups: what a grown-up sees and controls. Each line is in the claim table. -->
+  <section class="theme grown" aria-labelledby="grown-title">
+    <h2 id="grown-title">For the grown-ups</h2>
+    <ul class="facts">
+      <li><h3>A chart of every fact</h3><p>It shows each fact as Fast, Known, Still learning or Not tried.</p></li>
+      <li><h3>Diplomas</h3><p>Pass one, and you get a certificate on screen in the app, and a printable one on the website.</p></li>
+      <li><h3>Never a red mark</h3><p>A wrong answer is never shown in red. The right answer is shown instead.</p></li>
+    </ul>
+  </section>
+
+  <section id="worksheets" class="theme" aria-labelledby="print-title">
+    <h2 id="print-title">Sheets to print</h2>
     <div class="theme__tiles">
-      <article id="math-hound" class="tile tile--mh">
-        <span id="times-tables-games"></span>
-        <!-- Left out until Step 5 (PROJECTPLAN.md): art/math-hound/home-phone.png shows a Fractions house, and the build on sale
-             (2.1.0, build 30) has three houses. The tile's picture comes back, from that build, in Step 5. -->
-        <div class="tile__body">
-          <h3><img class="name-icon" src="apps/math-hound-icon.png?v=1" alt="" width="256" height="256">Math Hound</h3>
-          <p>Math practice you can play: adding and taking away, times tables, and division, with a dog to walk to the park. On the web it is called Times Tables Games, and it keeps working offline.</p>
-          <div class="tile__actions"><a class="badge" href="https://apps.apple.com/us/app/math-hound/id6832071385"><img src="art/badges/download-on-the-app-store.svg?v=1" width="144" height="48" alt="Download Math Hound on the App Store"></a><a class="press press--quiet" href="https://timestables.hearthandwit.com/">Play on the website</a></div>
-          <div class="tile__links"><a href="/math-hound/">More about Math Hound</a><a href="https://timestables.hearthandwit.com/privacy/">Privacy</a><a href="https://timestables.hearthandwit.com/accessibility/">Accessibility</a></div>
-        </div>
-      </article>
-      <article id="worksheets" class="tile tile--ws">
+      <article class="tile tile--ws">
         <!-- A drawn worksheet, one picture for screen readers, so its numbers are not read out one by one. -->
         <div class="tile__art"><div class="sheet" role="img" aria-label="A printed worksheet of the 4 times table."><b aria-hidden="true">Multiplication: 4s</b><span aria-hidden="true">4 × 3</span><span aria-hidden="true">4 × 7</span><span aria-hidden="true">4 × 1</span><span aria-hidden="true">4 × 9</span><span aria-hidden="true">4 × 6</span><span aria-hidden="true">4 × 10</span><span aria-hidden="true">4 × 2</span><span aria-hidden="true">4 × 8</span></div></div>
         <div class="tile__body">
@@ -74,7 +107,6 @@
       </article>
     </div>
   </section>
-
 
   <!-- The promises, in the owner's words (PROJECTPLAN.md, "The promises without skiing"). The privacy line matches the
        Times Tables Games and worksheets privacy pages; if either changes, change these words with it. -->
