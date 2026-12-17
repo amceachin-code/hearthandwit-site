@@ -92,7 +92,7 @@ test("neither page uses inline style attributes", () => {
 });
 
 test("the Math Hound page's H1 is the name alone (the tagline is a paragraph beside it)", () => {
-  assert.match(MH, /<h1 id="mh-title">[^<]*<img[^>]*>Math Hound<\/h1>/);
+  assert.match(MH, /<h1 id="mh-title"[^>]*>[^<]*<img[^>]*>Math Hound<\/h1>/);
 });
 
 test("each page has one H1 and a skip link first", () => {
@@ -106,7 +106,6 @@ test("the Math Hound page: the home tile links to it (step 4.2)", () => {
   // Launch plan Step 5: the lead action and the three house cards each link into the Math Hound page.
   assert.match(HOME, /<a class="play" href="\/math-hound\/">/);
   assert.equal((HOME.match(/<a class="pick" href="\/math-hound\/#(?:plus|times|division)">/g) || []).length, 3);
-  assert.match(MH, /href="https:\/\/timestables\.hearthandwit\.com\/"/);
   // Until 2.0 is in the App Store the page says so and links no listing; after (step 7.3) the line goes. Never both.
   for (const [name, html] of [["math-hound/index.html", MH], ["support/index.html", SUP]]) {
     const soon = /on its way to the App Store/.test(html);
@@ -334,4 +333,33 @@ test("the trust block sits directly under the hero and makes only the three clai
   assert.ok(hero < trust && trust < houses, "the trust block is not between the hero and the houses");
   const block = HOME.slice(trust, houses);
   for (const claim of ["No account.", "No ads or tracking.", "Progress stays on the device."]) assert.ok(block.includes(claim), claim);
+});
+
+// ---------- Launch plan, Step 6: the Math Hound page ----------
+
+test("the Math Hound page has no web-play link and links the web app only for privacy and accessibility (Step 6, D3)", () => {
+  assert.doesNotMatch(MH.replace(/<!--[\s\S]*?-->/g, ""), /Play on the website/i);
+  for (const m of MH.matchAll(/href="https:\/\/timestables\.hearthandwit\.com([^"]*)"/g)) assert.match(m[1], /^\/(?:privacy|accessibility)\/$/, "links the web app at " + m[1]);
+});
+
+test("the three houses each have the anchor Home links to, and Fractions and clickers are absent (Step 6)", () => {
+  for (const id of ["plus", "times", "division"]) assert.match(MH, new RegExp(`<li id="${id}" class="house--`), id);
+  for (const m of HOME.matchAll(/href="\/math-hound\/#([^"]+)"/g)) assert.match(MH, new RegExp(`\\bid="${m[1]}"`), "Home links #" + m[1] + " but the Math Hound page has no such id");
+  assert.doesNotMatch(MH.replace(/<!--[\s\S]*?-->/g, ""), /fraction|clicker/i);
+});
+
+test("the Math Hound page has the Open Graph and Twitter tags, and the image is a 1200 by 630 PNG that exists (Step 6)", () => {
+  const meta = (name, attr = "property") => (MH.match(new RegExp(`<meta ${attr}="${name}" content="([^"]+)"`)) || [])[1];
+  assert.equal(meta("og:url"), "https://hearthandwit.com/math-hound/");
+  assert.ok(meta("og:title") && meta("og:description"));
+  assert.doesNotMatch(meta("og:description"), /clicker/i);
+  const image = meta("og:image");
+  assert.match(image, /^https:\/\/hearthandwit\.com\/art\/og\/math-hound-1200x630\.png/);
+  assert.equal(meta("twitter:card", "name"), "summary_large_image");
+  assert.equal(meta("twitter:image", "name"), image);
+  assert.ok(meta("og:image:alt"));
+  // A PNG's width and height are the two big-endian 32-bit numbers at bytes 16 and 20 of the file.
+  const png = fs.readFileSync(path.join(ROOT, "art/og/math-hound-1200x630.png"));
+  assert.equal(png.slice(1, 4).toString(), "PNG");
+  assert.deepStrictEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
 });

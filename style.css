@@ -94,24 +94,12 @@
 .lost { padding-block: var(--space-8); min-height: 50vh; }
 .lost .paper { max-width: var(--measure); }
 
-/* ---------- The Math Hound page (/math-hound/, step 4.2) ----------
- * Math Hound's own page wears its own look at the top: the app's sky across the window, the name on Math Hound's
- * sign board on posts, and the app's street under it. Below that the page goes back to the company frame.
+/* ---------- The Math Hound page (/math-hound/) ----------
+ * The top is the scene band and the .hero2 layout shared with Home (Step 5 of the launch plan). The name is an ordinary heading
+ * in the company's type with the app icon beside it: Math Hound's own board, edge and lip stay out of the frame (D2).
  */
-.mh-hero { background: linear-gradient(var(--sky-top), var(--sky-low)); border-bottom: var(--hairline); }
-.mh-hero__inner {
-  box-sizing: border-box; max-width: var(--page-max); margin-inline: auto; padding: var(--space-6) var(--space-4) var(--space-6);
-  display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-5); text-align: center;
-}
-/* Centered items keep their own width, so at the largest text sizes each is held to the column and wraps. */
-.mh-hero__inner > * { max-width: 100%; box-sizing: border-box; }
-/* The sign board holds the H1 (Math Hound's own face at the H1 size, the app icon beside the name) and the tagline. */
-.mh-sign { margin-bottom: var(--space-7); }
-.mh-sign h1 { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-3); margin: 0; font: inherit; font-size: var(--step-4); letter-spacing: 0; }
-.mh-sign p { margin: var(--space-1) auto 0; font: 400 var(--step-0)/var(--leading-body) var(--mh-font-body); color: var(--ink-soft); }
-.mh-sign .name-icon { width: 1em; height: 1em; }
-.mh-hero__street { width: 100%; max-width: 760px; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
-.mh-hero__actions { display: grid; justify-items: center; gap: var(--space-3); }
+.mh-name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.mh-name .name-icon { width: 1em; height: 1em; border-radius: 0.22em; }
 
 /* The three houses, as cards topped with each house's roof color (the street above already shows the houses
  * themselves): one column on a phone, three across when there is room. */
