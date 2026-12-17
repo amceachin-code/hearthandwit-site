@@ -1,0 +1,13 @@
+{
+  "name": "hearthandwit-site",
+  "private": true,
+  "description": "The plain HTML and CSS site needs no build. This file exists only for the browser tests in tests/browser/ (launch plan, Step 0).",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node --test \"tests/browser/*.test.js\""
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.60.0"
+  }
+}
