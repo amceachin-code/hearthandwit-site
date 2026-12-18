@@ -24,14 +24,14 @@ poster JPG, and was recorded from a Debug build of the commit named in its entry
 - Files: `home-ipad.mp4`, `home-ipad.jpg` (poster)
 - Route: `pick` (word for a scripted drive in the XCUITest driver)
 - Seed: `tools/seed-leo.json` (dog Leo, first coat, blonde)
-- Build: Math Hound 2.1.0 build 30, commit `f6a4d49` (Debug, Simulator)
+- Build: Math Hound 2.2.0 build 35, commit `fcc4d8d3` (Debug, Simulator)
 - Configuration: iPad-Pro-13-inch-M5-12GB, iOS-27-3, status bar 64 px cropped, portrait
 - Duration: 9.0 s, cut from 31.5 s to 40.5 s of the raw take
-- Size: 121938 bytes (budget 4,000,000), 832x1082
-- Houses on the first screen: Plus and Minus, Times tables, Division
+- Size: 126694 bytes (budget 4,000,000), 832x1082
+- Houses on the first screen: Plus and Minus, Times tables, Division, Fractions
 - Dog's name: Leo; shown on screen in this clip: yes (name the dog in the caption only if yes)
-- On screen: Leo home: three houses (Plus and Minus, Times tables, Division) under the 'Pick a house to start.' sign, the dog on the street, Diploma and Chart buttons. Then the Times tables house is picked and its menu opens: Walk with Leo, Practice, Play a game, and Your tables 2, 5, 10.
-- Text description: On an iPad, the Math Hound home screen shows three houses on a street under a sign that says Pick a house to start. The Times tables house is picked and its menu opens, with a Walk with Leo button.
+- On screen: Leo home with four houses (Plus and Minus, Times tables, Division, Fractions) under the 'Pick a house to start.' sign, the dog on the street, Diploma and Chart buttons. Then the Times tables house is picked and its menu opens: Walk with Leo, Practice, Play a game, and Your tables.
+- Text description: On an iPad, the Math Hound home screen shows four houses on a street under a sign that says Pick a house to start. The Times tables house is picked and its menu opens, with a Walk with Leo button.
 - Recorded: 2026-12-17
 
 ## tug-ipad
@@ -79,21 +79,6 @@ poster JPG, and was recorded from a Debug build of the commit named in its entry
 - Text description: On an iPad, Plus and Minus Balloons shows a sum or difference over four balloons. The child taps the balloon with the right answer, and a new question comes up.
 - Recorded: 2026-12-17
 
-## map-ipad
-
-- Files: `map-ipad.mp4`, `map-ipad.jpg` (poster)
-- Route: `map` (word for a scripted drive in the XCUITest driver)
-- Seed: `tools/seed-leo.json` (dog Leo, first coat, blonde)
-- Build: Math Hound 2.1.0 build 30, commit `f6a4d49` (Debug, Simulator)
-- Configuration: iPad-Pro-13-inch-M5-12GB, iOS-27-3, status bar 64 px cropped, portrait
-- Duration: 12.0 s, cut from 30.5 s to 42.5 s of the raw take
-- Size: 152120 bytes (budget 4,000,000), 832x1082
-- Houses on the first screen: Plus and Minus, Times tables, Division
-- Dog's name: Leo; shown on screen in this clip: yes (name the dog in the caption only if yes)
-- On screen: Leo's map, portrait iPad: the road past Encino Circle, Black Diamond Drive, Main Street and more, with Shell Beach open, then Shell Beach is tapped and its beach road opens with Sandy Cove marked next.
-- Text description: On an iPad, Leo's map shows a winding road past the streets he has walked. Shell Beach is tapped, and its beach road opens with Sandy Cove marked as the next walk.
-- Recorded: 2026-12-17
-
 ## walk-iphone
 
 - Files: `walk-iphone.mp4`, `walk-iphone.jpg` (poster)
@@ -122,4 +107,34 @@ poster JPG, and was recorded from a Debug build of the commit named in its entry
 - Dog's name: Leo; shown on screen in this clip: yes (name the dog in the caption only if yes)
 - On screen: Leo home on iPhone with four houses (Plus and Minus, Ages 5 to 7; Times tables, 1 to 12; Division, the other way; Fractions, equal parts) under the 'Pick a house to start.' sign, the dog on the street, Diploma, Chart and Grown-ups buttons. Then the Times tables house is picked and its menu opens: Walk with Leo, Practice, Play a game, and Your tables 2, 5, 10.
 - Text description: On an iPhone, the Math Hound home screen shows four houses on a street under a sign that says Pick a house to start. The Times tables house is picked and its menu opens, with a Walk with Leo button.
+- Recorded: 2026-12-17
+
+## fractions-street-ipad
+
+- Files: `fractions-street-ipad.mp4`, `fractions-street-ipad.jpg` (poster)
+- Route: `#/fractions/street` (hash route)
+- Seed: `tools/seed-leo.json` (dog Leo, first coat, blonde)
+- Build: Math Hound 2.2.0 build 35, commit `fcc4d8d3` (Debug, Simulator)
+- Configuration: iPad-Pro-13-inch-M5-12GB, iOS-27-3, status bar 64 px cropped, portrait
+- Duration: 13.0 s, cut from 22.0 s to 35.0 s of the raw take
+- Size: 91734 bytes (budget 4,000,000), 832x1082
+- Houses on the first screen: Plus and Minus, Times tables, Division, Fractions
+- Dog's name: Leo; shown on screen in this clip: yes (name the dog in the caption only if yes)
+- On screen: Fractions, Street line, portrait iPad: the sign says 'Put Leo at 2 fourths of the way to the park.' with 2/4 large above it; Leo stands on a street cut into four equal parts, the 2 fourths spot is tapped, Check, then 'Yes! Leo is at 2 fourths of the way.' and Next. The clip starts on the line for the item before it (2 halves) and shows the next item through to its answer.
+- Text description: On an iPad, Fractions Street line shows a street cut into four equal parts with Leo at the start. The sign says to put Leo at 2 fourths of the way to the park. The 2 fourths spot is tapped, and a line says Yes, Leo is at 2 fourths of the way.
+- Recorded: 2026-12-17
+
+## fractions-same-ipad
+
+- Files: `fractions-same-ipad.mp4`, `fractions-same-ipad.jpg` (poster)
+- Route: `#/fractions/same?l=2` (hash route)
+- Seed: `tools/seed-leo.json` (dog Leo, first coat, blonde)
+- Build: Math Hound 2.2.0 build 35, commit `fcc4d8d3` (Debug, Simulator)
+- Configuration: iPad-Pro-13-inch-M5-12GB, iOS-27-3, status bar 64 px cropped, portrait
+- Duration: 12.0 s, cut from 13.5 s to 25.5 s of the raw take
+- Size: 86956 bytes (budget 4,000,000), 832x1082
+- Houses on the first screen: Plus and Minus, Times tables, Division, Fractions
+- Dog's name: Leo; shown on screen in this clip: yes (name the dog in the caption only if yes)
+- On screen: Fractions, Same spot, portrait iPad: 1/4 is large above the line 'Leo is at 1 fourth. Put the ball at the same spot.'; Leo stands at 1 fourth on a street cut into fourths, and the street below is cut into eighths; the 2 eighths spot is tapped, Check, then 'Yes! 1 fourth and 2 eighths are the same spot.' and Next.
+- Text description: On an iPad, Fractions Same spot shows Leo at 1 fourth on a street cut into fourths, and a second street cut into eighths. The ball is put at 2 eighths, and a line says Yes, 1 fourth and 2 eighths are the same spot.
 - Recorded: 2026-12-17

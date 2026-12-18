@@ -82,10 +82,10 @@ function clipsOf(html) {
   return out;
 }
 
-test("Home shows two clips and the Math Hound page six, each set up the way the plan says", () => {
+test("Home shows two clips and the Math Hound page seven, each set up the way the plan says", () => {
   const home = clipsOf(read("index.html")), mh = clipsOf(read("math-hound/index.html"));
   assert.deepStrictEqual(home.map((c) => c.attrs.match(/src="\/video\/([^.]+)/)[1]), ["walk-iphone", "home-iphone"]);
-  assert.deepStrictEqual(mh.map((c) => c.attrs.match(/src="\/video\/([^.]+)/)[1]), ["walk-ipad", "home-ipad", "dash-ipad", "tug-ipad", "balloons-ipad", "map-ipad"]);
+  assert.deepStrictEqual(mh.map((c) => c.attrs.match(/src="\/video\/([^.]+)/)[1]), ["walk-ipad", "home-ipad", "fractions-street-ipad", "fractions-same-ipad", "dash-ipad", "tug-ipad", "balloons-ipad"]);
   for (const c of [...home, ...mh]) {
     // Native controls, muted, looping, inline, nothing loaded but the first frame's data, a poster, and never autoplay.
     for (const a of ["controls", "muted", "loop", "playsinline", 'preload="metadata"', "poster=", "width=", "height="]) assert.ok(c.attrs.includes(a), `${c.id}: missing ${a}`);
@@ -125,7 +125,7 @@ function jpegSize(buf) {
 }
 
 test("jpegSize reads a real poster and finds nothing in a file that is not a JPEG", () => {
-  assert.deepStrictEqual(jpegSize(fs.readFileSync(path.join(VIDEO, "map-ipad.jpg"))), { width: 764, height: 994 });
+  assert.deepStrictEqual(jpegSize(fs.readFileSync(path.join(VIDEO, "balloons-ipad.jpg"))), { width: 764, height: 994 });
   assert.strictEqual(jpegSize(Buffer.from("not a jpeg at all, just some words")), null);
 });
 

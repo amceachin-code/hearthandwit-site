@@ -114,7 +114,7 @@ test("the Math Hound page: the home tile links to it (step 4.2)", () => {
   }
 });
 
-test("Home and the Math Hound page link no clickers; Home names Fractions and the other pages wait for their step (launch plan Step 0, round 6 Step 5)", () => {
+test("Home and the Math Hound page link no clickers; Home and the Math Hound page name Fractions and the other pages wait for their step (launch plan Step 0, round 6 Steps 5 and 6)", () => {
   // PR #17 took the clickers off both pages; this holds it. /clickers/ itself stays, linked from the support page.
   for (const [name, html] of [["index.html", HOME], ["math-hound/index.html", MH]]) {
     assert.doesNotMatch(html, /href="[^"]*\/clickers\/|href="#make"|href="\/#make"/, name + " links the clickers or #make");
@@ -122,9 +122,9 @@ test("Home and the Math Hound page link no clickers; Home names Fractions and th
   // Round 6 (owner, F2): Fractions goes on the site as soon as it is ready, before 2.2 is on sale, with "New in version 2.2."
   // on the card. Home names it from Step 5. The other pages name it in their own steps (Math Hound, Step 6; Support,
   // Step 7), so until then they must not, or a page would say three houses in one place and four in another.
-  assert.match(HOME.replace(/<!--[\s\S]*?-->/g, ""), /fraction/i, "Home does not name Fractions");
+  for (const [name, html] of Object.entries({ "index.html": HOME, "math-hound/index.html": MH })) assert.match(html.replace(/<!--[\s\S]*?-->/g, ""), /fraction/i, name + " does not name Fractions");
   for (const [name, html] of Object.entries(PAGES)) {
-    if (name === "index.html") continue;
+    if (name === "index.html" || name === "math-hound/index.html") continue;
     // Comments are left out: the notes that explain a missing picture may name the word.
     assert.doesNotMatch(html.replace(/<!--[\s\S]*?-->/g, ""), /fraction/i, name + " names Fractions before its step");
   }
@@ -360,15 +360,15 @@ test("the Math Hound page has no web-play link and links the web app only for pr
   for (const m of MH.matchAll(/href="https:\/\/timestables\.hearthandwit\.com([^"]*)"/g)) assert.match(m[1], /^\/(?:privacy|accessibility)\/$/, "links the web app at " + m[1]);
 });
 
-test("the three houses each have the anchor Home links to, and Fractions and clickers are absent (Step 6)", () => {
-  for (const id of ["plus", "times", "division"]) assert.match(MH, new RegExp(`<li id="${id}" class="house--`), id);
-  // Home's Fractions card links #fractions, which round 6 Step 6 adds to the Math Hound page. Until then it lands at the
-  // top of that page, so this one id is let through (Step 6 deletes the exception with the assertion below).
-  for (const m of HOME.matchAll(/href="\/math-hound\/#([^"]+)"/g)) {
-    if (m[1] === "fractions") continue;
-    assert.match(MH, new RegExp(`\\bid="${m[1]}"`), "Home links #" + m[1] + " but the Math Hound page has no such id");
-  }
-  assert.doesNotMatch(MH.replace(/<!--[\s\S]*?-->/g, ""), /fraction|clicker/i);
+test("the four houses each have the anchor Home links to, Pull together is named, and clickers are absent (Step 6)", () => {
+  for (const id of ["plus", "times", "division", "fractions"]) assert.match(MH, new RegExp(`<li id="${id}" class="house--`), id);
+  for (const m of HOME.matchAll(/href="\/math-hound\/#([^"]+)"/g)) assert.match(MH, new RegExp(`\\bid="${m[1]}"`), "Home links #" + m[1] + " but the Math Hound page has no such id");
+  assert.doesNotMatch(MH.replace(/<!--[\s\S]*?-->/g, ""), /clicker/i);
+  const mh = text(MH);
+  assert.match(mh, /Pull together is for two children on one team/);
+  // The Fractions entry says what the claims table backs: grades 3 and 4, eight questions, no clock, and the version line.
+  const frac = MH.match(/<li id="fractions"[\s\S]*?<\/li>/)[0];
+  for (const w of ["grades 3 and 4", "Rounds are eight questions", "There is no clock", "New in version 2.2."]) assert.ok(frac.includes(w), "the Fractions entry lacks: " + w);
 });
 
 test("the Math Hound page has the Open Graph and Twitter tags, and the image is a 1200 by 630 PNG that exists (Step 6)", () => {
