@@ -401,3 +401,21 @@ test("the clicker-only door and help rules are gone, and the tokens the clickers
   for (const used of ["press--ck", "tile--ck"]) assert.match(css, new RegExp(used));
   for (const token of ["--ck:", "--ck-deep:", "--on-ck:", "--print-ground:"]) assert.ok(read("tokens.css").includes(token), token + " is used by the clickers page");
 });
+
+// ---------- Launch check copy fixes (Step 11) ----------
+
+test("the Diplomas line names no website, since Home and the Math Hound page send no one there (D3)", () => {
+  // Build 30's iOS app has no Print button (app.js, G.canPrint), so the printable diploma is only on the web version.
+  for (const html of [HOME, MH]) {
+    assert.match(html, /<h3>Diplomas<\/h3><p>Pass one, and its certificate shows on screen in the app\.<\/p>/);
+    assert.doesNotMatch(text(html), /on the website/);
+  }
+});
+
+test("Clear progress is named as the app's button says, and the houses are counted as three", () => {
+  // The button in build 30 reads "Clear progress on this device" (app.js, clearProgressBox); the chart covers
+  // Times tables and Division (app.js, the Grown-ups page's line on the chart).
+  assert.match(text(SUP), /Open the chart for Times tables and Division, and choose Clear progress on this device\./);
+  assert.match(text(SUP), /in all three houses at once: Plus and Minus, Times tables and Division\./);
+  assert.doesNotMatch(text(SUP), /both sides/);
+});
