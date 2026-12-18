@@ -233,12 +233,15 @@ a.sign:focus-visible { box-shadow: 0 var(--mh-lip-size) 0 var(--ink), var(--focu
 
 /* ---------- Feature row ----------
  * One picture (a clip or a shot) beside a heading and a few lines, repeated down the page. The row wraps by itself:
- * the picture takes at least 18rem, the words the rest, and a narrow screen or a big text size stacks them.
+ * the picture takes 20rem at most (a phone clip is 20rem wide, so a wider column was empty room around it), the words
+ * the rest, and a narrow screen or a big text size stacks them. The words start level with the top of the picture: set
+ * in the middle of a tall clip they floated with nothing to line up with (design review F9).
  */
 .features { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-7); }
 .feature { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5) var(--space-6); }
-.feature__media { flex: 1 1 18rem; min-width: 0; }
-.feature__words { flex: 1 1 18rem; min-width: 0; }
+/* Auto side margins center the picture when the row stacks; beside the words they are 0, since the words take the room. */
+.feature__media { flex: 0 1 20rem; min-width: 0; margin-inline: auto; }
+.feature__words { flex: 1 1 18rem; min-width: 0; align-self: flex-start; }
 .feature__words h3 { margin-bottom: var(--space-2); }
 .feature__words p { color: var(--ink-soft); margin: 0; }
 /* Every second row puts its picture on the other side where the row is wide enough to have two sides. */

@@ -14,8 +14,8 @@
 <!-- The design system (DESIGN.md) loads first, then this page's layout. Raise each ?v= when its file changes:
      GitHub Pages lets browsers keep a copy for ten minutes. -->
 <link rel="stylesheet" href="tokens.css?v=3">
-<link rel="stylesheet" href="components.css?v=9">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="components.css?v=10">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -39,7 +39,7 @@
     <div class="scene__body hero2">
       <div class="hero2__text">
         <p class="eyebrow">A family of small things</p>
-        <h1 id="hero-title">Math you can play, with a dog named Leo</h1>
+        <h1 id="hero-title">Math you can play, with a dog named&nbsp;Leo</h1>
         <p class="lead">Plus and minus, times tables, division and fractions. Leo wants to walk to the park, and every right answer takes him a step closer. Ages 5 to 10.</p>
         <div class="hero2__actions">
           <a class="play" href="/math-hound/">Pick a house to start.</a>
@@ -65,7 +65,8 @@
 
   <!-- Pick a house: four whole cards, each one a link to its place on the Math Hound page. The Fractions card carries "New in
        version 2.2." until 2.2 is on sale; a one-line PR takes it off on release day (round 6 plan, Step 8). Every line is in
-       design/round-6/claims.md. The kid-facing words are in tests/kid-lines.json. -->
+       design/round-6/claims.md. The kid-facing words are in tests/kid-lines.json. Fractions says "Play this house", not "Walk
+       to this house": it has no walk (claims.md, "Do not say Leo walks in Fractions"). -->
   <section id="learn" class="theme" aria-labelledby="learn-title">
     <!-- The old page's anchors (#math-hound, #times-tables-games) still land here, so links shared before the redesign keep working. -->
     <span id="math-hound"></span><span id="times-tables-games"></span>
@@ -85,7 +86,7 @@
       </a></li>
       <li><a class="pick" href="/math-hound/#fractions">
         <img src="art/math-hound/house-frac.png?v=1" width="696" height="522" alt="">
-        <span class="pick__body"><b>Fractions</b><span>Share and compare equal parts. Grades 3 and 4.</span><span>New in version 2.2.</span><span class="pick__go">Walk to this house</span></span>
+        <span class="pick__body"><b>Fractions</b><span>Share and compare equal parts. Grades 3 and 4.</span><span>New in version 2.2.</span><span class="pick__go">Play this house</span></span>
       </a></li>
     </ul>
     <p class="theme__more"><a href="/math-hound/">More about Math Hound</a> &middot; <a href="https://timestables.hearthandwit.com/privacy/">Privacy</a> &middot; <a href="https://timestables.hearthandwit.com/accessibility/">Accessibility</a></p>

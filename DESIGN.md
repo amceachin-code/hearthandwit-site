@@ -231,7 +231,7 @@ The tile itself is not a link and has no hover state, so its button and small li
 
 ### Feature row
 
-**What it is.** One picture (a clip or a shot) beside a heading and a few lines, repeated down the page: `ul.features` of `li.feature`, each with `.feature__media` and `.feature__words`. The row wraps by itself (each side wants 18rem), so a phone or a big text size stacks them; every second row puts its picture on the other side.
+**What it is.** One picture (a clip or a shot) beside a heading and a few lines, repeated down the page: `ul.features` of `li.feature`, each with `.feature__media` and `.feature__words`. The row wraps by itself (the picture takes 20rem at most, the words want 18rem), so a phone or a big text size stacks them, with the picture centered; the words start level with the picture's top; every second row puts its picture on the other side.
 
 ### Trust block
 
@@ -254,7 +254,7 @@ The tile itself is not a link and has no hover state, so its button and small li
 - Load `tokens.css`, then `components.css`, then the page's own stylesheet, each with a `?v=` tag raised on every change (GitHub Pages lets browsers cache for ten minutes).
 - No raw colors or sizes in a page stylesheet. A new need is a new token here, with a row in the test if it carries text.
 - Math Hound's tokens (`--mh-*`) only on Math Hound's own pictures and pages, the sign board, and the play action (the frame rule above).
-- No layout query of any kind: no `@container` rule and no px width in a `@media` rule. Layout is intrinsic (`repeat(auto-fit, minmax(min(100%, Nrem), 1fr))`).
+- No layout query of any kind: no `@container` rule and no px width in a `@media` rule. Layout is intrinsic (`repeat(auto-fit, minmax(min(100%, Nrem), 1fr))`). A list whose items must not leave one alone on a line (the trust list, the house cards, the facts, the clips, the nav on a phone) is a wrapping flex row instead, whose item basis picks a column count from the list's own width against a rem threshold (`style.css`, "Rows that never leave one item alone"): four items go four, two by two, or one; three or five facts go three across or one; seven clips go four or two across with the last line centered.
 - No outside requests: fonts, art, and scripts come from this site. A link to Etsy, the App Store, or TestFlight is a plain link and loads nothing until pressed.
 - Every page keeps a skip link first in the Tab order, one `main`, and headings in order.
 

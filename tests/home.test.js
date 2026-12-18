@@ -346,6 +346,14 @@ test("Home has four house cards, with the ages, tables and grades the app states
   assert.match(HOME, /<span>New in version 2\.2\.<\/span>/);
 });
 
+test("no page says Leo walks in Fractions: the Fractions card's link is Play, not Walk (claims.md; design review F3, 2026-12-18)", () => {
+  // Walks are a Plus and Minus, Times tables and Division feature. Fractions has a street picture and a ball, no walk.
+  const frac = HOME.match(/<a class="pick" href="\/math-hound\/#fractions">[\s\S]*?<\/a>/)[0];
+  assert.doesNotMatch(text(frac), /walk/i, "the Fractions card talks of a walk");
+  assert.match(frac, /<span class="pick__go">Play this house<\/span>/);
+  assert.doesNotMatch(text(MH.match(/<li id="fractions"[\s\S]*?<\/li>/)[0]), /walk/i, "the Math Hound Fractions entry talks of a walk");
+});
+
 test("the trust block sits directly under the hero and makes only the four claims the privacy page and the build back (Step 5, no AI added 2026-12-18)", () => {
   const hero = HOME.indexOf('aria-labelledby="hero-title"'), trust = HOME.indexOf('class="theme trusted"'), houses = HOME.indexOf('class="picks"');
   assert.ok(hero < trust && trust < houses, "the trust block is not between the hero and the houses");
