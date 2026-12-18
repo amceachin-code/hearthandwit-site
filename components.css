@@ -224,9 +224,13 @@ a.sign:focus-visible { box-shadow: 0 var(--mh-lip-size) 0 var(--ink), var(--focu
 .clip { margin: 0; }
 .clip__stage { background: var(--video-ground); border-radius: var(--radius-shot); box-shadow: var(--shadow-shot); overflow: hidden; }
 .clip video { display: block; width: 100%; height: auto; }
-.clip--ipad video { aspect-ratio: var(--ratio-ipad); }
+/* A clip takes its shape from its own width and height attributes (the recordings are not all one frame: a portrait iPad is
+ * 832 by 1082, a landscape iPad 1120 by 812, an iPhone 636 by 1280), so the stage never stretches or letterboxes a take.
+ * The variants only hold the column's width: a phone and a portrait iPad stay narrow, a landscape iPad uses the room. */
 .clip--phone { max-width: 20rem; margin-inline: auto; }
-.clip--phone video { aspect-ratio: var(--ratio-phone); }
+.clip--tall { max-width: 26rem; margin-inline: auto; }
+.clip figcaption { margin-top: var(--space-3); font-size: var(--step--1); color: var(--ink-soft); }
+.clip figcaption b { display: block; color: var(--ink); font-family: var(--font-head); letter-spacing: var(--tracking-head); font-size: var(--step-0); }
 .clip video:focus-visible { box-shadow: var(--focus-ring); }
 
 /* ---------- Feature row ----------

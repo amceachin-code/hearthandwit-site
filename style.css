@@ -196,3 +196,10 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 @media (forced-colors: active) {
   .pick, .hero2__street { border: 2px solid CanvasText; box-shadow: none; }
 }
+
+/* ---------- Clip rows (launch plan, Steps 5 and 6) ----------
+ * The Math Hound page's six clips: a grid that fits as many as the room allows (each wants 18rem, capped at 100%), so a phone
+ * or a big text size gets one column. Each clip keeps its own shape (components.css). */
+.clips { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; gap: var(--space-6) var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); align-items: start; }
+.clips .clip { max-width: none; }
+.clips .clip--tall { max-width: 26rem; }

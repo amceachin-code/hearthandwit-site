@@ -68,3 +68,40 @@ test("each clip is a small H.264 MP4 with a poster and a README entry, and nothi
     assert.equal(fs.readFileSync(path.join(VIDEO, clip)).slice(4, 8).toString(), "ftyp", slug + " is not an MP4");
   }
 });
+
+// ---------- Clip rows on Home and the Math Hound page ----------
+
+const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
+const strip = (html) => html.replace(/<!--[\s\S]*?-->/g, "");
+/** Each video tag, with the text of the figcaption its aria-describedby names. */
+function clipsOf(html) {
+  const out = [];
+  for (const m of strip(html).matchAll(/<video\b([^>]*)><\/video>[\s\S]*?<figcaption id="([^"]+)">([\s\S]*?)<\/figcaption>/g)) {
+    out.push({ attrs: m[1], id: m[2], caption: m[3].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() });
+  }
+  return out;
+}
+
+test("Home shows two clips and the Math Hound page six, each set up the way the plan says", () => {
+  const home = clipsOf(read("index.html")), mh = clipsOf(read("math-hound/index.html"));
+  assert.deepStrictEqual(home.map((c) => c.attrs.match(/src="\/video\/([^.]+)/)[1]), ["walk-iphone", "home-iphone"]);
+  assert.deepStrictEqual(mh.map((c) => c.attrs.match(/src="\/video\/([^.]+)/)[1]), ["walk-ipad", "home-ipad", "dash-ipad", "tug-ipad", "balloons-ipad", "map-ipad"]);
+  for (const c of [...home, ...mh]) {
+    // Native controls, muted, looping, inline, nothing loaded but the first frame's data, a poster, and never autoplay.
+    for (const a of ["controls", "muted", "loop", "playsinline", 'preload="metadata"', "poster=", "width=", "height="]) assert.ok(c.attrs.includes(a), `${c.id}: missing ${a}`);
+    assert.doesNotMatch(c.attrs, /autoplay/, c.id + " autoplays");
+    assert.ok(c.attrs.includes(`aria-describedby="${c.id}"`), c.id + " is not described by its caption");
+    assert.ok(c.caption.length > 40, c.id + " has no real caption");
+  }
+});
+
+test("the dog is named in a caption only where the recording shows him by name", () => {
+  const readme = read("video/README.md");
+  for (const html of [read("index.html"), read("math-hound/index.html")]) {
+    for (const c of clipsOf(html)) {
+      const slug = c.attrs.match(/src="\/video\/([^.]+)/)[1];
+      const shown = /shown on screen in this clip: yes/.test(readme.split("## " + slug + "\n")[1].split("\n## ")[0]);
+      if (!shown) assert.doesNotMatch(c.caption, /\bLeo\b/, `${slug}'s caption names the dog, but he is not shown by name`);
+    }
+  }
+});
