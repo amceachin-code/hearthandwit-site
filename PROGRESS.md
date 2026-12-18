@@ -2,6 +2,25 @@
 
 A dated log of the work, newest first.
 
+## 2026-12-18, Round 6: Fractions on the site
+
+The owner asked for the Fractions update ("words, pictures and clips", merged as soon as ready, before 2.2.0 is on sale). Plan: `PROJECTPLAN.md` (top part). Facts and claims: `design/round-6/claims.md`, checked against build 35 (Math Hound 2.2.0, commit fcc4d8d3, in App Review since 2026-12-17). Steps 1 to 8 are merged; Step 9 is this record.
+
+| PR | Step | What |
+|---|---|---|
+| #31 | plan | The round 6 plan. |
+| #32 | 1 | The facts and claims table. |
+| times-tables-games #393, #395 | 2, 4 | Clips from build 35 and the art tool with the Fractions house (app repo). |
+| #33 | 5 | Home: four houses, a Fractions card ("Grades 3 and 4", "New in version 2.2."), the four-house iPhone clip. |
+| #34 | 6 | The Math Hound page: a Fractions entry (`#fractions`), a Pull together sentence, the four-house home clip and two Fractions clips, a new Open Graph image. Leo's map clip dropped to stay under 600 KB. |
+| #35 | 7 | Support names four houses; README and DESIGN updated; the unused three-house street picture removed. |
+| #36 | 8 | A stale comment in Home's source. |
+
+- **Owner decisions:** Q1 show "New in version 2.2." until release day; Q2 one sentence on Pull together, no clip; Q3 the card says "Grades 3 and 4"; F2 merge before release; all four new clips used.
+- **Checked:** 113 static and 5 browser tests pass (axe, layout, 404, tooling, weight: Home and Math Hound each under 600 KB); the live Home, Math Hound and Support pages returned 200 for all 56 local links and assets, with no clip over 4 MB; screenshots at 320, 390 and 1280 had no sideways overflow.
+- **Not checked (the owner's):** the iPad Air 2 (Safari 15) and a current iPad at largest text with reduced motion, clips played by hand, VoiceOver reading the new captions; a child walk-through.
+- **Release day (one small PR):** remove "New in version 2.2." from Home and the Math Hound entry and its test; in times-tables-games move `tools/build-on-sale.txt` to build 35 and run `tools/check-clip-staleness.sh`.
+
 ## 2026-12-17, Launch revision: the site for the app's public launch
 
 The owner asked for a revision of the whole site for the public launch: videos of game play, a look closer to the game's scenes, and a pull for parents and kids. Plan: `PROJECTPLAN.md` (the top part), decisions: `design/round-5/decisions.md`. Steps 0 to 9 are merged; the launch check (Step 11) is not.
