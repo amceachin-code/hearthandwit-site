@@ -438,6 +438,19 @@ test("Support offers no web play either: the web app is linked only for its priv
   assert.deepStrictEqual([...new Set(web)].sort(), ["https://timestables.hearthandwit.com/accessibility/", "https://timestables.hearthandwit.com/privacy/"]);
 });
 
+test("Home and the Math Hound page offer the ten-minute web preview beside the store badge, and no other page or frame links it (owner, 2026-12-18)", () => {
+  const link = /<a class="hero2__try" href="https:\/\/try\.hearthandwit\.com\/">Try it for ten minutes<\/a>/;
+  const frame = (html) => ((html.match(/<header class="top">[\s\S]*?<\/header>/) || [""])[0]) + ((html.match(/<footer id="support"[\s\S]*?<\/footer>/) || [""])[0]);
+  for (const [name, html] of Object.entries(PAGES)) {
+    if (name === "index.html" || name === "math-hound/index.html") {
+      assert.match(html, link, name);
+      assert.doesNotMatch(frame(html), /try\.hearthandwit\.com/, name + "'s frame links the preview");
+    } else {
+      assert.doesNotMatch(html, /try\.hearthandwit\.com/, name + " links the preview");
+    }
+  }
+});
+
 test("the no-AI wording is on Home, the Math Hound page, Support and every footer, and claims only what is true (owner, 2026-12-18)", () => {
   assert.match(HOME, /<li><b>No AI, no chatbots\.<\/b> Your child never talks to a computer helper\.<\/li>/);
   assert.match(MH, /Think flashcards, but more fun: a dog, a street, and four houses of facts to practice\./);
