@@ -375,3 +375,29 @@ test("the Math Hound page has the Open Graph and Twitter tags, and the image is 
   assert.equal(png.slice(1, 4).toString(), "PNG");
   assert.deepStrictEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
 });
+
+// ---------- Launch plan, Steps 8 and 9: the 404 page and the demoted clickers page ----------
+
+test("the 404 page names Leo in one line, links home, and links no clickers (Step 8)", () => {
+  assert.match(text(LOST), /Leo sniffed all along the street and could not find it\./);
+  assert.match(LOST, /<a class="press press--quiet" href="\/">Go to the home page<\/a>/);
+  assert.match(LOST, /href="\/math-hound\/"/);
+});
+
+test("the clickers page stays at its address with a noindex tag, and no other page links to it (Step 9)", () => {
+  assert.match(CK, /<meta name="robots" content="noindex">/);
+  assert.ok(text(CK).includes("Math Hound clickers"), "the page keeps its content");
+  for (const [name, html] of Object.entries(PAGES)) {
+    if (name === "clickers/index.html") continue;
+    assert.doesNotMatch(html, /href="[^"]*\/clickers\/?(?:[#?"][^"]*)?"/, name + " links the clickers page");
+  }
+  // Only the clickers page and the 404 page (an error page, never worth indexing) ask to be left out of search.
+  for (const [name, html] of Object.entries(PAGES)) if (!["clickers/index.html", "404.html"].includes(name)) assert.doesNotMatch(html, /name="robots"/, name);
+});
+
+test("the clicker-only door and help rules are gone, and the tokens the clickers page uses are kept (Step 9)", () => {
+  const css = ["components.css", "style.css"].map(read).join("\n");
+  assert.doesNotMatch(css, /door--ck|help--ck/);
+  for (const used of ["press--ck", "tile--ck"]) assert.match(css, new RegExp(used));
+  for (const token of ["--ck:", "--ck-deep:", "--on-ck:", "--print-ground:"]) assert.ok(read("tokens.css").includes(token), token + " is used by the clickers page");
+});

@@ -160,7 +160,6 @@
 .help__block p { color: var(--ink-soft); margin-bottom: var(--space-3); }
 .help--mh { --help-color: var(--mh); }
 .help--ws { --help-color: var(--ws); }
-.help--ck { --help-color: var(--ck); }
 /* The nav marks the page you are on. */
 .top nav a[aria-current="page"] { background: var(--band); }
 
