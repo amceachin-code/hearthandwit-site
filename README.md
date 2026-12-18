@@ -46,7 +46,7 @@ The owner chose Direction D, "Street with a play reel", with the scene-band fram
 - **No layout queries.** Every `@container` rule, the body's query container and the px breakpoints are gone. Grids are `repeat(auto-fit, minmax(min(100%, Nrem), 1fr))`, so a big Larger Text size gets one column, and Safari 15 on an old iPad (no container queries) gets a layout that fits. A test forbids `@container` and any px width in a `@media` rule. The header is no longer pinned to the top, for the same reason.
 - **No web play (D3).** No page offers the web version as the way to play. The App Store badge is the one store action. The web app is linked only for its privacy and accessibility pages (and the support page's help for web users).
 - **Ages (D4).** One line, "Ages 5 to 10". Plus and Minus's card says "Ages 5 to 7"; Times tables says "Tables 1 to 12".
-- **The build on sale** is Math Hound 2.1.0 build 30 (commit f6a4d49), with three houses. Nothing on the site names Fractions until a store build has it, and a test fails if "fraction" appears in a page's visible text or comments-stripped markup.
+- **The build on sale** is Math Hound 2.1.0 build 30 (commit f6a4d49), with three houses. **Round 6** put Fractions (version 2.2, build 35, submitted for App Review 2026-12-17) on Home, the Math Hound page and Support before it is on sale, with "New in version 2.2." on the Home card and the Math Hound entry. On release day a one-line PR removes that line and the test for it, and `tools/build-on-sale.txt` in times-tables-games moves to build 35. A test fails if "fraction" appears on a page that has no business naming it (every page except Home, the Math Hound page and Support). The claims are in `design/round-6/claims.md`.
 
 ## The home page
 
@@ -64,7 +64,7 @@ Old links still land: `#math-hound` and `#times-tables-games` are empty anchors 
 
 ## The Math Hound page
 
-`math-hound/index.html`: the scene band with the name and the street, "What a child does" (the three houses with the anchors `#plus`, `#times`, `#division`, and Walk with Leo), "Watch the games played" (six iPad clips), "What a grown-up sees", and the shared footer. It has Open Graph and Twitter tags; the image is `art/og/math-hound-1200x630.png`, drawn with the site's fonts and the three-house street. Every claim was checked against build 30 (the claim tables are in PRs #21, #22 and #25).
+`math-hound/index.html`: the scene band with the name and the street, "What a child does" (the four houses with the anchors `#plus`, `#times`, `#division`, `#fractions`, and Walk with Leo), "Watch the games played" (seven iPad clips; Leo's map was dropped in round 6 to keep the page under 600 KB), "What a grown-up sees", and the shared footer. It has Open Graph and Twitter tags; the image is `art/og/math-hound-1200x630.png`, drawn with the site's fonts and the four-house street. Claims about the three older houses were checked against build 30 (PRs #21, #22 and #25), and the Fractions and Pull together claims against build 35 (`design/round-6/claims.md`).
 
 ## Clips
 
@@ -116,7 +116,7 @@ node --test tests/*.test.js
 - `tree.svg`, `fence.svg`, `cloud.svg`, `flowers.svg`, `bush.svg`, `hills.svg`: drawings from the app's `ios/look/look-art.js`, unchanged but for the SVG namespace.
 - `street.png` (Home on a big iPad held sideways, 2732 by 2048), `home-phone.png` (Home on an iPhone, 696 by 1513, the live picture's size), `leo.png`, and `house-plus.png`, `house-times.png`, `house-div.png` (Leo and each house on a clear background): Home in the app's 2.1 look, rendered in headless Chromium with nothing saved, so the dog is Leo.
 
-`street-three-houses.png` (a crop of the app's home screen with only the three live houses, added in the launch revision) is on Home and the Math Hound page. Home also uses the three house pictures. `leo.png` is on the Math Hound page's walk section and the clickers page. `street.png` and `home-phone.png` show a Fractions house, so no page uses them until a store build has Fractions. times-tables-games' `WORKFLOW.md` asks any pull request that changes the look's houses, Leo, trees, or colors to rerun the tool.
+`street.png` (the app's home screen with four houses, drawn by times-tables-games' `tools/site-art.js` from build 35) is on Home and the Math Hound page. Home also uses the four house pictures. `leo.png` is on the Math Hound page's walk section and the clickers page. `home-phone.png` is not used by a page. times-tables-games' `WORKFLOW.md` asks any pull request that changes the look's houses, Leo, trees, or colors to rerun the tool.
 
 ## The design rounds
 

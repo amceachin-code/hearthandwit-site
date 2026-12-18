@@ -51,7 +51,7 @@ Each product has a color, a deep shade for its button's hover and pressed ground
 
 Picture grounds sit behind a product's picture and never behind text: `--cn-tint` (`#e9ecd9`, a light moss for Cornice's tile, so the screen carries the color), `--print-ground` (`#eef1f5`, behind clicker renders and photos), and `--cn-contour` (the faint cream lines on Cornice's door panel).
 
-Math Hound's scene colors (`--sky-*`, `--hill-back`, `--grass`, `--hedge`, `--tree`, `--trunk`, `--wood`, `--roof-*`) are for drawings and for the grounds under ink text in the scene band, never for text themselves. They are copied from `look-art.js` and `look.css`; if the app's change, change them here. `--sky-low` is `#e9f6fd`, the app's `--look-sky-low` (it was `#e4f3fb` until 2026-12-17). `--roof-frac` is the Fractions house's roof, held back from the pages until a store build has Fractions.
+Math Hound's scene colors (`--sky-*`, `--hill-back`, `--grass`, `--hedge`, `--tree`, `--trunk`, `--wood`, `--roof-*`) are for drawings and for the grounds under ink text in the scene band, never for text themselves. They are copied from `look-art.js` and `look.css`; if the app's change, change them here. `--sky-low` is `#e9f6fd`, the app's `--look-sky-low` (it was `#e4f3fb` until 2026-12-17). `--roof-frac` is the Fractions house's roof, used on Home's card art and the Math Hound page's Fractions entry since round 6.
 
 New with the launch revision: `--video-ground` and `--video-on` (the ink stage behind a clip and its glyphs), `--play-ground`, `--play-on`, `--play-edge` (a control drawn over a picture), `--lead-edge` (the play action's 2 px ink edge), `--target-min` (48 px, the least height of a pressable part), `--press-sink` (how far a sign board sinks when pressed; 0 under Less motion), `--ratio-ipad` and `--ratio-phone` (the two picture frames), `--radius-shot`, and `--shadow-shot`.
 
@@ -171,7 +171,7 @@ The tile itself is not a link and has no hover state, so its button and small li
 
 ```html
 <article class="tile tile--mh">
-  <div class="tile__art"><img src="apps/math-hound-home.png" alt="Math Hound's home: three houses on a street, Plus and Minus, Times tables, Division, with Leo the dog on the sidewalk." width="..." height="..."></div>
+  <div class="tile__art"><img src="apps/math-hound-home.png" alt="Math Hound's home: four houses on a street, Plus and Minus, Times tables, Division, Fractions, with Leo the dog on the sidewalk." width="..." height="..."></div>
   <div class="tile__body">
     <h3><img class="name-icon" src="..." alt="">Math Hound</h3>
     <p>Math practice you can play, with a dog to walk to the park.</p>
