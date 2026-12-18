@@ -35,7 +35,7 @@
 .brand img { flex: none; }
 /* The nav fills the rest of the name's line, links at its right end. When it drops under the name (a phone, a big text
  * size) and is narrower than 28rem, each link takes at least half the line, so the four sit two by two instead of three
- * and one (design review F14). The min-width is 0 on a wide nav ((28rem - 100%) * 999 is negative there), so a link keeps
+ * and one; at the largest text sizes a label is wider than half the line and the links stack one per row. The min-width is 0 on a wide nav ((28rem - 100%) * 999 is negative there), so a link keeps
  * its own width. No query: the percentage is the nav's own width, and a rem threshold grows with the text size. */
 .top nav { flex: 1 1 auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-1); }
 /* The header scrolls away with the page. It used to stay pinned while it fit on one line, decided by a container query
@@ -108,7 +108,7 @@
 .mh-name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 .mh-name .name-icon { width: 1em; height: 1em; border-radius: 0.22em; }
 
-/* The three houses, as cards topped with each house's roof color (the street above already shows the houses
+/* The four houses, as cards topped with each house's roof color (the street above already shows the houses
  * themselves): four across, two by two, or one column ("Rows that never leave one item alone", below). */
 .houses { list-style: none; margin: var(--space-5) 0 0; padding: 0; --col-gap: var(--space-5); gap: var(--col-gap); }
 /* The houses and the walk share one card: white, a hairline, round corners, a soft shadow. */
@@ -179,8 +179,9 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 .foot__inner > div { min-width: 0; }
 
 /* ---------- Home, launch revision (Step 5) ----------
- * The scene-band hero, the trust list, the three house cards and the grown-ups list. All intrinsic: auto-fit grids with a rem
- * minimum capped at 100%, so Larger Text and a narrow phone each get fewer columns without a query.
+ * The scene-band hero, the trust list, the four house cards and the grown-ups list. All intrinsic, so Larger Text and a narrow
+ * phone each get fewer columns without a query: the hero and the worksheet tile are auto-fit grids with a rem minimum capped
+ * at 100%, and the lists are flex rows that pick their column count ("Rows that never leave one item alone", below).
  */
 .hero2 { display: grid; gap: var(--space-6); align-items: center; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); padding-block: clamp(var(--space-5), 5vw, var(--space-7)); }
 .hero2__text > :last-child { margin-bottom: 0; }
@@ -208,7 +209,7 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
   .pick, .hero2__street { border: 2px solid CanvasText; box-shadow: none; }
 }
 
-/* ---------- Rows that never leave one item alone (design review F7, F8, F11, F24; 2026-12-18) ----------
+/* ---------- Rows that never leave one item alone ----------
  * An auto-fit grid fits as many columns as it can, so four items went 3 + 1 at some widths (the trust list, the house
  * cards) and seven clips went 3 + 3 + 1. These lists choose their column count instead, from the list's own width, with
  * no query: each item's flex-basis is a calc that is either tiny or huge depending on whether the list is wider than a
@@ -216,34 +217,29 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
  * wider, and max() and min() pick a stage from that. A rem threshold grows with the text size, so iOS Larger Text gets the
  * narrow stage, as the auto-fit grids did, and Safari 15 has calc, min() and max().
  *
- * Four items: four across, else two by two, else one column. Never three and one. Each item gives up one column gap
- * (--col-gap, set on the list), so four or two fit a line with a gap to spare. */
-.trusted__list, .picks, .houses { display: flex; flex-wrap: wrap; }
-.trusted__list > li, .picks > li, .houses > li {
+ * Four items (and the seven clips): four across while the list is at least --four-up wide, else two across while it is at
+ * least --two-up, else one column. Never three and one. Each item gives up one column gap (--col-gap, set on each list),
+ * so four or two fit a line with a gap to spare. */
+.trusted__list, .picks, .houses, .clips { display: flex; flex-wrap: wrap; --four-up: 56rem; --two-up: 30rem; }
+.trusted__list > li, .picks > li, .houses > li, .clips > li {
   box-sizing: border-box; min-width: 0; /* border-box: a house card's padding must count inside its share of the line */
   flex: 1 1 max(
     calc(25% - var(--col-gap)),
-    min(calc(50% - var(--col-gap)), calc((56rem - 100%) * 999)),
-    calc((30rem - 100%) * 999)
+    min(calc(50% - var(--col-gap)), calc((var(--four-up) - 100%) * 999)),
+    calc((var(--two-up) - 100%) * 999)
   );
 }
 /* Three or five short facts: three across, else one column, so Home's three are never two and one. Five go three and two,
  * and the two on the last line share its width. */
-.facts > li { box-sizing: border-box; min-width: 0; flex: 1 1 max(calc(33.333% - var(--col-gap)), calc((40rem - 100%) * 999)); }
-/* Seven clips: four across, else two across, else one column. Seven never divide evenly, so the last line is centered
- * under the others instead of left on its own at the start, and every clip in a line keeps the same width (no grow). */
-.clips > li {
-  box-sizing: border-box; min-width: 0;
-  flex: 0 1 max(
-    calc(25% - var(--col-gap)),
-    min(calc(50% - var(--col-gap)), calc((56rem - 100%) * 999)),
-    calc((30rem - 100%) * 999)
-  );
-}
+.facts { --three-up: 40rem; }
+.facts > li { box-sizing: border-box; min-width: 0; flex: 1 1 max(calc(33.333% - var(--col-gap)), calc((var(--three-up) - 100%) * 999)); }
+/* Seven clips never divide evenly, so they do not grow: every clip in a line keeps the same width, and the last line is
+ * centered under the others (.clips sets justify-content) instead of left on its own at the start. */
+.clips > li { flex-grow: 0; }
 
 /* ---------- Clip rows (launch plan, Steps 5 and 6) ----------
  * The Math Hound page's seven clips: four across, two across, or one column, with the last line centered ("Rows that never
  * leave one item alone", above), so a phone or a big text size gets one column. Each clip keeps its own shape (components.css). */
-.clips { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; --col-gap: var(--space-5); gap: var(--space-6) var(--col-gap); }
+.clips { list-style: none; margin: var(--space-5) 0 0; padding: 0; justify-content: center; align-items: flex-start; --col-gap: var(--space-5); gap: var(--space-6) var(--col-gap); }
 .clips .clip { max-width: none; }
 .clips .clip--tall { max-width: 26rem; }

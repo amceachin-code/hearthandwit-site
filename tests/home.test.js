@@ -346,7 +346,7 @@ test("Home has four house cards, with the ages, tables and grades the app states
   assert.match(HOME, /<span>New in version 2\.2\.<\/span>/);
 });
 
-test("no page says Leo walks in Fractions: the Fractions card's link is Play, not Walk (claims.md; design review F3, 2026-12-18)", () => {
+test("no page says Leo walks in Fractions: the Fractions card's link is Play, not Walk (claims.md)", () => {
   // Walks are a Plus and Minus, Times tables and Division feature. Fractions has a street picture and a ball, no walk.
   const frac = HOME.match(/<a class="pick" href="\/math-hound\/#fractions">[\s\S]*?<\/a>/)[0];
   assert.doesNotMatch(text(frac), /walk/i, "the Fractions card talks of a walk");
