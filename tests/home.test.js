@@ -114,19 +114,19 @@ test("the Math Hound page: the home tile links to it (step 4.2)", () => {
   }
 });
 
-test("Home and the Math Hound page link no clickers; Home and the Math Hound page name Fractions and the other pages wait for their step (launch plan Step 0, round 6 Steps 5 and 6)", () => {
+test("Home and the Math Hound page link no clickers; Home, the Math Hound page and Support name Fractions and no other page does (launch plan Step 0, round 6)", () => {
   // PR #17 took the clickers off both pages; this holds it. /clickers/ itself stays, linked from the support page.
   for (const [name, html] of [["index.html", HOME], ["math-hound/index.html", MH]]) {
     assert.doesNotMatch(html, /href="[^"]*\/clickers\/|href="#make"|href="\/#make"/, name + " links the clickers or #make");
   }
   // Round 6 (owner, F2): Fractions goes on the site as soon as it is ready, before 2.2 is on sale, with "New in version 2.2."
-  // on the card. Home names it from Step 5. The other pages name it in their own steps (Math Hound, Step 6; Support,
-  // Step 7), so until then they must not, or a page would say three houses in one place and four in another.
-  for (const [name, html] of Object.entries({ "index.html": HOME, "math-hound/index.html": MH })) assert.match(html.replace(/<!--[\s\S]*?-->/g, ""), /fraction/i, name + " does not name Fractions");
+  // on the card. Home, the Math Hound page and Support (the start-over answer names all four houses) say it; no other page
+  // has a reason to, so a stray mention elsewhere fails.
+  const NAMES_IT = ["index.html", "math-hound/index.html", "support/index.html"];
+  const visible = (html) => html.replace(/<!--[\s\S]*?-->/g, "");
   for (const [name, html] of Object.entries(PAGES)) {
-    if (name === "index.html" || name === "math-hound/index.html") continue;
-    // Comments are left out: the notes that explain a missing picture may name the word.
-    assert.doesNotMatch(html.replace(/<!--[\s\S]*?-->/g, ""), /fraction/i, name + " names Fractions before its step");
+    if (NAMES_IT.includes(name)) assert.match(visible(html), /fraction/i, name + " does not name Fractions");
+    else assert.doesNotMatch(visible(html), /fraction/i, name + " names Fractions, which it has no reason to");
   }
 });
 
@@ -427,7 +427,7 @@ test("Clear progress is named as the app's button says, and the houses are count
   // The button in build 30 reads "Clear progress on this device" (app.js, clearProgressBox); the chart covers
   // Times tables and Division (app.js, the Grown-ups page's line on the chart).
   assert.match(text(SUP), /Open the chart for Times tables and Division, and choose Clear progress on this device\./);
-  assert.match(text(SUP), /in all three houses at once: Plus and Minus, Times tables and Division\./);
+  assert.match(text(SUP), /in all four houses at once: Plus and Minus, Times tables, Division and Fractions\./);
   assert.doesNotMatch(text(SUP), /both sides/);
 });
 
