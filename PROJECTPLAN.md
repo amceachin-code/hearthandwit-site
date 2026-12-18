@@ -1,3 +1,131 @@
+# Fractions on the site (round 6)
+
+Status: draft, 2026-12-17. Waits on the owner's approval and on Q1 to Q3 below. Nothing in it is built yet.
+
+## Goal
+
+Math Hound 2.2.0 (build 35, from times-tables-games main at fcc4d8d3) adds a fourth house, Fractions, and a Plus and Minus game, Pull together. It was submitted for App Review on 2026-12-17; 2.1.0 (build 30, three houses) is on sale. The site shows three houses in its words, its street pictures, its Open Graph image and its clips. This round brings all four up to date: words, pictures and clips.
+
+## Decisions (owner, 2026-12-17)
+
+- **F1 Plan first.** This plan, approved before any build.
+- **F2 Merge when ready,** even if 2.2.0 is not yet on sale. The tests that forbid "fraction" on the pages (launch plan decision 6) are retired by this round.
+- **F3 Words, pictures and clips.** New four-house street and Open Graph image, and new clips from build 35.
+
+## Questions for the owner
+
+- **Q1. What the site says while 2.1.0 is still on sale (follows from F2).** Until Apple approves 2.2.0 and the owner releases it, a family that buys the app gets three houses, not four.
+  - A (recommended): the Fractions card and the Math Hound page carry one line, "New in version 2.2". A one-line PR removes it on release day.
+  - B: say nothing; the site describes 2.2.0 from the day this merges.
+  - C: hold the merge until release after all (a change to F2).
+- **Q2. Pull together.** It is new in 2.2.0 too (store text: "two children on one team take turns pulling a rope against the park's dogs"). Recommended: one sentence on the Math Hound page's Plus and Minus entry, no clip.
+- **Q3. The Fractions card's age line.** The store text says "about grades 3 and 4". Recommended: "Grades 3 and 4" on the card, in the store's words. The hero's "Ages 5 to 10" stays (grade 4 ends at about age 10).
+
+## Assumptions (labeled, with evidence)
+
+- **A1.** Build 35 is what Apple releases as 2.2.0. Evidence: the submission names build 35 (times-tables-games PROGRESS, 2026-12-17). If Apple rejects and a new build ships, Step 2's staleness check against the new build says which clips to retake.
+- **A2.** Every claim on the site comes from build 35's code or the owner-approved store text in `ios/store/2.2/` (PR #388). Nothing is written from memory.
+- **A3.** Clear progress also clears the Fractions record in build 35. Evidence so far: `clearProgressBox` removes the whole record and the settings (app.js, build 35). Step 1 confirms it before Support's answer names four houses.
+
+## Findings that shape the steps
+
+- **The art tool was never merged.** `tools/site-art.js`, which drew `street.png`, `home-phone.png` and the house pictures, is in times-tables-games PR #332 (open, branch `331-site-art`). The site's current `street.png` and `home-phone.png` already show a Fractions house, from an older commit.
+- **The clip recorder records only the build on sale.** `tools/record-site-clips.sh` refuses any checkout but `tools/build-on-sale.txt` (2.1.0, f6a4d49). Recording 2.2.0 before release needs an explicit, tested override; `build-on-sale.txt` itself changes only when 2.2.0 is on sale.
+- **Posters must stay at most 764 px wide,** and Home and the Math Hound page under 600 KB without video (tests since PR #28; `encode.sh` since PR #391).
+
+## Steps
+
+| Step | Repo | What | Model, effort |
+|---|---|---|---|
+| 1 | app (read only) | Facts and claims table from build 35 | Sonnet 5.5, medium |
+| 2 | app | Recorder override, new clip rows, record from build 35 | Sonnet 5.5, medium |
+| 3 | - | Owner picks the takes (gate) | Opus 5.5 for the review, high |
+| 4 | app | Four-house art from build 35 | Sonnet 5.5, medium |
+| 5 | site | Home: four houses | Sonnet 5.5, medium |
+| 6 | site | Math Hound page: Fractions, clips, Open Graph image | Sonnet 5.5, medium |
+| 7 | site | Support, tokens, DESIGN, README notes | Sonnet 5.5, low |
+| 8 | site | Launch check again | Opus 5.5, high |
+| 9 | both | PROGRESS and README record, in the main session | Sonnet 5.5, low |
+
+Order: Step 1 first. Then Steps 2 and 4 at once (different files in the app repo). Step 3 after Step 2. Steps 5, 6 and 7 one after another, in that order (each edits `tests/home.test.js` and may move cache tags). Then Step 8 and Step 9. Each step is one PR and merges on the owner's word.
+
+## Steps in detail
+
+### Step 1. Facts and claims table (app repo, read only)
+
+1. From build 35 (fcc4d8d3): the house's name and its note (`FR.WORDS.house`, `houseNote`), the six game names and what a child does in each (`/fractions/street`, `share`, `lineup`, `same`, `half`, `together`), which are grade 3 and which grade 4, whether pictures show the parts, and whether any game has a clock.
+2. Pull together: its name on screen and what the two children do.
+3. Clear progress: confirm A3 (the Fractions record is cleared too).
+4. A claims table: every sentence Steps 5 to 7 will add, with its source (file and line in build 35, or the store text file).
+5. Files: none changed; the table goes in the Step 5 PR body and in `design/round-6/claims.md`.
+6. Check: every new sentence has a source; any claim without one is dropped.
+
+### Step 2. Clips from build 35 (app repo)
+
+1. `record-site-clips.sh`: an explicit override (`CLIP_BUILD=<commit>:<version>:<build>`) to record from a build that is not yet on sale. Without it, nothing changes. The clip metadata records the build it came from, as today.
+2. `test-encode.sh`: the override records only from a clean checkout at the named commit, and a mismatch still fails.
+3. `tools/site-clips.tsv`: new rows `home-ipad` and `home-iphone` (four houses; the same names, so the site's references hold), and two Fractions takes on iPad, for example the number-line game and Share it (picked in Step 1 by what shows best in 10 to 14 seconds).
+4. Record and encode from build 35. Posters 764 px or narrower.
+5. Files: `tools/record-site-clips.sh`, `tools/test-encode.sh`, `tools/site-clips.tsv`, `tools/README.md`.
+6. Check: `tools/test-encode.sh` passes; `check-clip-staleness.sh` with the override lists the new clips as current; each clip under 4 MB.
+
+### Step 3. Owner picks the takes (gate)
+
+1. Send the four new clips (and a second take where one is weak) to the owner.
+2. Check: the owner names each take to use. Nothing moves to the site before this.
+
+### Step 4. Four-house art (app repo)
+
+1. Bring PR #332's `tools/site-art.js` up to build 35 (on its own branch, or a new one), and render: the street with four houses (wide, and the cropped band the site uses), `house-frac.png`, and `home-phone.png`.
+2. Files: `tools/site-art.js` and its test, in PR #332 or its successor. The pictures go to the site in Step 5.
+3. Check: each picture shows the four houses, Leo by his default name, no status bar; the owner looks at the street.
+
+### Step 5. Home: four houses (site)
+
+1. The hero line names fractions ("Plus and minus, times tables, division and fractions." or the Step 1 wording); the street picture shows four houses, with a new alt text.
+2. A fourth house card: Fractions, its line from Step 1, its age line (Q3), linking `/math-hound/#fractions`; the Q1 line if A.
+3. The two iPhone clips: `home-iphone` replaced by the four-house take.
+4. Tests: retire the three "no fraction" assertions; four cards in order with their anchors; the new kid lines in `tests/kid-lines.json` at grade 3 or under; the clip test's caption rule.
+5. Files: `index.html`, `art/math-hound/` (new street band and `house-frac.png`), `video/` (new home-iphone files and README), `style.css` if the four cards need it, `tests/home.test.js`, `tests/kid-lines.json`, `tests/video.test.js`; the cache rule if any CSS changes.
+6. Check: static and browser tests; Home under 600 KB; screenshots at 320, 390 and 1280; claims table attached.
+
+### Step 6. The Math Hound page (site)
+
+1. "What a child does" gains Fractions with the `#fractions` anchor, and (Q2) a Pull together sentence in Plus and Minus.
+2. The clip row: `home-ipad` replaced by the four-house take, and the two Fractions clips added (eight clips; the page must still meet 600 KB, so a clip may be dropped if not).
+3. The Open Graph image redrawn with the four-house street; the meta description names fractions.
+4. Files: `math-hound/index.html`, `art/og/math-hound-1200x630.png`, `video/`, `tests/home.test.js`, `tests/video.test.js`.
+5. Check: as Step 5, plus the Open Graph image at its size.
+
+### Step 7. Support and the record of the house color (site)
+
+1. Support's "How do I start over?" names four houses (once A3 holds). "What Math Hound needs" is unchanged.
+2. `tokens.css`: `--roof-frac`'s comment no longer says it is held back. `DESIGN.md` and `README.md` say the fourth house is on the pages.
+3. Files: `support/index.html`, `tokens.css` (comment only, so no cache move unless a rule changes), `DESIGN.md`, `README.md`, `tests/home.test.js`.
+4. Check: static and browser tests.
+
+### Step 8. Launch check again (site)
+
+1. Local links, axe at 320, 390 and 1280, layout to 312 percent, page weight, the video budget, the live publish.
+2. The owner's iPad Air 2 (Safari 15) plays each new clip; VoiceOver reads each new caption.
+3. Once 2.2.0 is on sale: `tools/build-on-sale.txt` moves to build 35 and `check-clip-staleness.sh` reports every clip current; the Q1 line comes off if A.
+4. Check: all pass, or each failure has an owner decision.
+
+### Step 9. Record (both repos, main session)
+
+1. Site `PROGRESS.md` and `README.md`; app `PROGRESS.md` for Steps 2 and 4 at merge (WORKFLOW).
+2. Check: every PR of the round and each open decision is listed.
+
+## Risks
+
+- Apple rejects 2.2.0 and the site already shows Fractions (F2). Q1's line A limits the harm; reverting Step 5 and 6 is the fallback.
+- Eight clips on the Math Hound page break the 600 KB budget. Posters are capped, so the check is on the count; drop the weakest clip if needed.
+- PR #332 may be far behind main; bringing it to build 35 may take a rebase of its own.
+
+---
+
+# Earlier: the launch revision (round 5)
+
 # Hearth & Wit launch revision (round 5)
 
 Status: waiting on the owner's approval, 2026-12-17.
