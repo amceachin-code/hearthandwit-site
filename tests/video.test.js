@@ -1,0 +1,70 @@
+/*
+ * The clips in video/ (launch plan, Step 4): every reference on a page points at a file that exists, each file is within
+ * the size budget, and the folder holds only H.264 MP4 clips with a poster and a README entry each (no WebM, by the
+ * owner's default). The reference check is a function so a fixture with a deliberately missing clip can prove it fails.
+ *
+ * Budgets: 4 MB a clip, 40 MB for the folder, and never 100 MB for any one file (GitHub's own limit).
+ */
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+
+const ROOT = path.join(__dirname, "..");
+const VIDEO = path.join(ROOT, "video");
+const PAGES = ["index.html", "math-hound/index.html", "support/index.html", "clickers/index.html", "404.html"];
+
+/** Every video src, source src and poster in a page's HTML (comments removed), as site-root paths. */
+function videoRefs(html) {
+  const refs = [];
+  for (const tag of html.replace(/<!--[\s\S]*?-->/g, "").match(/<(?:video|source)\b[^>]*>/g) || []) {
+    for (const m of tag.matchAll(/\b(?:src|poster)="([^"]+)"/g)) refs.push(m[1]);
+  }
+  return refs;
+}
+
+/** The references in `html` that do not exist as files under `root` (a leading slash means the site root). */
+function missingRefs(html, root) {
+  return videoRefs(html).filter((ref) => !fs.existsSync(path.join(root, ref.split("?")[0].replace(/^\//, ""))));
+}
+
+test("a page that points at a clip that is not there fails the reference check", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "video-fixture-"));
+  fs.mkdirSync(path.join(dir, "video"));
+  fs.writeFileSync(path.join(dir, "video/here.mp4"), "x");
+  fs.writeFileSync(path.join(dir, "video/here.jpg"), "x");
+  const good = '<video poster="/video/here.jpg"><source src="/video/here.mp4?v=1" type="video/mp4"></video>';
+  const bad = '<video poster="/video/here.jpg"><source src="/video/gone.mp4" type="video/mp4"></video>';
+  assert.deepStrictEqual(missingRefs(good, dir), []);
+  assert.deepStrictEqual(missingRefs(bad, dir), ["/video/gone.mp4"]);
+  assert.deepStrictEqual(videoRefs("<!-- <video src=\"/video/x.mp4\"> -->"), [], "a comment is not a reference");
+});
+
+test("every video reference on every page exists in video/", () => {
+  for (const page of PAGES) assert.deepStrictEqual(missingRefs(fs.readFileSync(path.join(ROOT, page), "utf8"), ROOT), [], page);
+});
+
+test("each clip is a small H.264 MP4 with a poster and a README entry, and nothing else is in video/", () => {
+  const files = fs.readdirSync(VIDEO).filter((f) => f !== "README.md").sort();
+  const readme = fs.readFileSync(path.join(VIDEO, "README.md"), "utf8");
+  const clips = files.filter((f) => f.endsWith(".mp4"));
+  assert.ok(clips.length >= 8, "expected the eight clips, found " + clips.length);
+  assert.deepStrictEqual(files.filter((f) => !/\.(mp4|jpg)$/.test(f)), [], "only mp4 and jpg belong in video/ (no WebM)");
+  let total = 0;
+  for (const f of files) {
+    const size = fs.statSync(path.join(VIDEO, f)).size;
+    total += size;
+    assert.ok(size < 100 * 1024 * 1024, f + " is over 100 MB");
+    if (f.endsWith(".mp4")) assert.ok(size < 4 * 1000 * 1000, f + " is over 4 MB");
+  }
+  assert.ok(total < 40 * 1000 * 1000, "video/ is over 40 MB");
+  for (const clip of clips) {
+    const slug = clip.replace(/\.mp4$/, "");
+    assert.ok(files.includes(slug + ".jpg"), slug + " has no poster");
+    assert.match(readme, new RegExp("^## " + slug + "$", "m"), slug + " has no README entry");
+    // An MP4 begins with a box whose type, at bytes 4 to 8, is "ftyp".
+    assert.equal(fs.readFileSync(path.join(VIDEO, clip)).slice(4, 8).toString(), "ftyp", slug + " is not an MP4");
+  }
+});
