@@ -14,8 +14,8 @@
 <!-- The design system (DESIGN.md) loads first, then this page's layout. Raise each ?v= when its file changes:
      GitHub Pages lets browsers keep a copy for ten minutes. -->
 <link rel="stylesheet" href="tokens.css?v=3">
-<link rel="stylesheet" href="components.css?v=6">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="components.css?v=7">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -80,6 +80,34 @@
       </a></li>
     </ul>
     <p class="theme__more"><a href="/math-hound/">More about Math Hound</a> &middot; <a href="https://timestables.hearthandwit.com/privacy/">Privacy</a> &middot; <a href="https://timestables.hearthandwit.com/accessibility/">Accessibility</a></p>
+  </section>
+
+  <!-- See it played: two real clips from the build on sale (2.1.0 build 30), each with the browser's own controls, a poster, no
+       autoplay and no script. The caption under each is its text description (video/README.md). Leo is named only where he is
+       shown on screen: the home clip, not the walk. -->
+  <section class="theme" aria-labelledby="see-title">
+    <h2 id="see-title">See it played</h2>
+    <ul class="features">
+      <li class="feature">
+        <div class="feature__media">
+        <figure class="clip clip--phone">
+          <div class="clip__stage"><video controls muted loop playsinline preload="metadata" width="636" height="1280" poster="/video/walk-iphone.jpg?v=1" src="/video/walk-iphone.mp4?v=1" aria-describedby="clip-walk"></video></div>
+          <figcaption id="clip-walk"><b>A walk down the street</b>On an iPhone, a dog in a blue bandana trots down a street of houses. Each right answer typed on the keypad moves him on: he tiptoes over a sleeping cat, hops a skateboard, then starts to climb a park bench.</figcaption>
+        </figure>
+        </div>
+        <div class="feature__words"><h3>Answer, and the dog moves on</h3><p>On a walk, each right answer takes him a step along the street, past the things in his way.</p></div>
+      </li>
+      <li class="feature">
+        <div class="feature__media">
+        <figure class="clip clip--phone">
+          <div class="clip__stage"><video controls muted loop playsinline preload="metadata" width="636" height="1280" poster="/video/home-iphone.jpg?v=1" src="/video/home-iphone.mp4?v=1" aria-describedby="clip-home"></video></div>
+          <figcaption id="clip-home"><b>The street at home</b>On an iPhone, the Math Hound home screen shows three houses on a street under a sign that says Pick a house to start. The Times tables house is picked and its menu opens, with a Walk with Leo button.</figcaption>
+        </figure>
+        </div>
+        <div class="feature__words"><h3>Pick a house</h3><p>Each house is one side of the game. A tap on one opens its menu.</p></div>
+      </li>
+    </ul>
+    <p class="note">Press play to start a clip, and pause to stop it. None starts on its own.</p>
   </section>
 
   <!-- For the grown-ups: what a grown-up sees and controls. Each line is in the claim table. -->

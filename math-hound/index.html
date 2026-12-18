@@ -22,8 +22,8 @@
 <!-- Paths start at the site root, as on the 404 page. The stylesheets and their ?v= tags match index.html; raise
      them together (tests/home.test.js holds that). -->
 <link rel="stylesheet" href="/tokens.css?v=3">
-<link rel="stylesheet" href="/components.css?v=6">
-<link rel="stylesheet" href="/style.css?v=16">
+<link rel="stylesheet" href="/components.css?v=7">
+<link rel="stylesheet" href="/style.css?v=17">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -68,6 +68,39 @@
         <p>Each walk takes Leo down one street, and Another street walks the next. Leo grows from Puppy to Top Dog, and new places open on the way, like Shell Beach and Snowy Hill. Along the path wait puzzles like Secret Squares and Leo's Dash, and Tug of war, where two children play on one screen.</p>
       </div>
     </div>
+  </section>
+
+  <!-- Six clips from the build on sale (2.1.0 build 30), each with the browser's own controls, a poster, no autoplay and no script.
+       The caption under each is its text description (video/README.md). Leo is named only in the clips that show him by name. -->
+  <section class="theme" aria-labelledby="play-title">
+    <h2 id="play-title">Watch the games played</h2>
+    <p class="lead">Short clips of the real game on an iPad. Press play to start one, and pause to stop it. None starts on its own.</p>
+    <ul class="clips">
+      <li><figure class="clip clip--tall">
+          <div class="clip__stage"><video controls muted loop playsinline preload="metadata" width="832" height="1082" poster="/video/walk-ipad.jpg?v=1" src="/video/walk-ipad.mp4?v=1" aria-describedby="c-walk"></video></div>
+          <figcaption id="c-walk"><b>Walk down the street</b>On an iPad, a dog in a blue bandana trots down a street of houses. Each time a times-table question is answered right on the keypad, he moves on: he tiptoes over a sleeping cat, then climbs an ice cream cart.</figcaption>
+        </figure></li>
+      <li><figure class="clip clip--tall">
+          <div class="clip__stage"><video controls muted loop playsinline preload="metadata" width="832" height="1082" poster="/video/home-ipad.jpg?v=1" src="/video/home-ipad.mp4?v=1" aria-describedby="c-home"></video></div>
+          <figcaption id="c-home"><b>The street at home</b>On an iPad, the Math Hound home screen shows three houses on a street under a sign that says Pick a house to start. The Times tables house is picked and its menu opens, with a Walk with Leo button.</figcaption>
+        </figure></li>
+      <li><figure class="clip clip--wide">
+          <div class="clip__stage"><video controls muted loop playsinline preload="metadata" width="1120" height="812" poster="/video/dash-ipad.jpg?v=1" src="/video/dash-ipad.mp4?v=1" aria-describedby="c-dash"></video></div>
+          <figcaption id="c-dash"><b>Leo's Dash</b>On an iPad in landscape, Leo's Dash shows a crossword of times-table facts. The player types the right number in each empty box, and Leo runs on after each one until he finds the ball.</figcaption>
+        </figure></li>
+      <li><figure class="clip clip--wide">
+          <div class="clip__stage"><video controls muted loop playsinline preload="metadata" width="1120" height="812" poster="/video/tug-ipad.jpg?v=1" src="/video/tug-ipad.mp4?v=1" aria-describedby="c-tug"></video></div>
+          <figcaption id="c-tug"><b>Tug of war</b>On an iPad in landscape, two players each answer times-table questions on their own keypad, and every right answer pulls the tug-of-war rope toward their side.</figcaption>
+        </figure></li>
+      <li><figure class="clip clip--tall">
+          <div class="clip__stage"><video controls muted loop playsinline preload="metadata" width="832" height="1082" poster="/video/balloons-ipad.jpg?v=1" src="/video/balloons-ipad.mp4?v=1" aria-describedby="c-balloons"></video></div>
+          <figcaption id="c-balloons"><b>Balloons</b>On an iPad, Plus and Minus Balloons shows a sum or difference over four balloons. The child taps the balloon with the right answer, and a new question comes up.</figcaption>
+        </figure></li>
+      <li><figure class="clip clip--tall">
+          <div class="clip__stage"><video controls muted loop playsinline preload="metadata" width="832" height="1082" poster="/video/map-ipad.jpg?v=1" src="/video/map-ipad.mp4?v=1" aria-describedby="c-map"></video></div>
+          <figcaption id="c-map"><b>Leo's map</b>On an iPad, Leo's map shows a winding road past the streets he has walked. Shell Beach is tapped, and its beach road opens with Sandy Cove marked as the next walk.</figcaption>
+        </figure></li>
+    </ul>
   </section>
 
   <section class="theme" aria-labelledby="grown-title">
