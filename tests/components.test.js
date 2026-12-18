@@ -137,3 +137,9 @@ test("each part added for the launch exists with the class names the pages will 
 test("the sign board's press sink is a token, so Less motion can take it to nothing", () => {
   assert.match(CSS, /a\.sign:active \{[^}]*translateY\(var\(--press-sink\)\)/);
 });
+
+test("the FAQ's column cannot outgrow a narrow screen at the largest text size (Step 7)", () => {
+  // Found by tests/browser/layout.test.js on the support page: at 312 percent text on a 320 px phone a default grid column
+  // grew to its longest word and the items spilled 19 px past the window.
+  assert.match(CSS, /\.faq \{[^}]*grid-template-columns: minmax\(0, 1fr\);/);
+});

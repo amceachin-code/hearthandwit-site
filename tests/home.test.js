@@ -154,7 +154,8 @@ test("Home and the Math Hound page say nothing of the clickers, and no nav has a
   for (const [name, html] of Object.entries(PAGES)) {
     assert.doesNotMatch(html, /#make"/, name + " still links to Home's Make section");
   }
-  assert.match(SUP, /href="\/clickers\/"/, "the support page still leads to the clickers page");
+  // Step 7 of the launch plan removed the support page's clickers block, so no page links to /clickers/ now (Step 9 keeps it unlinked).
+  assert.doesNotMatch(SUP, /href="\/clickers\/"/, "the support page still leads to the clickers page");
 });
 
 test("until the Etsy listings are up, every design's button is Coming soon and opens an email (steps 4.4, 5.3)", () => {
@@ -198,13 +199,24 @@ test("every page has the same footer, with id support, and its nav leads to the 
 
 test("the support page: one block per product, each linking its privacy page", () => {
   const blocks = [...SUP.matchAll(/<article id="([a-z-]+)" class="paper help__block/g)].map((m) => m[1]);
-  assert.deepStrictEqual(blocks, ["math-hound", "worksheets", "clickers"]);
+  // The clickers block went in Step 7 of the launch plan: the shop has no listings, and /clickers/ is no longer promoted.
+  assert.deepStrictEqual(blocks, ["math-hound", "worksheets"]);
   assert.match(SUP, /href="https:\/\/timestables\.hearthandwit\.com\/privacy\/"/);
   assert.match(SUP, /href="https:\/\/worksheets\.hearthandwit\.com\/privacy\/"/);
   // The Etsy privacy link went in Step 3 of the launch plan: /clickers/ is no longer promoted, and the support page
   // makes no claim it cannot link to. The shop's own words return with the shop.
   assert.doesNotMatch(SUP, /etsy\.com/);
-  assert.match(text(SUP), /Orders, payment, returns, and shipping will go through Etsy\. To ship a clicker, Etsy shares your name and address with us/);
+  assert.doesNotMatch(SUP.replace(/<!--[\s\S]*?-->/g, ""), /clicker|etsy/i);
+});
+
+test("the support page has the needs list, a native-details FAQ, and one exact support address (Step 7)", () => {
+  assert.match(SUP, /<h2 id="need-title">What Math Hound needs<\/h2>/);
+  assert.match(SUP, /href="https:\/\/apps\.apple\.com\/us\/app\/math-hound\/id6832071385"/);
+  const items = [...SUP.matchAll(/<details class="faq__item"><summary>([^<]+)<\/summary>/g)].map((m) => m[1]);
+  assert.ok(items.length >= 4, "the FAQ has " + items.length + " questions");
+  assert.doesNotMatch(SUP, /<details[^>]*\sopen\b/, "no answer starts open");
+  const mails = [...SUP.matchAll(/href="mailto:([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(mails.length >= 2 && mails.every((a) => a === "support@hearthandwit.com"), "mailto links: " + mails.join(", "));
 });
 
 test("on the support page, the footer's link to it is marked as the current page", () => {
