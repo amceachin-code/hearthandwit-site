@@ -112,6 +112,7 @@
 .house--plus { --house-roof: var(--roof-plus); }
 .house--times { --house-roof: var(--roof-times); }
 .house--div { --house-roof: var(--roof-div); }
+.house--frac { --house-roof: var(--roof-frac); }
 
 /* Walk with Leo: Leo beside the words when there is room, above them on a phone. */
 .walk { margin-top: var(--space-7); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); }
