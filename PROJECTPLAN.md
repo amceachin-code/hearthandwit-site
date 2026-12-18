@@ -1,6 +1,6 @@
 # Fractions on the site (round 6)
 
-Status: draft, 2026-12-17. Waits on the owner's approval and on Q1 to Q3 below. Nothing in it is built yet.
+Status: approved by the owner, 2026-12-17, with Q1 to Q3 answered (each took the recommended choice). Nothing in it is built yet.
 
 ## Goal
 
@@ -12,7 +12,10 @@ Math Hound 2.2.0 (build 35, from times-tables-games main at fcc4d8d3) adds a fou
 - **F2 Merge when ready,** even if 2.2.0 is not yet on sale. The tests that forbid "fraction" on the pages (launch plan decision 6) are retired by this round.
 - **F3 Words, pictures and clips.** New four-house street and Open Graph image, and new clips from build 35.
 
-## Questions for the owner
+## Questions for the owner (answered 2026-12-17)
+
+Answers: **Q1 A**, "New in version 2.2" until release day; **Q2** one sentence, no clip; **Q3** "Grades 3 and 4".
+
 
 - **Q1. What the site says while 2.1.0 is still on sale (follows from F2).** Until Apple approves 2.2.0 and the owner releases it, a family that buys the app gets three houses, not four.
   - A (recommended): the Fractions card and the Math Hound page carry one line, "New in version 2.2". A one-line PR removes it on release day.
