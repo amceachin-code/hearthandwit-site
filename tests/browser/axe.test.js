@@ -32,14 +32,14 @@ test("axe finds no violation on any page at 320, 390 and 1280 px, and the Tab or
       await page.evaluate(axeSource);
       const result = await page.evaluate(() => axe.run(document, { resultTypes: ["violations"] }));
       for (const v of result.violations) failures.push(`${url} at ${width}: ${v.id} (${v.impact}) on ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(", ")}`);
-      // Tab order: the skip link first, then the name, then the three nav links.
+      // Tab order: the skip link first, then the name, then the first three of the four nav links (Worksheets joined 2026-12-18).
       await page.evaluate(() => document.activeElement && document.activeElement.blur());
       const stops = [];
       for (let i = 0; i < 5; i++) {
         await page.keyboard.press("Tab");
         stops.push(await page.evaluate(() => { const a = document.activeElement; return a ? (a.textContent || "").trim().replace(/\s+/g, " ") : ""; }));
       }
-      if (stops[0] !== "Skip to the content" || !/^Hearth\s*&\s*Wit$/i.test(stops[1]) || stops.slice(2).join("|") !== "Home|Math Hound|Support") {
+      if (stops[0] !== "Skip to the content" || !/^Hearth\s*&\s*Wit$/i.test(stops[1]) || stops.slice(2).join("|") !== "Home|Math Hound|Worksheets") {
         failures.push(`${url} at ${width}: Tab order starts ${JSON.stringify(stops)}`);
       }
       const skipShown = await page.evaluate(() => { document.querySelector(".skip").focus(); const r = document.querySelector(".skip").getBoundingClientRect(); return r.top >= 0 && r.left >= 0; });

@@ -26,18 +26,25 @@
  */
 .top {
   position: relative; z-index: 5;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4);
   padding-block: var(--space-2);
   padding-inline: max(var(--space-4), calc((100% - var(--page-max)) / 2 + var(--space-4)));
   background: var(--paper); border-bottom: var(--hairline);
 }
 .brand { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; color: var(--ink); text-decoration: none; font-size: var(--step-1); }
 .brand img { flex: none; }
-.top nav { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+/* The nav fills the rest of the name's line, links at its right end. When it drops under the name (a phone, a big text
+ * size) and is narrower than 28rem, each link takes at least half the line, so the four sit two by two instead of three
+ * and one; at the largest text sizes a label is wider than half the line and the links stack one per row. The min-width is 0 on a wide nav ((28rem - 100%) * 999 is negative there), so a link keeps
+ * its own width. No query: the percentage is the nav's own width, and a rem threshold grows with the text size. */
+.top nav { flex: 1 1 auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-1); }
 /* The header scrolls away with the page. It used to stay pinned while it fit on one line, decided by a container query
  * in rem; with no queries a pinned header that wraps at a big text size would cover the page, so it is not pinned. */
 .top nav a {
-  display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--space-3);
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding-inline: var(--space-3);
+  /* At 312% text a 320 px phone is narrower than the word "Worksheets", so a link's word may break rather than scroll the page. */
+  overflow-wrap: anywhere;
+  box-sizing: border-box; min-width: min(calc(50% - var(--space-1)), max(0px, calc((28rem - 100%) * 999)));
   color: var(--ink); text-decoration: none; font-weight: 600; border-radius: var(--radius-pill);
 }
 .top nav a:hover { background: var(--band); }
@@ -101,9 +108,9 @@
 .mh-name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 .mh-name .name-icon { width: 1em; height: 1em; border-radius: 0.22em; }
 
-/* The three houses, as cards topped with each house's roof color (the street above already shows the houses
- * themselves): one column on a phone, three across when there is room. */
-.houses { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+/* The four houses, as cards topped with each house's roof color (the street above already shows the houses
+ * themselves): four across, two by two, or one column ("Rows that never leave one item alone", below). */
+.houses { list-style: none; margin: var(--space-5) 0 0; padding: 0; --col-gap: var(--space-5); gap: var(--col-gap); }
 /* The houses and the walk share one card: white, a hairline, round corners, a soft shadow. */
 .houses li, .walk { padding: var(--space-5); background: var(--card); border: var(--hairline); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
 .houses li { border-top: var(--space-2) solid var(--house-roof); }
@@ -120,8 +127,8 @@
 .walk > div { flex: 1 1 18rem; }
 .walk p { margin: 0; color: var(--ink-soft); }
 
-/* What a grown-up sees: four short facts, two across when there is room. */
-.facts { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-5) var(--space-7); }
+/* What a grown-up sees: a few short facts, three across or one column ("Rows that never leave one item alone", below). */
+.facts { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: flex; flex-wrap: wrap; --col-gap: var(--space-7); gap: var(--space-5) var(--col-gap); }
 .facts h3 { font-size: var(--step-1); margin-bottom: var(--space-2); }
 .facts p { color: var(--ink-soft); margin: 0; }
 
@@ -172,8 +179,9 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 .foot__inner > div { min-width: 0; }
 
 /* ---------- Home, launch revision (Step 5) ----------
- * The scene-band hero, the trust list, the three house cards and the grown-ups list. All intrinsic: auto-fit grids with a rem
- * minimum capped at 100%, so Larger Text and a narrow phone each get fewer columns without a query.
+ * The scene-band hero, the trust list, the four house cards and the grown-ups list. All intrinsic, so Larger Text and a narrow
+ * phone each get fewer columns without a query: the hero and the worksheet tile are auto-fit grids with a rem minimum capped
+ * at 100%, and the lists are flex rows that pick their column count ("Rows that never leave one item alone", below).
  */
 .hero2 { display: grid; gap: var(--space-6); align-items: center; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); padding-block: clamp(var(--space-5), 5vw, var(--space-7)); }
 .hero2__text > :last-child { margin-bottom: 0; }
@@ -184,15 +192,16 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 .hero2__try:hover { text-decoration-thickness: 2px; }
 .hero2__street { display: block; width: 100%; height: auto; border: var(--hairline); border-radius: var(--radius-shot); box-shadow: var(--shadow-shot); background: var(--sky-low); }
 .trusted { padding-block: var(--space-5); }
-.trusted__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3) var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.trusted__list { list-style: none; margin: 0; padding: 0; --col-gap: var(--space-6); gap: var(--space-3) var(--col-gap); }
 .trusted__list b { display: block; font-family: var(--font-head); letter-spacing: var(--tracking-head); }
-.picks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.picks { list-style: none; margin: 0; padding: 0; --col-gap: var(--space-4); gap: var(--col-gap); }
 .pick { display: flex; flex-direction: column; height: 100%; background: var(--card); border: var(--hairline); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); color: var(--ink); text-decoration: none; overflow: hidden; transition: transform var(--dur-quick) var(--ease-out); }
 .pick:hover { transform: translateY(var(--lift)); }
 .pick img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: var(--sky-low); }
-.pick__body { display: grid; gap: var(--space-2); padding: var(--space-4); }
+/* The body fills the card, and its link sits at the foot, so the four links line up across a row whatever the text length. */
+.pick__body { flex: 1; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); }
 .pick__body b { font: 700 var(--step-2)/1.15 var(--font-head); letter-spacing: var(--tracking-head); overflow-wrap: anywhere; }
-.pick__go { display: inline-flex; align-items: center; min-height: var(--target-min); color: var(--ember-deep); font-weight: 700; text-decoration: underline; }
+.pick__go { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; min-height: var(--target-min); color: var(--ember-deep); font-weight: 700; text-decoration: underline; }
 .pick:hover .pick__go { text-decoration-thickness: 2px; }
 /* One worksheet tile: a readable width, not the whole row. */
 #worksheets .theme__tiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 36rem)); }
@@ -200,9 +209,37 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
   .pick, .hero2__street { border: 2px solid CanvasText; box-shadow: none; }
 }
 
+/* ---------- Rows that never leave one item alone ----------
+ * An auto-fit grid fits as many columns as it can, so four items went 3 + 1 at some widths (the trust list, the house
+ * cards) and seven clips went 3 + 3 + 1. These lists choose their column count instead, from the list's own width, with
+ * no query: each item's flex-basis is a calc that is either tiny or huge depending on whether the list is wider than a
+ * threshold in rem. (W - 100%) * 999 is a large positive length when the list is narrower than W and negative when it is
+ * wider, and max() and min() pick a stage from that. A rem threshold grows with the text size, so iOS Larger Text gets the
+ * narrow stage, as the auto-fit grids did, and Safari 15 has calc, min() and max().
+ *
+ * Four items (and the seven clips): four across while the list is at least --four-up wide, else two across while it is at
+ * least --two-up, else one column. Never three and one. Each item gives up one column gap (--col-gap, set on each list),
+ * so four or two fit a line with a gap to spare. */
+.trusted__list, .picks, .houses, .clips { display: flex; flex-wrap: wrap; --four-up: 56rem; --two-up: 30rem; }
+.trusted__list > li, .picks > li, .houses > li, .clips > li {
+  box-sizing: border-box; min-width: 0; /* border-box: a house card's padding must count inside its share of the line */
+  flex: 1 1 max(
+    calc(25% - var(--col-gap)),
+    min(calc(50% - var(--col-gap)), calc((var(--four-up) - 100%) * 999)),
+    calc((var(--two-up) - 100%) * 999)
+  );
+}
+/* Three or five short facts: three across, else one column, so Home's three are never two and one. Five go three and two,
+ * and the two on the last line share its width. */
+.facts { --three-up: 40rem; }
+.facts > li { box-sizing: border-box; min-width: 0; flex: 1 1 max(calc(33.333% - var(--col-gap)), calc((var(--three-up) - 100%) * 999)); }
+/* Seven clips never divide evenly, so they do not grow: every clip in a line keeps the same width, and the last line is
+ * centered under the others (.clips sets justify-content) instead of left on its own at the start. */
+.clips > li { flex-grow: 0; }
+
 /* ---------- Clip rows (launch plan, Steps 5 and 6) ----------
- * The Math Hound page's six clips: a grid that fits as many as the room allows (each wants 18rem, capped at 100%), so a phone
- * or a big text size gets one column. Each clip keeps its own shape (components.css). */
-.clips { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; gap: var(--space-6) var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); align-items: start; }
+ * The Math Hound page's seven clips: four across, two across, or one column, with the last line centered ("Rows that never
+ * leave one item alone", above), so a phone or a big text size gets one column. Each clip keeps its own shape (components.css). */
+.clips { list-style: none; margin: var(--space-5) 0 0; padding: 0; justify-content: center; align-items: flex-start; --col-gap: var(--space-5); gap: var(--space-6) var(--col-gap); }
 .clips .clip { max-width: none; }
 .clips .clip--tall { max-width: 26rem; }
