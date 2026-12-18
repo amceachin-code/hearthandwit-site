@@ -2,6 +2,52 @@
 
 A dated log of the work, newest first.
 
+## 2026-12-17, Launch revision: the site for the app's public launch
+
+The owner asked for a revision of the whole site for the public launch: videos of game play, a look closer to the game's scenes, and a pull for parents and kids. Plan: `PROJECTPLAN.md` (the top part), decisions: `design/round-5/decisions.md`. Steps 0 to 9 are merged; the launch check (Step 11) is not.
+
+### Changes (site repository, `amceachin-code/hearthandwit-site`)
+
+| PR | Step | What |
+|---|---|---|
+| #17 | before the plan | Clickers off Home and the Math Hound page; the nav's Make link removed. |
+| #18 | 0, 1 plan | The plan, the round 5 designs, pinned `playwright-core` and `axe-core`, a smoke test. |
+| #19 | 2 | Scene-band tokens and parts; no layout queries; header no longer pinned. |
+| #20 | 3 | One nav and footer on all pages; skip link in `components.css`; the axe browser test. |
+| #21 | 5 | Home on the scene band, with the trust block, three house cards and the reading-level test. |
+| #22 | 6 | The Math Hound page on the scene band; Open Graph tags and image. |
+| #23 | 4 | Eight clips and posters in `video/`, and `tests/video.test.js`. |
+| #24 | 5, 6 | The clip rows on Home (2) and the Math Hound page (6). |
+| #25 | 7 | The Support page: needs list, FAQ, no clickers block; a FAQ overflow fixed in `components.css`. |
+| #26 | 8, 9 | The 404 page with Leo; `/clickers/` noindex and unlinked. |
+| times-tables-games #389 | 1 | The clip pipeline (`tools/record-site-clips.sh` and friends). Open, not merged. |
+
+### Decisions (owner, 2026-12-17)
+
+- D1 Direction D, "Street with a play reel". D2 the scene-band frame rule (`DESIGN.md`). D3 no web-play button or link on Home and the Math Hound page; the App Store badge is the one store action. D4 "Ages 5 to 10", with "Ages 5 to 7" on the Plus and Minus card.
+- Build 30 (commit f6a4d49, three houses) is the build on sale; the owner confirmed it. No Fractions on the site yet.
+- The owner approved the reading ceiling (grade 3), the vendored `tests/vendor/axe.min.js`, the walk-ipad retake (cat tiptoe) and the walk-iphone take with the cat.
+- Differences from the plan, each in its PR: the action class is `.play` not `.lead`; the clip component takes its shape from each clip's own width and height; the clicker tokens `--ck-deep`, `--on-ck`, `--print-ground` stay because `/clickers/` still uses them.
+
+### Files touched
+
+`tokens.css`, `components.css`, `style.css`, `DESIGN.md`, all five HTML pages, `video/` (new), `art/math-hound/street-three-houses.png`, `art/og/math-hound-1200x630.png`, `tests/` (components, tokens, home, video, reading-level, kid-lines.json, browser/axe, layout, 404, helpers, vendor/axe), `package.json`, `README.md`, `PROGRESS.md`.
+
+### Checks
+
+108 static tests and 4 browser tests pass. axe finds no violation on any page at 320, 390 and 1280 px. No page scrolls sideways at 320 or 390 px up to 312 percent text. All links answer 200 (Etsy's 403 to curl is expected, and no page links Etsy now).
+
+### Next steps and open items
+
+1. **Launch check (Step 11):** an Opus pass over the whole site; the iPad Air 2 (Safari 15) screenshot gate and each clip playing from its MP4 there; VoiceOver on an iPad; the child walk-through; the learning-design-reviewer on the copy. None is done.
+2. Merge times-tables-games PR #389 (the clip pipeline), or decide otherwise. It holds the driver and the clip table; the clips are git-ignored there.
+3. Confirm in App Store Connect: the "no ads" line, the "iOS or iPadOS 26 or later" requirement on the Support page, and the store's age band (the owner's separate concern).
+4. Whether "Play on the website" stays on the Support page (D3 covered only Home and the Math Hound page).
+5. **Fractions:** when a store build with Fractions is live, add the fourth house, its card and picture, the `--roof-frac` house, and new clips, and redo the three-house crop and the Open Graph image. Until then a test forbids "fraction" on the pages.
+6. Home has no `og:image` (the plan named only the Math Hound page).
+7. Remove the old worktrees `358-fractions-home` and `launch-plan` once nothing is wanted from them.
+8. The clickers shop is not open; `/clickers/` waits for the Etsy listings (decisions D5 and D6).
+
 ## 2026-12-07, Redesign step 6.3: the App Store support URL
 
 Math Hound's App Store Connect listing gives `https://hearthandwit.com` as its support and marketing URL and `https://timestables.hearthandwit.com/privacy/` as its privacy policy URL (times-tables-games, `ios/README.md`). Checked live with curl:
