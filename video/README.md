@@ -101,12 +101,12 @@ poster JPG, and was recorded from a Debug build of the commit named in its entry
 - Seed: `tools/seed-leo.json` (dog Leo, first coat, blonde)
 - Build: Math Hound 2.1.0 build 30, commit `f6a4d49` (Debug, Simulator)
 - Configuration: iPhone-17-Pro, iOS-27-3, status bar 196 px cropped, portrait
-- Duration: 11.0 s, cut from 41.2 s to 52.2 s of the raw take
-- Size: 232499 bytes (budget 4,000,000), 636x1280
+- Duration: 12.0 s, cut from 15.8 s to 27.8 s of the raw take
+- Size: 297081 bytes (budget 4,000,000), 636x1280
 - Houses on the first screen: Plus and Minus, Times tables, Division
 - Dog's name: Leo; shown on screen in this clip: no (name the dog in the caption only if yes)
-- On screen: Times tables walk on Encino Circle, iPhone: 10 x 6, 10 x 1 and 5 x 8 answered one after another as the dog climbs a hedge in three moves and drops down the far side. The sign shows the question, the keypad answers it.
-- Text description: On an iPhone, a dog in a blue bandana trots down a street of houses. Each right answer typed on the keypad moves him on: he climbs a tall hedge in three moves and hops down the far side.
+- On screen: Times tables walk on Encino Circle, iPhone: 5 x 6 answered (the dog tiptoes over a sleeping cat), then 2 x 2 (he hops a skateboard) and 2 x 10 (he starts to climb a park bench). The sign shows the question, the keypad answers it.
+- Text description: On an iPhone, a dog in a blue bandana trots down a street of houses. Each right answer typed on the keypad moves him on: he tiptoes over a sleeping cat, hops a skateboard, then starts to climb a park bench.
 - Recorded: 2026-12-17
 
 ## home-iphone
