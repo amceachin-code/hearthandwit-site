@@ -437,3 +437,12 @@ test("Support offers no web play either: the web app is linked only for its priv
   const web = [...html.matchAll(/href="(https:\/\/timestables\.hearthandwit\.com[^"]*)"/g)].map((m) => m[1]);
   assert.deepStrictEqual([...new Set(web)].sort(), ["https://timestables.hearthandwit.com/accessibility/", "https://timestables.hearthandwit.com/privacy/"]);
 });
+
+test("the Math Hound page offers the ten-minute web preview beside the store badge, and no other page or frame links it (owner, 2026-12-18)", () => {
+  assert.match(MH, /<a class="hero2__try" href="https:\/\/try\.hearthandwit\.com\/">Try it for ten minutes<\/a>/);
+  for (const [name, html] of Object.entries(PAGES)) {
+    if (name !== "math-hound/index.html") assert.doesNotMatch(html, /try\.hearthandwit\.com/, name + " links the preview");
+  }
+  const frame = (html) => ((html.match(/<header class="top">[\s\S]*?<\/header>/) || [""])[0]) + ((html.match(/<footer id="support"[\s\S]*?<\/footer>/) || [""])[0]);
+  assert.doesNotMatch(frame(MH), /try\.hearthandwit\.com/, "the frame links the preview");
+});

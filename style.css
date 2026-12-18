@@ -179,6 +179,9 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 .hero2__text > :last-child { margin-bottom: 0; }
 .hero2 .lead { color: var(--ink); }
 .hero2__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+/* A plain text link beside the store badge: the badge is the main action, this one is the free look. */
+.hero2__try { display: inline-flex; align-items: center; min-height: var(--target-min); color: var(--ember-deep); font-weight: 700; text-decoration: underline; }
+.hero2__try:hover { text-decoration-thickness: 2px; }
 .hero2__street { display: block; width: 100%; height: auto; border: var(--hairline); border-radius: var(--radius-shot); box-shadow: var(--shadow-shot); background: var(--sky-low); }
 .trusted { padding-block: var(--space-5); }
 .trusted__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3) var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
