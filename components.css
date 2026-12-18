@@ -259,9 +259,10 @@ a.sign:focus-visible { box-shadow: 0 var(--mh-lip-size) 0 var(--ink), var(--focu
  * A list of questions, each a native disclosure (details and summary): no script, and the browser announces open and
  * closed. The summary is a full-height target with a plus that turns to a minus when open, drawn with the text itself.
  */
-.faq { display: grid; gap: var(--space-3); }
+/* minmax(0, 1fr): a grid's default column grows to its longest word, which at the largest text size is wider than a phone. */
+.faq { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
 .faq__item { background: var(--card); border: var(--hairline); border-radius: var(--radius-md); }
-.faq__item summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--target-min); padding: var(--space-2) var(--space-4); font-weight: 600; cursor: pointer; list-style: none; }
+.faq__item summary { overflow-wrap: anywhere; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--target-min); padding: var(--space-2) var(--space-4); font-weight: 600; cursor: pointer; list-style: none; }
 .faq__item summary::-webkit-details-marker { display: none; }
 .faq__item summary::after { content: "+"; flex: none; font-size: var(--step-1); color: var(--ember-deep); }
 .faq__item[open] summary::after { content: "\2212"; }
