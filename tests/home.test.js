@@ -287,7 +287,7 @@ test("the footer has support, the store link, both privacy pages and the company
   assert.match(foot, /href="https:\/\/apps\.apple\.com\/us\/app\/math-hound\/id6832071385">Math Hound on the App Store</);
   assert.match(foot, /href="https:\/\/timestables\.hearthandwit\.com\/privacy\/"/);
   assert.match(foot, /href="https:\/\/worksheets\.hearthandwit\.com\/privacy\/"/);
-  assert.match(foot, /Made by a small studio, with no ads and nothing to chase\./);
+  assert.match(foot, /Made by a small studio, with no ads, no AI chat, and nothing to chase\./);
   // The frame (header and footer) links the web app only through its policy pages. Home and /math-hound/ lose their
   // own web-play buttons in Steps 5 and 6.
   const frame = (html) => ((html.match(/<header class="top">[\s\S]*?<\/header>/) || [""])[0]) + ((html.match(/<footer id="support"[\s\S]*?<\/footer>/) || [""])[0]);
@@ -346,11 +346,11 @@ test("Home has four house cards, with the ages, tables and grades the app states
   assert.match(HOME, /<span>New in version 2\.2\.<\/span>/);
 });
 
-test("the trust block sits directly under the hero and makes only the three claims the privacy page backs (Step 5)", () => {
+test("the trust block sits directly under the hero and makes only the four claims the privacy page and the build back (Step 5, no AI added 2026-12-18)", () => {
   const hero = HOME.indexOf('aria-labelledby="hero-title"'), trust = HOME.indexOf('class="theme trusted"'), houses = HOME.indexOf('class="picks"');
   assert.ok(hero < trust && trust < houses, "the trust block is not between the hero and the houses");
   const block = HOME.slice(trust, houses);
-  for (const claim of ["No account.", "No ads or tracking.", "Progress stays on the device."]) assert.ok(block.includes(claim), claim);
+  for (const claim of ["No account.", "No ads or tracking.", "Progress stays on the device.", "No AI, no chatbots."]) assert.ok(block.includes(claim), claim);
 });
 
 // ---------- Launch plan, Step 6: the Math Hound page ----------
@@ -449,4 +449,15 @@ test("Home and the Math Hound page offer the ten-minute web preview beside the s
       assert.doesNotMatch(html, /try\.hearthandwit\.com/, name + " links the preview");
     }
   }
+});
+
+test("the no-AI wording is on Home, the Math Hound page, Support and every footer, and claims only what is true (owner, 2026-12-18)", () => {
+  assert.match(HOME, /<li><b>No AI, no chatbots\.<\/b> Your child never talks to a computer helper\.<\/li>/);
+  assert.match(MH, /Think flashcards, but more fun: a dog, a street, and four houses of facts to practice\./);
+  assert.match(MH, /<h3>No AI, no chatbots<\/h3>/);
+  assert.match(SUP, /<summary>Does Math Hound use AI\?<\/summary>/);
+  for (const [name, html] of Object.entries(PAGES)) assert.match(html, /no ads, no AI chat, and nothing to chase\./, name + " footer");
+  // The owner has not said how the pictures and words were made, so no page may say they are "AI-made" or "human-made".
+  // The claim is about what a child meets in the app: no chatbot and no computer helper.
+  for (const [name, html] of Object.entries(PAGES)) assert.doesNotMatch(html.replace(/<!--[\s\S]*?-->/g, ""), /AI-made|made without AI|human-made|no algorithm/i, name);
 });
