@@ -267,11 +267,11 @@ test("no page or stylesheet sets an inline style, and nothing loads from another
 
 // ---------- Launch plan, Step 3: the shared frame ----------
 
-test("every page has the same nav: Home, Math Hound, Support, with the current page marked (Step 3)", () => {
+test("every page has the same nav: Home, Math Hound, Worksheets (the worksheet generator, owner 2026-12-18), Support, with the current page marked (Step 3)", () => {
   const nav = (html) => (html.match(/<nav aria-label="Sections">[\s\S]*?<\/nav>/) || [""])[0];
   const links = (html) => [...nav(html).matchAll(/<a href="([^"]+)"( aria-current="page")?>([^<]+)<\/a>/g)].map((m) => [m[1], m[3]]);
   for (const [name, html] of Object.entries(PAGES)) {
-    assert.deepStrictEqual(links(html), [["/", "Home"], ["/math-hound/", "Math Hound"], ["/support/", "Support"]], name);
+    assert.deepStrictEqual(links(html), [["/", "Home"], ["/math-hound/", "Math Hound"], ["https://worksheets.hearthandwit.com/", "Worksheets"], ["/support/", "Support"]], name);
     assert.doesNotMatch(nav(html), /Make|Clickers|Learn|Play/i, name + "'s nav names something the launch dropped");
   }
   const current = { "index.html": "Home", "math-hound/index.html": "Math Hound", "support/index.html": "Support" };
