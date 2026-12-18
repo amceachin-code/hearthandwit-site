@@ -419,3 +419,10 @@ test("Clear progress is named as the app's button says, and the houses are count
   assert.match(text(SUP), /in all three houses at once: Plus and Minus, Times tables and Division\./);
   assert.doesNotMatch(text(SUP), /both sides/);
 });
+
+test("Support offers no web play either: the web app is linked only for its privacy and accessibility pages (D3, extended by the owner)", () => {
+  const html = SUP.replace(/<!--[\s\S]*?-->/g, "");
+  assert.doesNotMatch(html, /Play on the website/i);
+  const web = [...html.matchAll(/href="(https:\/\/timestables\.hearthandwit\.com[^"]*)"/g)].map((m) => m[1]);
+  assert.deepStrictEqual([...new Set(web)].sort(), ["https://timestables.hearthandwit.com/accessibility/", "https://timestables.hearthandwit.com/privacy/"]);
+});
