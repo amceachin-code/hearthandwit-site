@@ -105,3 +105,40 @@ test("the dog is named in a caption only where the recording shows him by name",
     }
   }
 });
+
+// ---------- Launch check (Step 11): posters sized for how big they show ----------
+
+/**
+ * The pixel width and height of a baseline or progressive JPEG, read from its first start-of-frame marker
+ * (no image library: the site has no build step and the tests pull in nothing). Returns null if no frame marker is found.
+ */
+function jpegSize(buf) {
+  let i = 2; // skip the SOI marker (FF D8)
+  while (i + 9 < buf.length) {
+    if (buf[i] !== 0xff) { i++; continue; }
+    const marker = buf[i + 1];
+    // SOF0 to SOF15 carry the frame size, except C4 (Huffman tables), C8 (reserved) and CC (arithmetic coding).
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) };
+    i += 2 + buf.readUInt16BE(i + 2);
+  }
+  return null;
+}
+
+test("jpegSize reads a real poster and finds nothing in a file that is not a JPEG", () => {
+  assert.deepStrictEqual(jpegSize(fs.readFileSync(path.join(VIDEO, "map-ipad.jpg"))), { width: 764, height: 994 });
+  assert.strictEqual(jpegSize(Buffer.from("not a jpeg at all, just some words")), null);
+});
+
+test("every poster is at most 764 px wide and has its clip's shape (the Math Hound page's 600 KB budget)", () => {
+  // Every browser fetches every poster when the page opens, so a full-size poster costs page weight for nothing.
+  // A clip shows at most about 382 CSS px wide, and 764 px covers that on a 2x screen.
+  for (const html of [read("index.html"), read("math-hound/index.html")]) {
+    for (const tag of html.match(/<video\b[^>]*>/g)) {
+      const poster = tag.match(/poster="\/([^"?]+)/)[1];
+      const { width, height } = jpegSize(fs.readFileSync(path.join(ROOT, poster)));
+      assert.ok(width <= 764, `${poster} is ${width} px wide`);
+      const ratio = Number(tag.match(/width="(\d+)"/)[1]) / Number(tag.match(/height="(\d+)"/)[1]);
+      assert.ok(Math.abs(width / height - ratio) / ratio < 0.01, `${poster} is not the shape of its clip`);
+    }
+  }
+});
