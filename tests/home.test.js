@@ -114,16 +114,19 @@ test("the Math Hound page: the home tile links to it (step 4.2)", () => {
   }
 });
 
-test("Home and the Math Hound page link no clickers, and no page names Fractions until a store build has it (launch plan, Step 0)", () => {
+test("Home and the Math Hound page link no clickers; Home names Fractions and the other pages wait for their step (launch plan Step 0, round 6 Step 5)", () => {
   // PR #17 took the clickers off both pages; this holds it. /clickers/ itself stays, linked from the support page.
   for (const [name, html] of [["index.html", HOME], ["math-hound/index.html", MH]]) {
     assert.doesNotMatch(html, /href="[^"]*\/clickers\/|href="#make"|href="\/#make"/, name + " links the clickers or #make");
   }
-  // The build on sale (2.1.0, build 30, commit f6a4d49) has three houses. The word comes back, with the art, when a
-  // store build has Fractions (decision 6 of the launch plan, Steps 5 and 6).
+  // Round 6 (owner, F2): Fractions goes on the site as soon as it is ready, before 2.2 is on sale, with "New in version 2.2."
+  // on the card. Home names it from Step 5. The other pages name it in their own steps (Math Hound, Step 6; Support,
+  // Step 7), so until then they must not, or a page would say three houses in one place and four in another.
+  assert.match(HOME.replace(/<!--[\s\S]*?-->/g, ""), /fraction/i, "Home does not name Fractions");
   for (const [name, html] of Object.entries(PAGES)) {
+    if (name === "index.html") continue;
     // Comments are left out: the notes that explain a missing picture may name the word.
-    assert.doesNotMatch(html.replace(/<!--[\s\S]*?-->/g, ""), /fraction/i, name + " names Fractions, which the build on sale does not have");
+    assert.doesNotMatch(html.replace(/<!--[\s\S]*?-->/g, ""), /fraction/i, name + " names Fractions before its step");
   }
 });
 
@@ -331,13 +334,16 @@ test("Home links the web app only for its privacy and accessibility pages (Step 
   for (const m of HOME.matchAll(/href="https:\/\/timestables\.hearthandwit\.com([^"]*)"/g)) assert.match(m[1], /^\/(?:privacy|accessibility)\/$/, "links the web app at " + m[1]);
 });
 
-test("Home has three house cards, with the ages and tables the app states, and no Fractions (Step 5, D4)", () => {
+test("Home has four house cards, with the ages, tables and grades the app states (round 6, Step 5)", () => {
   const cards = [...HOME.matchAll(/<a class="pick" href="([^"]+)">[\s\S]*?<b>([^<]+)<\/b><span>([^<]+)<\/span>/g)].map((m) => [m[1], m[2], m[3]]);
-  assert.deepStrictEqual(cards.map((c) => c[1]), ["Plus and Minus", "Times tables", "Division"]);
+  assert.deepStrictEqual(cards.map((c) => c[1]), ["Plus and Minus", "Times tables", "Division", "Fractions"]);
+  assert.deepStrictEqual(cards.map((c) => c[0]), ["/math-hound/#plus", "/math-hound/#times", "/math-hound/#division", "/math-hound/#fractions"]);
   assert.match(cards[0][2], /Ages 5 to 7/);
   assert.match(cards[1][2], /Tables 1 to 12/);
+  assert.match(cards[3][2], /Grades 3 and 4/, "the Fractions card's age line (Q3)");
   assert.match(text(HOME), /Ages 5 to 10/);
-  assert.doesNotMatch(HOME.replace(/<!--[\s\S]*?-->/g, ""), /fraction/i);
+  // The Q1 line stays until 2.2 is on sale, and release day's one-line PR removes it with this assertion.
+  assert.match(HOME, /<span>New in version 2\.2\.<\/span>/);
 });
 
 test("the trust block sits directly under the hero and makes only the three claims the privacy page backs (Step 5)", () => {
@@ -356,7 +362,12 @@ test("the Math Hound page has no web-play link and links the web app only for pr
 
 test("the three houses each have the anchor Home links to, and Fractions and clickers are absent (Step 6)", () => {
   for (const id of ["plus", "times", "division"]) assert.match(MH, new RegExp(`<li id="${id}" class="house--`), id);
-  for (const m of HOME.matchAll(/href="\/math-hound\/#([^"]+)"/g)) assert.match(MH, new RegExp(`\\bid="${m[1]}"`), "Home links #" + m[1] + " but the Math Hound page has no such id");
+  // Home's Fractions card links #fractions, which round 6 Step 6 adds to the Math Hound page. Until then it lands at the
+  // top of that page, so this one id is let through (Step 6 deletes the exception with the assertion below).
+  for (const m of HOME.matchAll(/href="\/math-hound\/#([^"]+)"/g)) {
+    if (m[1] === "fractions") continue;
+    assert.match(MH, new RegExp(`\\bid="${m[1]}"`), "Home links #" + m[1] + " but the Math Hound page has no such id");
+  }
   assert.doesNotMatch(MH.replace(/<!--[\s\S]*?-->/g, ""), /fraction|clicker/i);
 });
 

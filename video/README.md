@@ -114,12 +114,12 @@ poster JPG, and was recorded from a Debug build of the commit named in its entry
 - Files: `home-iphone.mp4`, `home-iphone.jpg` (poster)
 - Route: `pick` (word for a scripted drive in the XCUITest driver)
 - Seed: `tools/seed-leo.json` (dog Leo, first coat, blonde)
-- Build: Math Hound 2.1.0 build 30, commit `f6a4d49` (Debug, Simulator)
+- Build: Math Hound 2.2.0 build 35, commit `fcc4d8d3` (Debug, Simulator)
 - Configuration: iPhone-17-Pro, iOS-27-3, status bar 196 px cropped, portrait
-- Duration: 9.0 s, cut from 39.5 s to 48.5 s of the raw take
-- Size: 126912 bytes (budget 4,000,000), 636x1280
-- Houses on the first screen: Plus and Minus, Times tables, Division
+- Duration: 9.0 s, cut from 36.5 s to 45.5 s of the raw take
+- Size: 130935 bytes (budget 4,000,000), 636x1280
+- Houses on the first screen: Plus and Minus, Times tables, Division, Fractions
 - Dog's name: Leo; shown on screen in this clip: yes (name the dog in the caption only if yes)
-- On screen: Leo home on iPhone: three houses (Plus and Minus, Times tables, Division) under the 'Pick a house to start.' sign, the dog on the street, Diploma, Chart and Grown-ups buttons. Then the Times tables house is picked and its menu opens: Walk with Leo, Practice, Play a game, and Your tables 2, 5, 10.
-- Text description: On an iPhone, the Math Hound home screen shows three houses on a street under a sign that says Pick a house to start. The Times tables house is picked and its menu opens, with a Walk with Leo button.
+- On screen: Leo home on iPhone with four houses (Plus and Minus, Ages 5 to 7; Times tables, 1 to 12; Division, the other way; Fractions, equal parts) under the 'Pick a house to start.' sign, the dog on the street, Diploma, Chart and Grown-ups buttons. Then the Times tables house is picked and its menu opens: Walk with Leo, Practice, Play a game, and Your tables 2, 5, 10.
+- Text description: On an iPhone, the Math Hound home screen shows four houses on a street under a sign that says Pick a house to start. The Times tables house is picked and its menu opens, with a Walk with Leo button.
 - Recorded: 2026-12-17
