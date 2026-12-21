@@ -120,6 +120,7 @@
 .house--times { --house-roof: var(--roof-times); }
 .house--div { --house-roof: var(--roof-div); }
 .house--frac { --house-roof: var(--roof-frac); }
+.house--dec { --house-roof: var(--roof-dec); }
 
 /* Walk with Leo: Leo beside the words when there is room, above them on a phone. */
 .walk { margin-top: var(--space-7); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); }
@@ -226,6 +227,17 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
   flex: 1 1 max(
     calc(25% - var(--col-gap)),
     min(calc(50% - var(--col-gap)), calc((var(--four-up) - 100%) * 999)),
+    calc((var(--two-up) - 100%) * 999)
+  );
+}
+/* Five house cards (Issue 412: Decimals joined the four): three across while the list is at least --three-up wide, else two
+ * across while it is at least --two-up, else one column, and a short last line sits in the middle at the same card width
+ * (it does not grow), as the clips do. The same rem-threshold trick as above, so Larger Text still gets the narrow stage. */
+.picks, .houses { --three-up: 44rem; justify-content: center; }
+.picks > li, .houses > li {
+  flex: 0 1 max(
+    calc(33.333% - var(--col-gap)),
+    min(calc(50% - var(--col-gap)), calc((var(--three-up) - 100%) * 999)),
     calc((var(--two-up) - 100%) * 999)
   );
 }
