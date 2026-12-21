@@ -2,6 +2,42 @@
 
 A dated log of the work, newest first.
 
+## 2026-12-21, Home for the studio, and a street of houses for Math Hound
+
+The owner, after trying the rotating street on their iPhone ("it really struggles on a phone"), asked for a home page about "a small mindful app studio less just about the math hound game", and picked the test Math Hound page to take forward. Decisions and the picked design: `design/round-7/`. All of it is live.
+
+| PR | What |
+|---|---|
+| #44 | Home is a kitchen table, "Places at the table": Math Hound, the printable worksheets, and an empty place for what's next. New `home.css` and `art/home/wood.svg`. |
+| #45 | The Math Hound page is the app's street: four houses, doors shut, one sign of words each, then the park gate, the clips and the grown-ups' notes. New `math-hound.css` and street drawings. "New in version 2.2." is gone, since 2.2.0 went on sale on 2026-12-20. |
+| #46 | Three lines on Home: "You buy it once.", "Try it for ten minutes", and that nothing typed in the worksheet maker is sent anywhere. |
+
+- **Owner decisions:** only the two live things on Home, and no Cornice ("It's too different"); "Places" from the kitchen table options; no opening doors, and one short set of words a house; five wording changes and a shorter Walk with Leo board on the Math Hound page; the three Home lines.
+- **The rotating street is parked**, not dropped: "a spec that's being developed, but still needs work before it's a live feature". It is on the local branch `street-5c-full` (`design/open-house/SPEC.md`: why it is parked, and what it must do before it goes live). That branch is not on GitHub.
+- **Checked:** 157 static and 20 browser tests pass. The live pages load without errors at phone and laptop widths, all seven clips play, and `tools/check-links.sh` finds no broken link. In a slowed-down Chromium the new Math Hound page scrolls like the old one. The owner tried the shut-door version on an iPhone: "it works on a phone".
+- **Found on the way:** WebKit screenshots from Playwright flatten all 3D, so never judge 3D from them. In Playwright's WebKit a link straight to a house sometimes opens at the top of the page (4 of 40 tries, and 7 of 40 on the old page). The site's gliding scroll causes it; nobody has seen it on a real iPhone.
+- **Not checked:** a real iPad on iPadOS 15 (it was simulated), and VoiceOver on the two new pages.
+
+### Files touched
+
+`index.html`, `home.css`, `math-hound/index.html`, `math-hound.css`, `tokens.css`, `style.css`, `art/home/`, `art/math-hound/`, `apps/math-hound-icon-144.png`, five posters in `video/`, `tests/` (home, math-hound, tokens, video, reading-level, kid-lines.json, browser), `design/round-7/`, `DESIGN.md`, `README.md`, `PROJECTPLAN.md`; `support/`, `clickers/` and `404.html` only for their `?v=` numbers.
+
+### Next steps
+
+- **Decimals (PR #43, open):** do not merge it as it is; it was built for the old pages. Rework it before Math Hound 2.3 goes on sale: "decimals" in Home's Math Hound line, a fifth house with its own picture and measurements, and a layout for five (a fifth house would stand alone on a second row). The page is 541 KB of its 580 KB limit.
+- **times-tables-games:** `tools/build-on-sale.txt` still names 2.1.0 build 30. Move it to 2.2.0 build 35 and run `tools/check-clip-staleness.sh`.
+- **Optional:** a sharing picture for Home, and whether to keep the two iPhone clips that no page plays.
+
+## 2026-12-18 to 2026-12-20, Worksheets tab, the ten-minute try, and no AI
+
+| PR | What |
+|---|---|
+| #38 | A Worksheets tab in the nav on every page. |
+| #39 | "Try it for ten minutes" on Home and the Math Hound page, to try.hearthandwit.com. |
+| #40 | The site says plainly that Math Hound has no AI or chatbots. |
+| #41 | The quick fixes from a design review: the Fractions line and the grid gaps. |
+| #42 | The Math Hound pictures retaken with the fifth house, Decimals. |
+
 ## 2026-12-18, Round 6: Fractions on the site
 
 The owner asked for the Fractions update ("words, pictures and clips", merged as soon as ready, before 2.2.0 is on sale). Plan: `PROJECTPLAN.md` (top part). Facts and claims: `design/round-6/claims.md`, checked against build 35 (Math Hound 2.2.0, commit fcc4d8d3, in App Review since 2026-12-17). Steps 1 to 8 are merged; Step 9 is this record.
