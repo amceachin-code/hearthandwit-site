@@ -56,7 +56,7 @@ The owner chose Direction D, "Street with a play reel", with the scene-band fram
 
 - "A small app studio with room at the table", beside a drawing of the whole table with three places laid.
 - "What mindful means here", on a cloth across the table: the promises, word for word as the latest "The promises" section of `PROJECTPLAN.md`.
-- Two places, as equals. **Math Hound**: the App Store badge and a link to `/math-hound/`. **Printable worksheets**: a link to the worksheet maker.
+- Two places, as equals. **Math Hound**: the App Store badge, a link to `/math-hound/` and "Try it for ten minutes". **Printable worksheets**: a link to the worksheet maker.
 - "A place for what's next": an empty place, with no link and nothing named.
 - The shared footer.
 

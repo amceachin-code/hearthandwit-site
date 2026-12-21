@@ -112,6 +112,8 @@
  * On one line the corner is still the full pill. */
 .acts .press { box-sizing: border-box; padding: var(--space-2) 14px; text-align: center; border-radius: min(var(--radius-pill), 28px); }
 .acts .badge img { max-width: 100%; }
+/* The free look at Math Hound, a plain link after the two buttons: ink on the mat, which ember would not clear at 7 to 1. */
+.acts .hero2__try { color: var(--ink); }
 
 /* Without color and shadow a mat and the cloth would vanish, so each keeps an edge. */
 @media (forced-colors: active) { .place, .runner { border: 2px solid CanvasText; } }
