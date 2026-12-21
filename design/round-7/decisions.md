@@ -1,4 +1,4 @@
-# Round 7: Home becomes the studio's page
+# Round 7: Home becomes the studio's page, and Math Hound's page becomes its street
 
 The owner's decisions, 2026-12-21. The picked design is in `places/` as it was shown, except that its links now start at the site's root and its fonts are the site's own (it had loaded Google Fonts), so it opens at `/design/round-7/places/`; the live page is `index.html` with `home.css`.
 
@@ -26,3 +26,10 @@ Building them turned up a second fault: the design's division sheet set each pro
 - The four house cards, the two clips, the trust list and the grown-ups list. `/math-hound/` says all of it, with one difference: its clips are the iPad recordings. The two iPhone clips (`video/walk-iphone.mp4`, `video/home-iphone.mp4`) now play on no page.
 - The "Try it for ten minutes" link. It is still on `/math-hound/`.
 - Direct links to the worksheet maker's division and color-by-number pages, and to Math Hound's accessibility page. The maker links its own pages, and `/math-hound/` and `/support/` link the accessibility page.
+
+## The Math Hound page
+
+- **The street with open houses is the Math Hound page.** The owner tried an example of it on their phone, 2026-12-21: "the test math hound site is better. We can use that for math hound." It came over as it was. DESIGN.md, "The Math Hound page's street", describes it.
+- **The example's Home stays parked.** Its walk down a rotating street "really struggles on a phone", so it is kept as a spec in development and none of it is on the site.
+- **Changed as it came over.** "New in version 2.2." went, since 2.2 is in the App Store. The footer's address and links match Home's. Each front wall is two layers for the graphics chip, not four; it looks the same. The Fractions wall's outline is one straight line, the park path starts at the kerb, and the green hillside is a shadow, so in Safari 15 a link to a house no longer scrolls the houses out of sight.
+- **Off the page with this change:** the app's street picture and the four house cards. The opening line keeps "for ages 5 to 10" (D4), which the example had dropped.

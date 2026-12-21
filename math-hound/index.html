@@ -19,11 +19,12 @@
 <meta name="twitter:image" content="https://hearthandwit.com/art/og/math-hound-1200x630.png?v=2">
 <meta name="theme-color" content="#fff9f3">
 <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
-<!-- Paths start at the site root, as on the 404 page. The stylesheets and their ?v= tags match index.html; raise
-     them together (tests/home.test.js holds that). -->
-<link rel="stylesheet" href="/tokens.css?v=4">
+<!-- Paths start at the site root, as on the 404 page. The three shared stylesheets and their ?v= tags match index.html; raise
+     them together (tests/home.test.js holds that). math-hound.css is this page's own street, and only this page loads it. -->
+<link rel="stylesheet" href="/tokens.css?v=5">
 <link rel="stylesheet" href="/components.css?v=10">
-<link rel="stylesheet" href="/style.css?v=21">
+<link rel="stylesheet" href="/style.css?v=22">
+<link rel="stylesheet" href="/math-hound.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -37,50 +38,121 @@
   </nav>
 </header>
 
-<main id="main">
-  <!-- Math Hound's own page stands on the app's scene (launch decision D2): its sky, the name, the street cropped from the app so it
-       shows the four houses of build 35, and the App Store badge as the one action (D3: no web play). The street picture's
-       own sign says "Pick a house to start."; it is in the picture's alt text. -->
-  <section class="scene" aria-labelledby="mh-title">
-    <div class="scene__body hero2">
-      <div class="hero2__text">
-        <h1 id="mh-title" class="mh-name"><img class="name-icon" src="/apps/math-hound-icon.png?v=1" alt="" width="256" height="256">Math Hound</h1>
-        <p class="lead">Math you can play, with a dog named Leo. Plus and minus, times tables, division and fractions, for ages 5 to 10. Think flashcards, but more fun: a dog, a street, and four houses of facts to practice.</p>
+<main id="main" class="mh">
+  <!-- The app's home street seen from the side, opened up: the name and Leo on the road first, then the four houses with their
+       front walls swung open on the rooms where each game goes on, then the park gate, and across the road the park's lawn,
+       with the clips as outdoor screens and the grown-ups' noticeboard. Its own stylesheet, math-hound.css, holds all of it.
+       The sky, the trees, the road and Leo are drawings (aria-hidden or alt=""); every word is real text. -->
+  <section class="scene mh-hero" aria-labelledby="mh-title">
+    <div class="mh-hero__body">
+      <div class="mh-hero__words">
+        <h1 id="mh-title" class="mh-name"><img class="name-icon" src="/apps/math-hound-icon-144.png?v=1" alt="" width="144" height="144">Math Hound</h1>
+        <p class="lead">Math you can play, with a dog named Leo. Plus and minus, times tables, division and fractions, for ages&nbsp;5&nbsp;to&nbsp;10. Think flashcards, but more fun: a dog, a street, and four houses of facts to practice.</p>
         <div class="hero2__actions">
+          <a class="play" href="#child-title">Pick a house to start</a>
           <a class="badge" href="https://apps.apple.com/us/app/math-hound/id6832071385"><img src="/art/badges/download-on-the-app-store.svg?v=1" width="144" height="48" alt="Download Math Hound on the App Store"></a>
           <a class="hero2__try" href="https://try.hearthandwit.com/">Try it for ten minutes</a>
         </div>
       </div>
-      <img class="hero2__street" src="/art/math-hound/street.png?v=2" width="2732" height="2048" alt="The Math Hound street: four houses, Plus and Minus, Times tables, Division and Fractions, under a sign that says Pick a house to start, with Leo the dog on the road.">
+      <img class="mh-leo" src="/art/math-hound/leo.png?v=2" width="783" height="546" alt="">
     </div>
   </section>
 
-  <section class="theme" aria-labelledby="child-title">
-    <h2 id="child-title">What a child does</h2>
-    <p class="lead">Pick a house on the street, then play. Each house is a side of the game.</p>
-    <ul class="houses">
-      <li id="plus" class="house--plus"><h3>Plus and Minus</h3><p>Adding and taking away up to 20, for ages 5 to 7. Pull together is for two children on one team. They take turns pulling a rope against the park's dogs.</p></li>
-      <li id="times" class="house--times"><h3>Times tables</h3><p>Tables 1 to 12: learn a table, practice it, then try a speed test.</p></li>
-      <li id="division" class="house--div"><h3>Division</h3><p>The same facts the other way round.</p></li>
-      <li id="fractions" class="house--frac"><h3>Fractions</h3><p>For grades 3 and 4. Place a fraction on a number line, share a treat into equal parts, put fractions in order, and find fractions in the same spot. In grade 4, find the halfway point and put pieces together or take them apart. Rounds are eight questions. There is no clock. Pictures show the parts while a fraction is new, and a grown-up can choose a level for a round. New in version 2.2.</p></li>
+  <!-- The four houses stand along a hillside street, two to a row on a tablet and wider and one to a row on a phone, wall
+       to wall, each filling its lot. The first row stands against the sky; its lawn runs on down the hill behind the next
+       row, so there is no band of sky between rows. Each house is open like a dollhouse: the roof with its drawn fact, then
+       the room where the game goes on (room-*.svg), with a chalkboard on the back wall that holds the house's words (and, on
+       Times tables and Division, a chalk sketch of the fact). Where a room is taller than its board needs, a window
+       hangs on the wall above the board (the empty i.mh-spare, drawn only; in the Division house, whose wall is the
+       tallest, the window stands over a shelf of three jars with four treats each). Its front wall (the house picture's
+       wall) stands open on its hinge as a leaf beside the house; where the page can follow the scroll and motion is
+       allowed, a house starts shut and its wall swings open as it comes into view. With Reduce Motion, or in a browser
+       without scroll timelines (Safari 15), the houses stand open from the start. The ids are the page's
+       old anchors (/math-hound/#plus and the rest). Fractions never says Leo walks there. -->
+  <section class="mh-child" aria-labelledby="child-title">
+    <div class="mh-child__head">
+      <h2 id="child-title">What a child does</h2>
+      <p class="lead">Pick a house on the street, then play. Each house is a side of the game.</p>
+    </div>
+    <ul class="mh-street">
+      <li id="plus" class="house--plus mh-lot">
+        <div class="mh-house"><div class="mh-room">
+          <i class="mh-spare" aria-hidden="true"></i>
+          <div class="mh-board">
+            <h3>Plus and Minus</h3>
+            <p>Adding and taking away up to 20, for ages&nbsp;5&nbsp;to&nbsp;7.</p>
+            <p>Pull together is for two children on one team. They take turns pulling a rope against the park's dogs.</p>
+            <p class="mh-board__try"><a href="https://try.hearthandwit.com/">Try it for ten minutes</a></p>
+          </div>
+          <i class="mh-wall" aria-hidden="true"><b></b><i></i></i>
+        </div></div>
+      </li>
+      <li id="times" class="house--times mh-lot">
+        <div class="mh-house"><div class="mh-room">
+          <i class="mh-spare" aria-hidden="true"></i>
+          <div class="mh-board">
+            <h3>Times tables</h3>
+            <p>Tables&nbsp;1&nbsp;to&nbsp;12: learn a table, practice it, then try a speed test.</p>
+            <p class="mh-board__try"><a href="https://try.hearthandwit.com/">Try it for ten minutes</a></p>
+          </div>
+          <i class="mh-wall" aria-hidden="true"><b></b><i></i></i>
+        </div></div>
+      </li>
+      <li id="division" class="house--div mh-lot">
+        <div class="mh-house"><div class="mh-room">
+          <i class="mh-spare" aria-hidden="true"></i>
+          <div class="mh-board">
+            <h3>Division</h3>
+            <p>The same facts the other way round.</p>
+            <p class="mh-board__try"><a href="https://try.hearthandwit.com/">Try it for ten minutes</a></p>
+          </div>
+          <i class="mh-wall" aria-hidden="true"><b></b><i></i></i>
+        </div></div>
+      </li>
+      <li id="fractions" class="house--frac mh-lot">
+        <div class="mh-house"><div class="mh-room">
+          <i class="mh-spare" aria-hidden="true"></i>
+          <div class="mh-board">
+            <h3>Fractions</h3>
+            <div class="mh-board__tags"><p>For grades 3 and 4.</p></div>
+            <p>Place a fraction on a number line, share a treat into equal parts, put fractions in order, and find fractions in the same spot. In grade 4, find the halfway point and put pieces together or take them apart.</p>
+            <p>Rounds are eight questions. There is no clock. Pictures show the parts while a fraction is new, and a grown-up can choose a level for a round.</p>
+            <p class="mh-board__try"><a href="https://try.hearthandwit.com/">Try it for ten minutes</a></p>
+          </div>
+          <i class="mh-wall" aria-hidden="true"><b></b><i></i></i>
+        </div></div>
+      </li>
     </ul>
-    <div class="walk">
-      <img src="/art/math-hound/leo.png?v=1" width="783" height="549" alt="">
-      <div>
-        <h3>Walk with Leo</h3>
-        <p>Each walk takes Leo down one street, and Another street walks the next. Leo grows from Puppy to Top Dog, and new places open on the way, like Shell Beach and Snowy Hill. Along the path wait puzzles like Secret Squares and Leo's Dash, and Tug of war, where two children play on one screen.</p>
+    <!-- The end of the street: the park gate, with the walk's words on the board that hangs from it, and Leo on his way in. -->
+    <div class="mh-park">
+      <img class="mh-leo mh-leo--park" src="/art/math-hound/leo.png?v=2" width="783" height="546" alt="">
+      <div class="mh-gate">
+        <div class="mh-gate__board">
+          <h3>Walk with Leo</h3>
+          <p>Each walk takes Leo down one street, and Another street walks the next. Leo grows from Puppy to Top Dog, and new places open on the way, like Shell Beach and Snowy Hill. Along the path wait puzzles like Secret Squares and Leo's Dash, and Tug of war, where two children play on one screen.</p>
+          <p class="mh-gate__home"><a href="/">Back to Home</a></p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Seven clips from build 35 and the build on sale (2.1.0 build 30), each with the browser's own controls, a poster, no autoplay and no script.
-       The caption under each is its text description (video/README.md). Leo is named only in the clips that show him by name. -->
-  <section class="theme" aria-labelledby="play-title">
-    <h2 id="play-title">Watch the games played</h2>
-    <p class="lead">Short clips of the real game on an iPad. Press play to start one, and pause to stop it. None starts on its own.</p>
+  <!-- Across the road from the houses is the park: drawn grass with a winding path, trees down
+       the edges and along the far hedge (div.mh-lawn). Everything below stands on it, in wood and paper. -->
+  <div class="mh-lawn">
+  <!-- Seven clips recorded from builds 30 and 35, each with the browser's own controls, a poster, no autoplay and no script.
+       The caption under each is its text description (video/README.md). Leo is named only in the clips that show him by name.
+       Each is an outdoor screen: a wooden stand on two posts in the grass, the screen in
+       an ink frame and its description lettered on the wood. A stand is as tall as its own screen and words; a shorter one
+       stands on longer posts, so a row's tops and feet are level. The title and the line about the controls are a plank
+       over them. A grid on every screen, two to a row on a phone, four and three (centred) on a tablet and wider. -->
+  <section class="mh-clips" aria-labelledby="play-title">
+    <div class="mh-clips__sign">
+      <h2 id="play-title">Watch the games played</h2>
+      <p class="lead">Short clips of the real game on an iPad. Press play to start one, and pause to stop it. None starts on its own.</p>
+    </div>
     <ul class="clips">
       <li><figure class="clip clip--tall">
-          <div class="clip__stage"><video controls muted loop playsinline preload="metadata" width="832" height="1082" poster="/video/walk-ipad.jpg?v=2" src="/video/walk-ipad.mp4?v=1" aria-describedby="c-walk"></video></div>
+          <div class="clip__stage"><video controls muted loop playsinline preload="metadata" width="832" height="1082" poster="/video/walk-ipad.jpg?v=3" src="/video/walk-ipad.mp4?v=1" aria-describedby="c-walk"></video></div>
           <figcaption id="c-walk"><b>Walk down the street</b>On an iPad, a dog in a blue bandana trots down a street of houses. Each time a times-table question is answered right on the keypad, he moves on: he tiptoes over a sleeping cat, then climbs an ice cream cart.</figcaption>
         </figure></li>
       <li><figure class="clip clip--tall">
@@ -88,15 +160,15 @@
           <figcaption id="c-home"><b>The street at home</b>On an iPad, the Math Hound home screen shows four houses on a street under a sign that says Pick a house to start. The Times tables house is picked and its menu opens, with a Walk with Leo button.</figcaption>
         </figure></li>
       <li><figure class="clip clip--tall">
-          <div class="clip__stage"><video controls muted loop playsinline preload="metadata" width="832" height="1082" poster="/video/fractions-street-ipad.jpg?v=1" src="/video/fractions-street-ipad.mp4?v=1" aria-describedby="c-street"></video></div>
+          <div class="clip__stage"><video controls muted loop playsinline preload="metadata" width="832" height="1082" poster="/video/fractions-street-ipad.jpg?v=2" src="/video/fractions-street-ipad.mp4?v=1" aria-describedby="c-street"></video></div>
           <figcaption id="c-street"><b>Fractions: Street line</b>On an iPad, Fractions Street line shows a street cut into four equal parts with Leo at the start. The sign says to put Leo at 2 fourths of the way to the park. The 2 fourths spot is tapped, and a line says Yes, Leo is at 2 fourths of the way.</figcaption>
         </figure></li>
       <li><figure class="clip clip--tall">
-          <div class="clip__stage"><video controls muted loop playsinline preload="metadata" width="832" height="1082" poster="/video/fractions-same-ipad.jpg?v=1" src="/video/fractions-same-ipad.mp4?v=1" aria-describedby="c-same"></video></div>
+          <div class="clip__stage"><video controls muted loop playsinline preload="metadata" width="832" height="1082" poster="/video/fractions-same-ipad.jpg?v=2" src="/video/fractions-same-ipad.mp4?v=1" aria-describedby="c-same"></video></div>
           <figcaption id="c-same"><b>Fractions: Same spot</b>On an iPad, Fractions Same spot shows Leo at 1 fourth on a street cut into fourths, and a second street cut into eighths. The ball is put at 2 eighths, and a line says Yes, 1 fourth and 2 eighths are the same spot.</figcaption>
         </figure></li>
       <li><figure class="clip clip--wide">
-          <div class="clip__stage"><video controls muted loop playsinline preload="metadata" width="1120" height="812" poster="/video/dash-ipad.jpg?v=2" src="/video/dash-ipad.mp4?v=1" aria-describedby="c-dash"></video></div>
+          <div class="clip__stage"><video controls muted loop playsinline preload="metadata" width="1120" height="812" poster="/video/dash-ipad.jpg?v=3" src="/video/dash-ipad.mp4?v=1" aria-describedby="c-dash"></video></div>
           <figcaption id="c-dash"><b>Leo's Dash</b>On an iPad in landscape, Leo's Dash shows a crossword of times-table facts. The player types the right number in each empty box, and Leo runs on after each one until he finds the ball.</figcaption>
         </figure></li>
       <li><figure class="clip clip--wide">
@@ -104,15 +176,18 @@
           <figcaption id="c-tug"><b>Tug of war</b>On an iPad in landscape, two players each answer times-table questions on their own keypad, and every right answer pulls the tug-of-war rope toward their side.</figcaption>
         </figure></li>
       <li><figure class="clip clip--tall">
-          <div class="clip__stage"><video controls muted loop playsinline preload="metadata" width="832" height="1082" poster="/video/balloons-ipad.jpg?v=2" src="/video/balloons-ipad.mp4?v=1" aria-describedby="c-balloons"></video></div>
+          <div class="clip__stage"><video controls muted loop playsinline preload="metadata" width="832" height="1082" poster="/video/balloons-ipad.jpg?v=3" src="/video/balloons-ipad.mp4?v=1" aria-describedby="c-balloons"></video></div>
           <figcaption id="c-balloons"><b>Balloons</b>On an iPad, Plus and Minus Balloons shows a sum or difference over four balloons. The child taps the balloon with the right answer, and a new question comes up.</figcaption>
         </figure></li>
     </ul>
   </section>
 
-  <section class="theme" aria-labelledby="grown-title">
-    <h2 id="grown-title">What a grown-up sees</h2>
-    <ul class="facts">
+  <!-- For the grown-ups: the park noticeboard, in the page's one column: a wooden frame under a
+       small roof on two posts, each fact a paper note pinned to its green felt (a heading and its line), then the
+       privacy and accessibility pages as two 48 px pills on the frame's foot. -->
+  <section class="mh-grown" aria-labelledby="grown-title">
+    <div class="mh-grown__head"><h2 id="grown-title">For the grown-ups</h2></div>
+    <ul class="mh-facts">
       <li><h3>A chart of every times-table fact</h3><p>It shows each fact as Fast, Known, Still learning or Not tried, so you can see where to help.</p></li>
       <li><h3>Diplomas</h3><p>Pass one, and its certificate shows on screen in the app.</p></li>
       <li><h3>Misses are never red</h3><p>A wrong answer is never shown in red. In Plus and Minus, Times tables and Division the game shows the right answer instead, and in Practice the child types it in. In Fractions, a plain line says why the right answer is right.</p></li>
@@ -121,6 +196,7 @@
     </ul>
     <div class="tile__links"><a href="https://timestables.hearthandwit.com/privacy/">Privacy and data</a><a href="https://timestables.hearthandwit.com/accessibility/">Accessibility</a></div>
   </section>
+  </div>
 
 </main>
 
