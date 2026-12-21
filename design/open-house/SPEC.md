@@ -54,6 +54,8 @@ Three flat versions, each a whole page, in `design/open-house/phone/` (`a`, `b`,
 
 Measured at 390 by 844 in headless Chromium with a fourfold slowdown, after a 3 second rest (late is over 34 ms). This is a Mac, not a phone. The live Math Hound page, which the owner says works on a phone, gives 16 layers and 8 of 394 late frames in the same test.
 
-Recommended: c. It waits on the owner trying all three on an iPhone.
+**The owner chose c, Down the lane, on 2026-12-21 ("down the lane is great").** The other two stay as a record.
 
-Still open: each house shows its name twice (on the wall and on its sign); on a 320 by 568 phone the pages are longer than 8 screens (b 8.8, c 9.0); no unit or browser tests are written for these pages yet; which page the street would live on.
+Done since the choice: each house says its name once (the painted sign is taken off the wall by `phone/c/houses.py`, and the board keeps the name), which also shortens the page to 6.6 screens at 390 by 844, 7.9 at 375 by 667 and 8.5 at 320 by 568. `tests/browser/lane.test.js` holds its length, its text sizes, the one whole Leo, the names and links, and the still page.
+
+Still open: which page the lane lives on (Math Hound's page is recommended, since Home is about the studio); a frame rate from a real iPhone and a look on a real iPad; a hill for Decimals when 2.3 is on sale.
