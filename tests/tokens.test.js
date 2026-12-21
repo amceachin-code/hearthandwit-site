@@ -88,8 +88,8 @@ const PAIRS = [
   ["--ink", "--hill-back", 7],
   ["--control-edge", "--sky-top", 3],
   ["--play-on", "--play-ground", 7],
-  // The Math Hound page's street: ink lettering on a light plank, white words on a house's chalkboard: 7 to 1.
-  ["--ink", "--plank", 7], ["--on-chalkboard", "--chalkboard", 7],
+  // The Math Hound page's street: ink lettering on a light plank: 7 to 1.
+  ["--ink", "--plank", 7],
   // Home's kitchen table: ink on the floor's two tiles, the linen and the three placemats: 7 to 1.
   ...["--floor-tile", "--floor-tile-2", "--linen", "--mat-blue", "--mat-green", "--mat-peach"].map((g) => ["--ink", g, 7]),
   // The footer's links on Home and the Math Hound page: 7 to 1 on the band, where --ember-deep is 6.4.

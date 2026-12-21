@@ -2,7 +2,7 @@
 
 The site of Hearth & Wit, served by GitHub Pages at https://hearthandwit.com: a home page, a page for Math Hound at https://hearthandwit.com/math-hound/, a support page at https://hearthandwit.com/support/, and a clickers page at https://hearthandwit.com/clickers/ that is kept but not linked or indexed. Plain HTML, three stylesheets shared by every page (`tokens.css`, `components.css`, `style.css`), one for Home (`home.css`) and one for the Math Hound page (`math-hound.css`), a few font files, and nine short gameplay clips in `video/`. There is no build step, no script on the pages, and no outside requests.
 
-Home is the page of a small, mindful app studio (owner, 2026-12-21; `design/round-7/decisions.md`): a kitchen table with a place for each of the two things on offer, Math Hound and the worksheets. The Math Hound page is the app's street with its houses open (owner, 2026-12-21, the same file). The other pages keep the look of the public launch revision (2026-12-17, PRs #17 to #26; `PROJECTPLAN.md` is the plan and `design/round-5/decisions.md` the owner's decisions). The site is also the App Store's support and marketing page. See the page sections below.
+Home is the page of a small, mindful app studio (owner, 2026-12-21; `design/round-7/decisions.md`): a kitchen table with a place for each of the two things on offer, Math Hound and the worksheets. The Math Hound page is the app's street, with each house's words on its sign (owner, 2026-12-21, the same file). The other pages keep the look of the public launch revision (2026-12-17, PRs #17 to #26; `PROJECTPLAN.md` is the plan and `design/round-5/decisions.md` the owner's decisions). The site is also the App Store's support and marketing page. See the page sections below.
 
 The products themselves live in their own repositories and subdomains:
 
@@ -68,10 +68,10 @@ The kid-facing lines the reading level test holds (`tests/kid-lines.json`, grade
 
 ## The Math Hound page
 
-`math-hound/index.html` with `math-hound.css`, the app's street opened up (owner, 2026-12-21). `DESIGN.md`, "The Math Hound page's street", has the rules. Top to bottom:
+`math-hound/index.html` with `math-hound.css`, the app's street (owner, 2026-12-21). `DESIGN.md`, "The Math Hound page's street", has the rules. Top to bottom:
 
-- The name and Leo on the road, with "Pick a house to start", the App Store badge and "Try it for ten minutes".
-- "What a child does": the four houses, open, each with its words on a chalkboard, at the anchors `#plus`, `#times`, `#division` and `#fractions`. Then "Walk with Leo" on the park gate.
+- The name and Leo on the road, with "See the four houses", the App Store badge and "Try it for ten minutes".
+- "What a child does": the four houses, doors shut, each with its name and one line on a sign, at the anchors `#plus`, `#times`, `#division` and `#fractions`. Then "Walk with Leo" on the park gate.
 - "Watch the games played": seven iPad clips.
 - "For the grown-ups": five facts on a noticeboard, and the privacy and accessibility links.
 - The shared footer.
@@ -128,7 +128,7 @@ node --test tests/*.test.js
 - `tree.svg`, `fence.svg`, `cloud.svg`, `flowers.svg`, `bush.svg`, `hills.svg`: drawings from the app's `ios/look/look-art.js`, unchanged but for the SVG namespace.
 - `street.png` (Home on a big iPad held sideways, 2732 by 2048), `home-phone.png` (Home on an iPhone, 696 by 1513, the live picture's size), `leo.png`, and `house-plus.png`, `house-times.png`, `house-div.png` (Leo and each house on a clear background): Home in the app's 2.1 look, rendered in headless Chromium with nothing saved, so the dog is Leo.
 
-The rest were made for the Math Hound page's street, in the same colors, and the tool does not write them: `room-*.svg` and `wall-*.svg` (each house's room and the inside of its front wall), `mh-chalk-*.svg`, `park-*.svg` and `street-*.svg`. `street-house-*.png` are the tool's four houses from an earlier run, about 1020 px wide, under names of their own so that a new run cannot replace them: `math-hound.css` cuts them at measured places.
+The rest were made for the Math Hound page's street, in the same colors, and the tool does not write them: `park-*.svg` and `street-*.svg`. `street-house-*.png` are the tool's four houses from an earlier run, about 1020 px wide, under names of their own so that a new run cannot replace them: `math-hound.css` cuts them at measured places.
 
 `leo.png` is on the Math Hound page and the clickers page. `street.png`, `home-phone.png` and `house-*.png` are used by no page since 2026-12-21, and neither is `apps/math-hound-icon.png` (256 px), which only the round 5 example D still shows; the page uses `apps/math-hound-icon-144.png`. times-tables-games' `WORKFLOW.md` asks any pull request that changes the look's houses, Leo, trees, or colors to rerun the tool.
 
@@ -144,7 +144,7 @@ GitHub Pages lets browsers cache files for ten minutes, so a page change and a s
 
 ## Checking a change
 
-Run `node --test tests/*.test.js` (static checks: tokens, components, pages, reading level, video), then `npm ci` and `npm run test:browser` (headless Chromium from the cached Playwright build 1208, or `CHROMIUM_PATH`): axe at 320, 390 and 1280 px on every page, the Tab order, no sideways scroll up to 312 percent text, page weight, the Math Hound page's street, and the 404 page. One check runs in Safari's engine and needs `npx playwright install webkit`. Then open `index.html` in a browser, or serve the folder with `python3 -m http.server`. Every outside link on the five pages should answer 200:
+Run `node --test tests/*.test.js` (static checks: tokens, components, pages, reading level, video), then `npm ci` and `npm run test:browser` (headless Chromium from the cached Playwright build 1208, or `CHROMIUM_PATH`): axe at 320, 390 and 1280 px on every page, the Tab order, no sideways scroll up to 312 percent text, page weight, the Math Hound page's street, and the 404 page. Two checks also run in Safari's engine and need `npx playwright install webkit`. Then open `index.html` in a browser, or serve the folder with `python3 -m http.server`. Every outside link on the five pages should answer 200:
 
 ```
 sh tools/check-links.sh

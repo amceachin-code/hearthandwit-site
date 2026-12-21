@@ -1,9 +1,9 @@
 /*
  * The Math Hound page's street (this page only; tests/math-hound.test.js; DESIGN.md, "The Math Hound page's street"). The
- * page stands across the road from the app's own street: the name, and Leo on the road, then the four houses open like
- * dollhouses, the park gate, and the park's lawn with the clips and the grown-ups' noticeboard.
+ * page stands across the road from the app's own street: the name, and Leo on the road, then the app's four houses with
+ * their words on the signs, the park gate, and the park's lawn with the clips and the grown-ups' noticeboard.
  * Drawings are sized in px or vw (a picture at any text size), anything holding words in rem. No width query: rows wrap by
- * flex-basis. The walls move only under @supports (animation-timeline) and no-preference; elsewhere houses stand open.
+ * flex-basis. Nothing on the page moves.
  */
 
 /* The ground, from the top: far pavement, road, near kerb, grass. --ground is their sum. The page has one street, so the
@@ -75,7 +75,7 @@
  * ink with its underline (11 to 1 on the lightest sky), not ember, which is under 7 to 1 on the sky's top. The selector
  * matches components.css's ".scene a:not(.press):not(.play)" in weight and comes later, so it wins. */
 .mh-hero .hero2__actions a.hero2__try { color: var(--ink); }
-/* The page's one yellow action, "Pick a house to start", jumps to the houses. */
+/* The page's one yellow action, "See the four houses", jumps to the houses. */
 .mh-hero .hero2__actions .play { margin-block: 0; padding-inline: var(--space-5); }
 /* The three actions share one row where the words' column is at its full width (a sideways or upright iPad and a
    laptop: 1024 px and wider), so the free look is not a line of its own under the two buttons. */
@@ -92,14 +92,13 @@
   position: relative; z-index: 2;
 }
 
-/* ---------- What a child does: the street of open houses ----------
+/* ---------- What a child does: the street of houses ----------
  * The band is one hillside street. The first row of houses stands against the sky; below its pavement the lawn runs on
  * down the hill as the ground behind every later row, so there is no band of sky between rows and one green from the
  * first pavement to the park's road. */
 .mh-child {
-  /* Clips the ground strips and open walls. clip, not hidden: a hidden box is a scroll container, and the rooms' view
-     timelines would follow it. Safari 15 knows only hidden, and has no timelines; but an anchor can still scroll a hidden
-     box, so nothing in here may reach past its foot as a box (the hillside is a shadow for that reason, below). */
+  /* Clips the ground strips. clip, not hidden: a hidden box can still be scrolled by an anchor. Safari 15 knows only
+     hidden, so nothing in here may reach past its foot as a box (the hillside is a shadow for that reason, below). */
   position: relative; overflow: hidden; overflow: clip;
   background:
     url("/art/math-hound/cloud.svg?v=1") calc(50% + 400px) 18px / 120px auto no-repeat,
@@ -109,30 +108,27 @@
 .mh-child__head { box-sizing: border-box; width: var(--col); margin: 0 auto var(--space-3); padding-inline: var(--col-pad); }
 .mh-child__head .lead { color: var(--ink); margin-bottom: 0; }
 
-/* Lots wrap by basis, with no query: two to a row once the column holds two 21rem lots (an upright iPad and wider), never
- * three (34% each), one to a row on a phone or at a big text size (a rem grows with the text). The lots in a row stretch
- * to one height, and each house fills its lot, so a row is two houses wall to wall with roofs level. */
+/* Lots wrap by basis, with no query: one to a row on a phone, two from two 14.5rem lots, and all four once the street is
+ * 60rem wide (the middle term is huge below that and negative above it), never three. A rem grows with the text, so a big
+ * text size steps down the same way. The lots in a row stretch to one height, so roofs and doors are level. */
 .mh-street {
   list-style: none; margin: 0 auto; padding: 0;
-  /* The street alone is wider than the page's column (76rem, not --page-max), so on a laptop the two lots in a row use
-     most of the width and the houses stand larger; the headings keep to --col and --col-pad. */
+  /* The street alone is wider than the page's column (76rem, not --page-max), so on a laptop the four lots in a row
+     use most of the width and the houses stand larger; the headings keep to --col and --col-pad. */
   box-sizing: border-box; width: min(100% - 32px, max(var(--page-max), 76rem));
   display: flex; flex-wrap: wrap; position: relative; z-index: 0;
 }
 .mh-lot {
   position: relative; box-sizing: border-box; min-width: 0;
-  flex: 1 1 max(21rem, 34%);
+  flex: 1 1 max(14.5rem, 22%, min(40%, (60rem - 100%) * 999));
   display: flex; flex-direction: column; justify-content: flex-end;
-  /* The side its wall is hinged on keeps room for the open leaf (--leaf, in px: a rem pad would triple at 312% and squeeze
-     the board); the other side is half the small gap between two houses. The leaf is about a tenth of the house wide. */
-  --leaf: clamp(36px, 5vw, 64px); --gap: var(--space-2);
-  padding: var(--space-4) var(--gap) calc(var(--yard) - 5px) var(--leaf);
+  padding: var(--space-4) var(--space-2) calc(var(--yard) - 5px);
   scroll-margin-top: var(--space-4);
   --far: none;
 }
-.house--times, .house--frac { padding-left: var(--gap); padding-right: var(--leaf); }
 /* Each lot's ground strip reaches 100vw past both sides; the last lot on a line paints over the rest, so a row has one
- * pavement and one lawn. Only the first row has the far hills: it alone has sky behind it. */
+ * pavement and one lawn. The trees and bushes are a whole number to a lot (100% - 200vw is the lot's width), so every
+ * strip in a row draws them in the same places. Only the first row has the far hills: it alone has sky behind it. */
 .mh-lot:first-child { --far: var(--hills); }
 .mh-lot::after {
   --strip: calc(var(--yard) + var(--trees) + 60px);
@@ -142,8 +138,8 @@
     linear-gradient(var(--kerb), var(--kerb)) 0 calc(100% - var(--lawn)) / 100% var(--pave) no-repeat,
     linear-gradient(var(--ink), var(--ink)) 0 calc(100% - var(--lawn)) / 100% 1.5px no-repeat,
     linear-gradient(var(--grass), var(--grass)) 0 100% / 100% var(--lawn) no-repeat,
-    url("/art/math-hound/bush.svg?v=1") 30px calc(100% - var(--yard) + 3px) / 116px 50px repeat-x,
-    url("/art/math-hound/tree.svg?v=1") 0 calc(100% - var(--yard) + 4px) / 70px var(--trees) repeat-x,
+    url("/art/math-hound/bush.svg?v=1") 100vw calc(100% - var(--yard) + 3px) / calc((100% - 200vw) / 3) 50px repeat-x,
+    url("/art/math-hound/tree.svg?v=1") 100vw calc(100% - var(--yard) + 4px) / calc((100% - 200vw) / 4) var(--trees) repeat-x,
     var(--far) 0 calc(100% - var(--yard) + 40px) / 1280px 90px repeat-x;
 }
 /* The green hillside behind every later row and the park: the first lot's strip casts a hard grass shadow from its foot
@@ -156,28 +152,28 @@
   content: ""; position: absolute; z-index: -1; left: -100vw; right: -100vw; bottom: 0;
   height: calc(var(--ground) + var(--trees) + 60px);
 }
-/* Beside each roof, in the corners a house leaves free: a cloud on the first row's sky; bushes and flowers on the hill
- * behind the last two houses, which never stand in the first row. */
-.mh-lot::before {
-  content: ""; position: absolute; z-index: 0; left: 0; right: 0; top: 0; height: 150px;
-  background-repeat: no-repeat; pointer-events: none;
+/* A cloud beside the first roof, in the corner of the sky it leaves free. */
+.house--plus::before {
+  content: ""; position: absolute; z-index: 0; left: 0; right: 0; top: 0; height: 150px; pointer-events: none;
+  background: url("/art/math-hound/cloud.svg?v=1") 2% 26px / 96px auto no-repeat;
 }
-.house--plus::before { background-image: url("/art/math-hound/cloud.svg?v=1"); background-size: 96px auto; background-position: 2% 26px; }
-.house--div::before { background-image: url("/art/math-hound/bush.svg?v=1"), url("/art/math-hound/flowers.svg?v=1"); background-size: 104px 46px, 64px 22px; background-position: 1% 34px, calc(100% - 12px) 22px; }
-.house--frac::before { background-image: url("/art/math-hound/flowers.svg?v=1"), url("/art/math-hound/bush.svg?v=1"); background-size: 64px 22px, 104px 46px; background-position: 12px 22px, 99% 34px; }
 
-/* ---------- An open house ----------
- * The picture shows its roof (--roof of its width tall); the room covers its wall (--wl to --wr in from the sides). The
- * numbers are measured from each picture's pixels, so a picture with another crop needs its own; --room-top and
- * --room-foot keep the board clear of the room's props. street-house-*.png are the app's houses at about 1020 px wide,
- * sharp at the 536 px a house stands on a laptop; house-*.png are the same drawings at 723 px with thicker lines. */
-.house--plus { --png: url("/art/math-hound/street-house-plus.png?v=1"); --room: url("/art/math-hound/room-plus.svg?v=1"); --wall-in: url("/art/math-hound/wall-plus.svg?v=1"); --roof: 41.94%; --wl: 4.11%; --wr: 4.11%; --room-top: 42.5%; --room-foot: 17.8%; --hinge: 0%; --swing: calc(-1 * var(--open)); }
-.house--times { --png: url("/art/math-hound/street-house-times.png?v=1"); --room: url("/art/math-hound/room-times.svg?v=1"); --wall-in: url("/art/math-hound/wall-times.svg?v=1"); --roof: 42.06%; --wl: 4.12%; --wr: 4.12%; --room-top: 37.4%; --room-foot: 18.4%; --hinge: 100%; --swing: var(--open); --chalk: url("/art/math-hound/mh-chalk-times.svg?v=1"); }
-.house--div { --png: url("/art/math-hound/street-house-div.png?v=1"); --room: url("/art/math-hound/room-div.svg?v=1"); --wall-in: url("/art/math-hound/wall-div.svg?v=1"); --roof: 41.94%; --wl: 4.11%; --wr: 4.11%; --room-top: 22.2%; --room-foot: 24.1%; --hinge: 0%; --swing: calc(-1 * var(--open)); --chalk: url("/art/math-hound/mh-chalk-div.svg?v=1"); }
-.house--frac { --png: url("/art/math-hound/street-house-frac.png?v=1"); --room: url("/art/math-hound/room-frac.svg?v=1"); --wall-in: url("/art/math-hound/wall-frac.svg?v=1"); --roof: 41.88%; --wl: 4.22%; --wr: 3.9%; --room-top: 32.5%; --room-foot: 18.7%; --hinge: 100%; --swing: var(--open); }
+/* ---------- A house ----------
+ * The app's own drawing of the house, cut in slices so the sign can be real text and take the height its words need: the
+ * roof, a plain band of wall (stretched behind the sign), the fact in dots or parts, and the foot with the door and the
+ * windows. The numbers are measured from each picture's pixels, so a picture with another crop needs its own: --roof is
+ * the roof's height as a share of the width; --wl and --wr the wall's insets; --fx and --fpx the picture's width over the
+ * wall's and its offset; then each slice's shape, scaled height and offset. */
+.house--plus { --png: url("/art/math-hound/street-house-plus.png?v=1"); }
+.house--times { --png: url("/art/math-hound/street-house-times.png?v=1"); }
+.house--div { --png: url("/art/math-hound/street-house-div.png?v=1"); }
+.house--frac { --png: url("/art/math-hound/street-house-frac.png?v=1"); }
+.house--plus, .house--div { --roof: 41.94%; --wl: 4.11%; --wr: 4.11%; --fx: 108.95%; --fpx: 50%; --mid-h: 2857%; --mid-y: 76.68%; --fact-ar: 2.82; --fact-h: 429.7%; --fact-y: 67.4%; --foot-ar: 2.7341; --foot-h: 416.7%; }
+.house--times { --roof: 42.06%; --wl: 4.12%; --wr: 4.12%; --fx: 108.97%; --fpx: 50%; --mid-h: 2500%; --mid-y: 76.56%; --fact-ar: 2.811; --fact-h: 429.7%; --fact-y: 67.4%; --foot-ar: 2.7254; --foot-h: 416.7%; }
+.house--frac { --roof: 41.88%; --wl: 4.22%; --wr: 3.9%; --fx: 108.83%; --fpx: 52%; --mid-h: 1667%; --mid-y: 75.53%; --fact-ar: 3.691; --fact-h: 547.8%; --fact-y: 65.5%; --foot-ar: 2.5916; --foot-h: 384.6%; --foot-y: 99.68%; /* its picture has three clear rows at its foot */ }
 
 /* The house fills its lot: as wide as the lot between its pads (up to 36rem where one lot has a whole wide row), and as
- * tall as the row, the room taking the height its roof leaves. */
+ * tall as the row, the wall taking the height its roof leaves. */
 .mh-house {
   position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 36rem; margin-inline: auto;
   flex: 1 0 auto; display: flex; flex-direction: column;
@@ -192,143 +188,34 @@
   background:
     radial-gradient(closest-side, var(--shade), transparent) 0 0 / 100% 14px no-repeat,
     repeating-linear-gradient(var(--kerb) 0 9px, transparent 9px 15px) 50% 100% / 20% calc(var(--lawn) - 4px) no-repeat,
-    url("/art/math-hound/flowers.svg?v=1") 18% calc(100% - 8px) / 64px 22px no-repeat,
-    url("/art/math-hound/flowers.svg?v=1") 82% calc(100% - 12px) / 64px 22px no-repeat;
+    url("/art/math-hound/flowers.svg?v=1") 6% calc(100% - 8px) / 64px 22px no-repeat,
+    url("/art/math-hound/flowers.svg?v=1") 94% calc(100% - 12px) / 64px 22px no-repeat;
 }
 
-/* The room is never shorter than its wall (aspect-ratio) and grows with its board or its row. Its picture in three slices,
- * so the drawing never stretches: the plain band (y 285 to 445 of 621) stretched behind, the top 280 and bottom 171 at
- * their shape. The camera stands at the hinge's side (perspective-origin), so the open wall is a narrow leaf whose width
- * is set by --open alone, not by how far the hinge is from the room's middle. */
-.mh-room {
-  position: relative; box-sizing: border-box;
-  margin: 0 var(--wr) 0 var(--wl);
-  aspect-ratio: 0.937; flex: 1 0 auto;
-  display: flex; flex-direction: column; justify-content: center;
-  /* The side padding is the back wall's own inset (9%) in a wide house and gives way in a narrow one or at a big text
-     size (the 4.6rem), so on a phone the board takes nearly the whole wall and its lines hold more words. */
-  padding: calc(var(--room-top) + 4px) clamp(6px, calc(25% - 4.6rem), 9%) calc(var(--room-foot) + 16px);
-  background: var(--room) 0 61.83% / 100% 388.1% no-repeat;
-  perspective: 3200px; perspective-origin: var(--hinge) 50%;
+/* The front wall: the sign under the eave (level along a row), then the fact and the foot, each at its own shape, so no
+ * drawing stretches. */
+.mh-front {
+  flex: 1 0 auto; margin: 0 var(--wr) 0 var(--wl); padding-top: var(--space-4); display: flex; flex-direction: column;
+  background: var(--png) var(--fpx) var(--mid-y) / var(--fx) var(--mid-h) no-repeat;
 }
-.house--frac .mh-room { aspect-ratio: 0.9725; }
-.mh-room::before, .mh-room::after {
-  content: ""; position: absolute; left: 0; right: 0; background-image: var(--room); background-repeat: no-repeat;
+.mh-fact, .mh-front::after {
+  content: ""; display: block; flex: none; background-image: var(--png); background-repeat: no-repeat;
 }
-.mh-room::before { top: 0; aspect-ratio: 579 / 280; background-size: 100% 221.8%; background-position: 0 0; }
-.mh-room::after { bottom: 0; aspect-ratio: 579 / 171; background-size: 100% 363.2%; background-position: 0 100%; }
-
-/* The chalkboard: slate, a wooden frame, a chalk ledge. It is as tall as its words, and on Times tables and
- * Division a chalk sketch of the house's fact (three rows of four; twelve shared into three rings) at a set height
- * (--chalk-h: 4.5rem, which with its margins keeps Division's board at about 1.5 times its words' height), so a board with
- * one sentence is never a tall field of empty chalk beside a neighbour with many words: it hangs low on the back wall, over
- * the floor's props, and the wall above it shows (.mh-spare, below). */
-.mh-board {
-  position: relative; z-index: 1; flex: 0 0 auto;
-  display: flex; flex-direction: column;
-  padding: var(--space-3) max(var(--space-2), calc(var(--space-4) - (1rem - 16px))) var(--space-4);
-  color: var(--on-chalkboard); background: var(--chalkboard);
-  border: 6px solid var(--wood); border-radius: 10px;
-  box-shadow: 0 0 0 2.5px var(--ink), 0 5px 0 2.5px var(--ink);
+.mh-fact { margin-top: var(--space-3); aspect-ratio: var(--fact-ar); background-size: var(--fx) var(--fact-h); background-position: var(--fpx) var(--fact-y); }
+.mh-front::after { aspect-ratio: var(--foot-ar); background-size: var(--fx) var(--foot-h); background-position: var(--fpx) var(--foot-y, 100%); }
+/* The sign, as the app draws it: a white card with an ink edge and a thick foot. Its words are held to a share of the
+ * window at the largest text sizes, so that no word is split at 312% on a phone. */
+.mh-sign {
+  position: relative; z-index: 1; /* its foot stands over the picture below */
+  box-sizing: border-box; width: fit-content; max-width: calc(100% - 28px); margin: 0 auto auto;
+  padding: var(--space-2) max(6px, calc(var(--space-3) - (1rem - 16px)));
+  text-align: center; color: var(--ink); background: var(--card);
+  border: 3px solid var(--ink); border-radius: 14px; box-shadow: 0 6px 0 var(--ink);
   overflow-wrap: break-word;
 }
-.mh-board::after {
-  content: ""; position: absolute; left: 10%; right: 10%; top: calc(100% + 5px); height: 8px;
-  background: var(--wood); border: 2px solid var(--ink); border-radius: 3px;
-}
-.mh-board::before {
-  content: ""; order: 2; flex: 0 0 auto; height: var(--chalk-h, 0px); margin-block: calc(var(--chalk-h, 0px) / 10);
-  background: var(--chalk, none) 50% 50% / contain no-repeat;
-}
-.house--times, .house--div { --chalk-h: 4.5rem; }
-/* The back wall above a short board, in a room its row has made taller than its own words need: the spare height is a
- * box above the board, and where it is 104 px or more a window hangs in its middle (room-window.svg: a wooden frame, four
- * panes, a hill, a cloud and the sun), never taller than 150 px or than the space less a margin. Under 104 px the wall is
- * plain, as before. Drawn only. */
-.mh-spare {
-  display: block; position: relative; z-index: 1; flex: 1 1 0; min-height: 0; pointer-events: none;
-  background: url("/art/math-hound/room-window.svg?v=1") 50% 50% / auto clamp(0px, (100% - 104px) * 1000, min(100% - 24px, 150px)) no-repeat;
-}
-/* The Division house's spare wall is the tallest on the page (its row is as tall as the Fractions board, its own board
- * one sentence), so one window would leave most of it bare. It hangs a taller picture there instead
- * (room-div-wall.svg: the window over a shelf of three jars with four treats each, the house's fact again), by the
- * same rule: none under 104 px, never taller than the space less a margin, or than 250 px (it is square, and the
- * narrowest wall a two-house row leaves is 256 px). Where the wall is 350 px wide or more (a laptop), a small framed
- * picture hangs either side of it (a bone, a paw print), 64 by 80 px; each has both sizes set, so it is whole or not
- * drawn at all. Drawn only, no words. */
-.house--div .mh-spare {
-  --frame-w: clamp(0px, (100% - 350px) * 1000, 64px); --frame-h: clamp(0px, (100% - 104px) * 1000, 80px);
-  background:
-    url("/art/math-hound/room-div-wall.svg?v=1") 50% 50% / auto clamp(0px, (100% - 104px) * 1000, min(100% - 20px, 250px)) no-repeat,
-    url("/art/math-hound/room-div-bone.svg?v=1") 5% 42% / var(--frame-w) var(--frame-h) no-repeat,
-    url("/art/math-hound/room-div-paw.svg?v=1") 95% 42% / var(--frame-w) var(--frame-h) no-repeat;
-}
-/* The board's name (step-1), and its words at the body size, both held to a share of the window's
- * width at the largest text sizes (11vw and 10vw: 43 and 39 px on a 390 px phone), so that at 312% no word on a board is
- * split in two ("Fractions", "questions.") and a line still holds two words. */
-.mh-board h3 { font-size: min(var(--step-1), 11vw); }
-.mh-gate__board h3 { font-size: max(var(--step-0), min(var(--step-2), 11vw)); }
-.mh-board h3 { margin: 0 0 var(--space-2); padding-bottom: var(--space-1);
-  border-bottom: 2px dashed var(--on-chalkboard);
-}
-.mh-board p { margin: 0 0 var(--space-2); max-width: none; line-height: 1.45; font-size: min(var(--step-0), 10vw); }
-/* The board's one link: "Try it for ten minutes", the free preview, so a parent who arrives has something to press. A text
- * link in the chalk colour, underlined, at the 48 px floor. The page's one yellow action is the hero's, not this one. */
-.mh-board .mh-board__try { order: 3; margin: auto 0 0; padding-top: var(--space-1); }
-.mh-board__try a { display: inline-flex; align-items: center; min-height: var(--target-min); color: var(--on-chalkboard); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-/* A short line chalked in a box: the grades. */
-.mh-board__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-1) 0 var(--space-3); }
-/* On a 320 px phone the board is 184 px wide inside, and "For grades 3 and 4." at the body size is a few pixels wider
-   than its box could hold: the tag steps down with the window under 370 px (4.6vw, 14.7 px at 320) and keeps 6 px each
-   side, so it is one line there. Wider, and with Larger Text (a root size over 16.5 px makes the middle term huge),
-   it is the body size, held to 10vw like the board's other words. */
-.mh-board .mh-board__tags p { margin: 0; padding: 0 6px; border: 2px solid var(--on-chalkboard); border-radius: 6px; font-weight: 700; line-height: 1.6; font-size: min(var(--step-0), max(4.6vw, (1rem - 16.5px) * 999), 10vw); }
-
-/* ---------- The front walls ----------
- * Every house stands open: its front wall is a door leaf swung on its hinge just past square (--open), beside the house
- * and never over the board, with the drawn inside of the wall on its back (wall-*.svg: the wallpaper, the back of the door
- * and the windows). This is the still layout too (Reduce Motion, Safari 15): a dollhouse with its front open, not a
- * house with no front. Its face (the b) is the picture's wall in three slices (like the room), so it fits any room height,
- * and its back is the i. Only those two hide the side that looks away: the face's slices are painted flat into one, so
- * a wall is two layers for the graphics chip and not four, and no hairline can open between the slices as it turns. */
-.mh { --open: 97deg; }
-.mh-wall {
-  display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  transform-origin: var(--hinge) 50%; transform-style: preserve-3d; transform: rotateY(var(--swing));
-}
-.mh-wall > b {
-  position: absolute; inset: 0; background: var(--png) var(--fpx) var(--mid-y) / var(--fx) var(--mid-h) no-repeat;
-  -webkit-backface-visibility: hidden; backface-visibility: hidden;
-}
-.mh-wall > b::before, .mh-wall > b::after {
-  content: ""; position: absolute; left: 0; right: 0; background-image: var(--png); background-repeat: no-repeat;
-}
-.mh-wall > b::before { top: 0; aspect-ratio: var(--top-ar); background-size: var(--fx) var(--top-h); background-position: var(--fpx) var(--top-y); }
-.mh-wall > b::after { bottom: 0; aspect-ratio: var(--foot-ar); background-size: var(--fx) var(--foot-h); background-position: var(--fpx) 100%; }
-.mh-wall > i {
-  position: absolute; inset: 0; transform: rotateY(180deg);
-  -webkit-backface-visibility: hidden; backface-visibility: hidden;
-  background: var(--wall-in) 0 0 / 100% 1000% no-repeat;
-  border: 2.5px solid var(--ink); box-sizing: border-box;
-}
-.mh-wall > i::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 579 / 621; background: var(--wall-in) 0 0 / 100% 100% no-repeat; }
-/* The face's slices, measured from each picture: its width over the wall's (--fx) and offset (--fpx); the top slice (eave
- * to plain band) and the foot slice, each a shape, scaled height and offset; the stretched band (--mid-h, --mid-y). */
-.house--plus, .house--div { --fx: 108.95%; --fpx: 50%; --top-ar: 1.4259; --top-h: 217.3%; --top-y: 55.54%; --foot-ar: 2.7341; --foot-h: 416.7%; --mid-h: 2857%; --mid-y: 76.68%; }
-.house--times { --fx: 108.97%; --fpx: 50%; --top-ar: 1.4213; --top-h: 217.3%; --top-y: 55.54%; --foot-ar: 2.7254; --foot-h: 416.7%; --mid-h: 2500%; --mid-y: 76.56%; }
-.house--frac { --fx: 108.83%; --fpx: 52%; --top-ar: 1.5566; --top-h: 231%; --top-y: 54.16%; --foot-ar: 2.5916; --foot-h: 384.6%; --mid-h: 1667%; --mid-y: 75.53%; }
-/* Where the page can follow the scroll and motion is allowed, a house starts shut and opens as it comes into view: as a
- * room's top rises from the screen's foot to 25vh above it, its wall swings from flat to open. It finishes before the
- * board reaches the middle of the screen, so no board is half covered while it is read; scrolling back closes it. A house
- * reached by its anchor (/math-hound/#division and the rest) stands open at once. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .mh-room { view-timeline: --mh-room block; }
-    .mh-wall { animation: mh-open linear both; animation-timeline: --mh-room; animation-range: cover 0% cover 25vh; }
-    .mh-lot:target .mh-wall { animation: none; transform: rotateY(var(--swing)); }
-  }
-}
-@keyframes mh-open { from { transform: rotateY(0deg); } to { transform: rotateY(var(--swing)); } }
+.mh-sign h3 { margin: 0; font-size: min(var(--step-1), 11vw); }
+/* balance keeps a last word from standing alone; a browser without it just wraps. */
+.mh-sign p { margin: 0; max-width: 17rem; text-wrap: balance; line-height: 1.4; font-size: min(var(--step-0), 9vw); }
 
 /* ---------- The park: the walk's words hang from the gate; Leo walks in on the road, in front of a post on a phone ----------
  * The park is the foot of the hill: the same green behind the gate, trees along the road, no far hills (no sky here). */
@@ -415,8 +302,7 @@
 }
 /* The path's first steps, over the grass verge above the lawn (the park's ::after), so it starts at the kerb and not as a
  * cut edge in open grass. It is the foot of the same repeating tile, so its edges run on into the lawn's. It is lifted by a
- * margin from where it would stand (the lawn's padding and its own height): a positioned lawn would be painted over the
- * moving walls, as a graphics layer of its own the size of half the page. */
+ * margin from where it would stand (the lawn's padding and its own height), so the lawn needs no position of its own. */
 .mh-lawn::before {
   --h: calc(var(--verge) - 1px);
   content: ""; position: absolute; left: 0; right: 0; height: var(--h); margin-top: calc(-1 * (var(--space-6) + var(--h))); pointer-events: none;
@@ -562,12 +448,5 @@
 .mh + .foot { border-top: 0; background: url("/art/math-hound/street-hedge.svg?v=1") 0 0 / auto 26px repeat-x, var(--band); padding-top: 26px; }
 
 @media (forced-colors: active) {
-  .mh-board, .mh-gate__board { border: 2px solid CanvasText; box-shadow: none; }
-  .mh-wall { display: none; }
-  /* The chalk sketches are white dots, and a forced palette makes the board's ground Canvas (white on white in a light
-     one). There the sketch is a mask filled with the palette's text color, so it shows on any ground. */
-  .mh-board::before {
-    background: CanvasText; forced-color-adjust: none;
-    -webkit-mask: var(--chalk, none) 50% 50% / contain no-repeat; mask: var(--chalk, none) 50% 50% / contain no-repeat;
-  }
+  .mh-sign, .mh-gate__board { border: 2px solid CanvasText; box-shadow: none; }
 }

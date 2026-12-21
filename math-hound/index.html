@@ -39,9 +39,8 @@
 </header>
 
 <main id="main" class="mh">
-  <!-- The app's home street seen from the side, opened up: the name and Leo on the road first, then the four houses with their
-       front walls swung open on the rooms where each game goes on, then the park gate, and across the road the park's lawn,
-       with the clips as outdoor screens and the grown-ups' noticeboard. Its own stylesheet, math-hound.css, holds all of it.
+  <!-- The app's home street seen from the side: the name and Leo on the road first, then the four houses with their doors
+       shut and a sign on each, then the park gate, and across the road the park's lawn, with the clips as outdoor screens and the grown-ups' noticeboard. Its own stylesheet, math-hound.css, holds all of it.
        The sky, the trees, the road and Leo are drawings (aria-hidden or alt=""); every word is real text. -->
   <section class="scene mh-hero" aria-labelledby="mh-title">
     <div class="mh-hero__body">
@@ -49,7 +48,7 @@
         <h1 id="mh-title" class="mh-name"><img class="name-icon" src="/apps/math-hound-icon-144.png?v=1" alt="" width="144" height="144">Math Hound</h1>
         <p class="lead">Math you can play, with a dog named Leo. Plus and minus, times tables, division and fractions, for ages&nbsp;5&nbsp;to&nbsp;10. Think flashcards, but more fun: a dog, a street, and four houses of facts to practice.</p>
         <div class="hero2__actions">
-          <a class="play" href="#child-title">Pick a house to start</a>
+          <a class="play" href="#child-title">See the four houses</a>
           <a class="badge" href="https://apps.apple.com/us/app/math-hound/id6832071385"><img src="/art/badges/download-on-the-app-store.svg?v=1" width="144" height="48" alt="Download Math Hound on the App Store"></a>
           <a class="hero2__try" href="https://try.hearthandwit.com/">Try it for ten minutes</a>
         </div>
@@ -58,68 +57,51 @@
     </div>
   </section>
 
-  <!-- The four houses stand along a hillside street, two to a row on a tablet and wider and one to a row on a phone, wall
-       to wall, each filling its lot. The first row stands against the sky; its lawn runs on down the hill behind the next
-       row, so there is no band of sky between rows. Each house is open like a dollhouse: the roof with its drawn fact, then
-       the room where the game goes on (room-*.svg), with a chalkboard on the back wall that holds the house's words (and, on
-       Times tables and Division, a chalk sketch of the fact). Where a room is taller than its board needs, a window
-       hangs on the wall above the board (the empty i.mh-spare, drawn only; in the Division house, whose wall is the
-       tallest, the window stands over a shelf of three jars with four treats each). Its front wall (the house picture's
-       wall) stands open on its hinge as a leaf beside the house; where the page can follow the scroll and motion is
-       allowed, a house starts shut and its wall swings open as it comes into view. With Reduce Motion, or in a browser
-       without scroll timelines (Safari 15), the houses stand open from the start. The ids are the page's
-       old anchors (/math-hound/#plus and the rest). Fractions never says Leo walks there. -->
+  <!-- The four houses of the app's street: four to a row on a laptop, two on an upright iPad, one on a phone. The first row
+       stands against the sky; its lawn runs on down the hill behind any later row. Each house is the app's own drawing, its
+       door shut, and the sign over the door is real text: the name and one line, the only words a house has. The owner took
+       out the opening doors and the second set of words inside (2026-12-21). The ids are the page's old anchors
+       (/math-hound/#plus and the rest). -->
   <section class="mh-child" aria-labelledby="child-title">
     <div class="mh-child__head">
       <h2 id="child-title">What a child does</h2>
-      <p class="lead">Pick a house on the street, then play. Each house is a side of the game.</p>
+      <p class="lead">In the app, a child picks a house, then a game. Here is what each house is for.</p>
     </div>
     <ul class="mh-street">
       <li id="plus" class="house--plus mh-lot">
-        <div class="mh-house"><div class="mh-room">
-          <i class="mh-spare" aria-hidden="true"></i>
-          <div class="mh-board">
+        <div class="mh-house"><div class="mh-front">
+          <div class="mh-sign">
             <h3>Plus and Minus</h3>
-            <p>Adding and taking away up to 20, for ages&nbsp;5&nbsp;to&nbsp;7.</p>
-            <p>Pull together is for two children on one team. They take turns pulling a rope against the park's dogs.</p>
-            <p class="mh-board__try"><a href="https://try.hearthandwit.com/">Try it for ten minutes</a></p>
+            <p>Add and take away up to&nbsp;20. Ages&nbsp;5&nbsp;to&nbsp;7.</p>
           </div>
-          <i class="mh-wall" aria-hidden="true"><b></b><i></i></i>
+          <i class="mh-fact" aria-hidden="true"></i>
         </div></div>
       </li>
       <li id="times" class="house--times mh-lot">
-        <div class="mh-house"><div class="mh-room">
-          <i class="mh-spare" aria-hidden="true"></i>
-          <div class="mh-board">
+        <div class="mh-house"><div class="mh-front">
+          <div class="mh-sign">
             <h3>Times tables</h3>
-            <p>Tables&nbsp;1&nbsp;to&nbsp;12: learn a table, practice it, then try a speed test.</p>
-            <p class="mh-board__try"><a href="https://try.hearthandwit.com/">Try it for ten minutes</a></p>
+            <p>Learn tables 1&nbsp;to&nbsp;12. About grades 2&nbsp;to&nbsp;5.</p>
           </div>
-          <i class="mh-wall" aria-hidden="true"><b></b><i></i></i>
+          <i class="mh-fact" aria-hidden="true"></i>
         </div></div>
       </li>
       <li id="division" class="house--div mh-lot">
-        <div class="mh-house"><div class="mh-room">
-          <i class="mh-spare" aria-hidden="true"></i>
-          <div class="mh-board">
+        <div class="mh-house"><div class="mh-front">
+          <div class="mh-sign">
             <h3>Division</h3>
-            <p>The same facts the other way round.</p>
-            <p class="mh-board__try"><a href="https://try.hearthandwit.com/">Try it for ten minutes</a></p>
+            <p>Use times tables to divide. About grades 2&nbsp;to&nbsp;5.</p>
           </div>
-          <i class="mh-wall" aria-hidden="true"><b></b><i></i></i>
+          <i class="mh-fact" aria-hidden="true"></i>
         </div></div>
       </li>
       <li id="fractions" class="house--frac mh-lot">
-        <div class="mh-house"><div class="mh-room">
-          <i class="mh-spare" aria-hidden="true"></i>
-          <div class="mh-board">
+        <div class="mh-house"><div class="mh-front">
+          <div class="mh-sign">
             <h3>Fractions</h3>
-            <div class="mh-board__tags"><p>For grades 3 and 4.</p></div>
-            <p>Place a fraction on a number line, share a treat into equal parts, put fractions in order, and find fractions in the same spot. In grade 4, find the halfway point and put pieces together or take them apart.</p>
-            <p>Rounds are eight questions. There is no clock. Pictures show the parts while a fraction is new, and a grown-up can choose a level for a round.</p>
-            <p class="mh-board__try"><a href="https://try.hearthandwit.com/">Try it for ten minutes</a></p>
+            <p>Equal parts, number lines and more. Grades&nbsp;3&nbsp;and&nbsp;4.</p>
           </div>
-          <i class="mh-wall" aria-hidden="true"><b></b><i></i></i>
+          <i class="mh-fact" aria-hidden="true"></i>
         </div></div>
       </li>
     </ul>
@@ -129,7 +111,7 @@
       <div class="mh-gate">
         <div class="mh-gate__board">
           <h3>Walk with Leo</h3>
-          <p>Each walk takes Leo down one street, and Another street walks the next. Leo grows from Puppy to Top Dog, and new places open on the way, like Shell Beach and Snowy Hill. Along the path wait puzzles like Secret Squares and Leo's Dash, and Tug of war, where two children play on one screen.</p>
+          <p>Each walk takes Leo down one street, and Another street walks the next. Leo grows from Puppy to Top Dog, and new places open on the way, like Shell Beach and Snowy Hill. Times tables and Division have more games too, like Secret Squares, Leo's Dash and Tug of war. Two children can play on one screen. In Tug of war they race. In Pull together, in Plus and Minus, they are one team.</p>
           <p class="mh-gate__home"><a href="/">Back to Home</a></p>
         </div>
       </div>
@@ -189,7 +171,7 @@
     <div class="mh-grown__head"><h2 id="grown-title">For the grown-ups</h2></div>
     <ul class="mh-facts">
       <li><h3>A chart of every times-table fact</h3><p>It shows each fact as Fast, Known, Still learning or Not tried, so you can see where to help.</p></li>
-      <li><h3>Diplomas</h3><p>Pass one, and its certificate shows on screen in the app.</p></li>
+      <li><h3>Diplomas</h3><p>Pass one, and its certificate shows on screen in the app. Diplomas and the Speed test are timed. Practice and Fractions have no clock.</p></li>
       <li><h3>Misses are never red</h3><p>A wrong answer is never shown in red. In Plus and Minus, Times tables and Division the game shows the right answer instead, and in Practice the child types it in. In Fractions, a plain line says why the right answer is right.</p></li>
       <li><h3>Nothing collected</h3><p>No account, no ads, no tracking. Progress stays on your own device, and the app works without internet.</p></li>
       <li><h3>No AI, no chatbots</h3><p>Math Hound works like flashcards. A child sees a fact, answers it, and sees the right answer after a miss. Your child never chats with a chatbot or any computer helper.</p></li>

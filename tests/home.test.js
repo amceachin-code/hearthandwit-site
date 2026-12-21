@@ -433,14 +433,12 @@ test("the Math Hound page has no web-play link and links the web app only for pr
   for (const m of MH.matchAll(/href="https:\/\/timestables\.hearthandwit\.com([^"]*)"/g)) assert.match(m[1], /^\/(?:privacy|accessibility)\/$/, "links the web app at " + m[1]);
 });
 
-test("the four houses each keep their anchor, Pull together is named, and clickers are absent (Step 6)", () => {
+test("the four houses each keep their anchor, Fractions names its grades, and clickers are absent (Step 6)", () => {
   for (const id of ["plus", "times", "division", "fractions"]) assert.match(MH, new RegExp(`<li id="${id}" class="house--`), id);
   assert.doesNotMatch(MH.replace(/<!--[\s\S]*?-->/g, ""), /clicker/i);
-  const mh = text(MH);
-  assert.match(mh, /Pull together is for two children on one team/);
-  // The Fractions entry says what the claims table backs: grades 3 and 4, eight questions, and no clock.
-  const frac = MH.match(/<li id="fractions"[\s\S]*?<\/li>/)[0];
-  for (const w of ["grades 3 and 4", "Rounds are eight questions", "There is no clock"]) assert.ok(frac.includes(w), "the Fractions entry lacks: " + w);
+  // The Fractions sign says what the claims table backs: equal parts, number lines, and grades 3 and 4.
+  const frac = MH.match(/<li id="fractions"[\s\S]*?<\/li>/)[0].replace(/&nbsp;/g, " ");
+  for (const w of ["Equal parts, number lines", "Grades 3 and 4"]) assert.ok(frac.includes(w), "the Fractions sign lacks: " + w);
 });
 
 test("the Math Hound page has the Open Graph and Twitter tags, and the image is a 1200 by 630 PNG that exists (Step 6)", () => {
@@ -489,7 +487,7 @@ test("the clicker-only door and help rules are gone, and the tokens the clickers
 
 test("the Diplomas line names no website, since the Math Hound page sends no one there (D3)", () => {
   // Build 30's iOS app has no Print button (app.js, G.canPrint), so the printable diploma is only on the web version.
-  assert.match(MH, /<h3>Diplomas<\/h3><p>Pass one, and its certificate shows on screen in the app\.<\/p>/);
+  assert.match(MH, /<h3>Diplomas<\/h3><p>Pass one, and its certificate shows on screen in the app\. Diplomas and the Speed test are timed\. Practice and Fractions have no clock\.<\/p>/);
   assert.doesNotMatch(text(MH), /on the website/);
 });
 

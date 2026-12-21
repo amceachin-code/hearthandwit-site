@@ -66,7 +66,7 @@ Picture grounds sit behind a product's picture and never behind text: `--cn-tint
 
 Math Hound's scene colors (`--sky-*`, `--hill-back`, `--grass`, `--hedge`, `--tree`, `--trunk`, `--wood`, `--roof-*`) are for drawings and for the grounds under ink text in the scene band, never for text themselves. They are copied from `look-art.js` and `look.css`; if the app's change, change them here. `--sky-low` is `#e9f6fd`, the app's `--look-sky-low` (it was `#e4f3fb` until 2026-12-17). The `--roof-*` colors are used by no page since 2026-12-21, when the Math Hound page's houses became pictures.
 
-The Math Hound page's street adds `--road`, `--road-line`, `--kerb` and `--shade`, for drawings only, and two grounds that carry words: `--plank` (ink is 8.6 to 1 on it) and `--chalkboard` (`--on-chalkboard`, white, is 11.0 to 1 on it).
+The Math Hound page's street adds `--road`, `--road-line`, `--kerb` and `--shade`, for drawings only, and one ground that carries words: `--plank` (ink is 8.6 to 1 on it).
 
 Home's table has its own grounds and cloths: `--floor-tile` and `--floor-tile-2`, `--table-top`, `--table-edge` and `--table-shade`, `--linen`, and a cloth and a band for each mat (`--mat-blue`, `--mat-green`, `--mat-peach`, each with `-band`). Ink is 9.8 to 1 or better on all that carry words; `tokens.css` has each number and `tests/tokens.test.js` holds them at 7.
 
@@ -230,7 +230,7 @@ The tile itself is not a link and has no hover state, so its button and small li
 
 ### Play action
 
-Used once, on the Math Hound page ("Pick a house to start").
+Used once, on the Math Hound page ("See the four houses").
 
 **What it is.** The one thing a child should press on a page ("Play"): Math Hound yellow with ink words and a 2 px ink edge (`--lead-edge`), because yellow alone is 1.6 to 1 on paper. Class `.play`, on a link. Flat like the other buttons (no shadow), `--target-min` (48 px) tall, rounded by `--radius-pill`. At most one a screen.
 
@@ -283,20 +283,20 @@ The phone shape (`.clip--phone`) is used by no page since 2026-12-21; the Math H
 
 ## The Math Hound page's street
 
-The owner picked this page on 2026-12-21, after trying it on an iPhone (`design/round-7/decisions.md`). It is the app's home street opened up: the name, with Leo on the road; four houses with their front walls swung open; the park gate; and across the road the park, with the clips and the grown-ups' notes. All of it is in `math-hound.css`, which only this page loads. `tests/math-hound.test.js` holds the structure and `tests/browser/math-hound.test.js` measures the laid-out page.
+The owner picked this page on 2026-12-21, after trying it on an iPhone (`design/round-7/decisions.md`). The same day they had its opening doors taken out. It is the app's home street: the name, with Leo on the road; the app's four houses, doors shut, each with its words on one sign; the park gate; and across the road the park, with the clips and the grown-ups' notes. All of it is in `math-hound.css`, which only this page loads. `tests/math-hound.test.js` holds the structure and `tests/browser/math-hound.test.js` measures the laid-out page.
 
-- **One column.** The hero, the houses' heading, the clips and the noticeboard share `--col` and start their words `--col-pad` in. The street alone is wider (76rem), so the houses stand larger on a laptop.
-- **The hero.** The name and lead are ink on the sky. The one yellow action jumps to the houses; the store badge and the ten-minute link are beside it. Leo stands on the road at the right, or under the words where they do not fit side by side.
-- **The road shows twice**, at the top of the street and at its end. The houses between stand on a pavement with a lawn. The first lot's lawn runs on down behind every later row, so no sky shows between rows. That hillside is a box-shadow which the section clips: as a tall box it gave Safari 15 (no `overflow: clip`) something to scroll, and an anchor scrolled the houses out of sight. Keep Plus and Minus first, and give the street and the park no background.
-- **The houses.** Two to a row where two 21rem lots fit, never three, else one. The houses of a row are one height. Each is a roof (the picture) over a room (a drawing in three slices, so it never stretches). A chalkboard on the back wall holds the house's words and is as tall as they are.
-- **The wall above a board.** Where a taller neighbour leaves 104 px or more of it, a window hangs there. Division's hangs a window over a shelf of twelve treats in three jars. Times tables and Division also have a chalk sketch of their fact, which is a mask in forced colors, so it still shows.
-- **The front walls.** Each is a leaf on a side hinge, opened 97 degrees, so it stands beside the house and never over a board. Hinges go left, right, left, right, so leaves open away from each other. As a house comes up the screen its wall swings open with the scroll, and it is done by 25vh, before the board is where anyone reads. A house the address names (`#plus`, `#times`, `#division`, `#fractions`) is open at once.
-- **Still layout.** Under Reduce Motion, and in a browser without scroll timelines (Safari 15), every house stands open and nothing moves. Forced colors drop the walls.
-- **The house pictures** are `art/math-hound/street-house-*.png`. The roof, room and wall numbers in `math-hound.css` are percentages measured from those files, so a picture of another size or crop needs its own numbers. `house-*.png` are the same houses at 723 px with thicker lines, too small for a laptop's sharp screen.
-- **A fifth house** needs its own `house--` rule, a picture at the size of the others, and a room and wall drawing. The layout needs no change: it stands alone in the middle of the third row, at the size of its neighbours, hinged on the left. Tried on 2026-12-21 at 390, 820 and 1440 px.
+- **One column.** The hero, the houses' heading, the clips and the noticeboard share `--col` and start their words `--col-pad` in. The street alone is wider (76rem), so four houses fit a laptop at a good size.
+- **The hero.** The name and lead are ink on the sky. The one yellow action jumps to the houses; the store badge and the ten-minute link are beside it, and the houses have no links of their own. Leo stands on the road at the right, or under the words where they do not fit side by side.
+- **The road shows twice**, at the top of the street and at its end. The houses between stand on a pavement with a lawn. The first lot's lawn runs on down behind any later row, so no sky shows between rows. That hillside is a box-shadow which the section clips: as a tall box it gave Safari 15 (no `overflow: clip`) something to scroll, and an anchor scrolled the houses out of sight. Keep Plus and Minus first, and give the street and the park no background.
+- **The houses.** Four to a row once the street is 60rem wide, two where two 14.5rem lots fit, else one, and never three. The houses of a row are one height, with roofs and doors level.
+- **One sign a house.** Its name and one line, as real text on a white sign over the fact picture. Those are the only words a house has. A range ("Ages 5 to 7") is held together with no-break spaces, and every line is at reading grade 3 or under (`tests/kid-lines.json`).
+- **The slices.** Each house is the app's own drawing, cut so the wall can grow with the words: the roof, a plain band stretched behind the sign, the fact, and the foot with the door and windows. Only the plain band stretches, and all of them share one width and offset, so the outline is one straight line.
+- **Nothing moves.** The page has no animation, no transition and no 3D of its own, so Reduce Motion has nothing to change. A house's address (`#plus`, `#times`, `#division`, `#fractions`) still lands on it.
+- **The house pictures** are `art/math-hound/street-house-*.png`. The roof and slice numbers in `math-hound.css` are percentages measured from those files, so a picture of another size or crop needs its own numbers. `house-*.png` are the same houses at 723 px with thicker lines, too small for a laptop's sharp screen.
+- **A fifth house** needs its own `house--` rule with its slice numbers, and a picture at the size of the others. It would also leave one house alone in a row of its own at every width above a phone, so the row counts need a decision first.
 - **The park.** Drawn grass, a path from the kerb down, and trees along the far hedge. No words sit on the grass. Each clip is a screen on a wooden stand, its description lettered in ink on the plank: four and three to a row, two on a phone, one at 320 px and at the largest text sizes. The stands of a row share their tops, and a short one stands on longer posts. The grown-ups' facts are paper notes on a noticeboard; the two long notes are drawn last by `order`, and the markup keeps the reading order.
-- **Sizes.** Drawings are in px or vw, and anything with words is in rem. At the largest text sizes a board's words are held to 10vw, its name to 11vw and the two policy links to 9.5vw, so no word is split on a 390 px phone. Every link is a 48 px target.
-- **Weight and layers.** Each wall is two layers, a face and a back, and nothing keeps `will-change`. The page is held to 580 KB without its clips (`tests/browser/weight.test.js`).
+- **Sizes.** Drawings are in px or vw, and anything with words is in rem. At the largest text sizes the words on a sign and on the gate's board are held to a share of the window (`vw`), and so are the two policy links, so that no word is split on a 390 px phone. Every link is a 48 px target.
+- **Weight.** The page is held to 580 KB without its clips (`tests/browser/weight.test.js`).
 
 ## Larger Text (step 6.1)
 

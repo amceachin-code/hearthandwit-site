@@ -12,11 +12,6 @@ const path = require("node:path");
 const ROOT = path.join(__dirname, "..", "..");
 const CHROMIUM = process.env.CHROMIUM_PATH ||
   path.join(os.homedir(), "Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell");
-// Full Chromium, for tests that compare what is drawn (the headless shell now and then paints a swung wall flat). It falls
-// back to the shell where the full build is not cached. Set CHROMIUM_FULL_PATH on another machine.
-const FULL = process.env.CHROMIUM_FULL_PATH ||
-  path.join(os.homedir(), "Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing");
-const CHROMIUM_FULL = fs.existsSync(FULL) ? FULL : CHROMIUM;
 const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".mp4": "video/mp4" };
 
 /**
@@ -40,4 +35,4 @@ function serve(options = {}) {
   });
 }
 
-module.exports = { ROOT, CHROMIUM, CHROMIUM_FULL, serve };
+module.exports = { ROOT, CHROMIUM, serve };
