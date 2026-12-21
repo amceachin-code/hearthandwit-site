@@ -341,7 +341,7 @@ test("Home is a studio's page: its title, H1, description and social text say so
 test("Home shows two products as equals: two places, each with one picture, one H2 and its own way in", () => {
   assert.deepStrictEqual([...HOME.matchAll(/class="place place--([a-z]+)"/g)].map((m) => m[1]), ["mh", "ws", "next"]);
   const links = (html) => [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepStrictEqual(links(place("mh")), ["https://apps.apple.com/us/app/math-hound/id6832071385", "/math-hound/"]);
+  assert.deepStrictEqual(links(place("mh")), ["https://apps.apple.com/us/app/math-hound/id6832071385", "/math-hound/", "https://try.hearthandwit.com/"]);
   assert.deepStrictEqual(links(place("ws")), ["https://worksheets.hearthandwit.com/"]);
   for (const p of ["mh", "ws"]) {
     assert.equal((place(p).match(/<svg /g) || []).length, 1, p + " has one picture");
@@ -372,7 +372,8 @@ test("the promises come before the products", () => {
 
 test("Math Hound's place makes only the claims its privacy page and the build back (owner, 2026-12-18 and 2026-12-21)", () => {
   // No account and nothing sent (privacy page); offline (the iOS build loads its files from the app); no AI (the app has none).
-  assert.ok(place("mh").includes("There's no account to make, and no AI or chatbots. It works without internet, and progress stays on the device."));
+  // The app's price is said plainly beside the free worksheets, in the App Store text's own words (paid up front, nothing sold inside).
+  assert.ok(place("mh").includes("You buy it once. There's no account to make, and no AI or chatbots. It works without internet, and progress stays on the device."));
 });
 
 test("every sheet drawn on Home is one the worksheet maker prints, in its own title and layout", () => {
@@ -387,6 +388,8 @@ test("every sheet drawn on Home is one the worksheet maker prints, in its own ti
     // Every number in a stacked problem is the 6 or something 6 divides, since the maker prints no remainders.
     if (/^\d+$/.test(f)) assert.equal(Number(f) % 6, 0, f + " does not divide by 6");
   }
+  // True of the worksheet maker: its own tests/privacy.test.js bans every way of sending, and its privacy page says the same.
+  assert.ok(place("ws").includes("<p>There's nothing to sign up for, and nothing you type is sent anywhere.</p>"));
   assert.match(text(place("ws")), /a times table, division or color-by-number sheet/, "the words name all three kinds");
 });
 
@@ -506,12 +509,13 @@ test("Support offers no web play either: the web app is linked only for its priv
   assert.deepStrictEqual([...new Set(web)].sort(), ["https://timestables.hearthandwit.com/accessibility/", "https://timestables.hearthandwit.com/privacy/"]);
 });
 
-test("the Math Hound page offers the ten-minute web preview beside the store badge, and no other page or frame links it (owner, 2026-12-18; Home's went with its new design, 2026-12-21)", () => {
+test("Home and the Math Hound page each offer the ten-minute web preview once, by the store badge, and no other page or frame links it (owner, 2026-12-18 and 2026-12-21)", () => {
   const link = /<a class="hero2__try" href="https:\/\/try\.hearthandwit\.com\/">Try it for ten minutes<\/a>/;
   const frame = (html) => ((html.match(/<header class="top">[\s\S]*?<\/header>/) || [""])[0]) + ((html.match(/<footer id="support"[\s\S]*?<\/footer>/) || [""])[0]);
   for (const [name, html] of Object.entries(PAGES)) {
-    if (name === "math-hound/index.html") {
+    if (["index.html", "math-hound/index.html"].includes(name)) {
       assert.match(html, link, name);
+      assert.equal(html.split("try.hearthandwit.com").length, 2, name + " links the preview more than once");
       assert.doesNotMatch(frame(html), /try\.hearthandwit\.com/, name + "'s frame links the preview");
     } else {
       assert.doesNotMatch(html, /try\.hearthandwit\.com/, name + " links the preview");
