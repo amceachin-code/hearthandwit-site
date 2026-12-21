@@ -1,6 +1,7 @@
 /*
- * The words a child reads on Home stay at a low reading grade (launch plan, Step 5; the owner's priority for this audience
- * is plain language for ages 5 to 10). tests/kid-lines.json lists them. Sentences get a Flesch-Kincaid grade, a standard
+ * The words a child reads on the Math Hound page stay at a low reading grade (launch plan, Step 5; the owner's priority for
+ * this audience is plain language for ages 5 to 10). They were on Home until 2026-12-21, when Home became the studio's page
+ * for grown-ups. tests/kid-lines.json lists them. Sentences get a Flesch-Kincaid grade, a standard
  * formula from words per sentence and syllables per word; labels (house names, a button) are checked for length only,
  * because one long word makes the formula swing and a label is not a sentence.
  *
@@ -15,7 +16,7 @@ const path = require("node:path");
 
 const GRADE_CEILING = 3;
 const LINES = JSON.parse(fs.readFileSync(path.join(__dirname, "kid-lines.json"), "utf8"));
-const HOME = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+const MH = fs.readFileSync(path.join(__dirname, "..", "math-hound/index.html"), "utf8");
 
 /** Count syllables in an English word by vowel groups, a silent final e, and digits read aloud ("20" is two). */
 function syllables(word) {
@@ -54,8 +55,8 @@ test("the syllable and grade counter behaves on known cases", () => {
   assert.ok(grade("Mathematical operations necessitate considerable comprehension.") > 15);
 });
 
-test("every kid-facing line is on Home, so the list cannot drift from the page", () => {
-  const text = pageText(HOME);
+test("every kid-facing line is on the Math Hound page, so the list cannot drift from the page", () => {
+  const text = pageText(MH);
   for (const line of [...LINES.names, ...LINES.sentences]) assert.ok(text.includes(line), "not on the page: " + line);
 });
 

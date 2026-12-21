@@ -1,0 +1,117 @@
+/*
+ * Home's own layout, "Places at the table" (DESIGN.md, "Home: places at the table"). Only index.html loads it, after
+ * tokens.css, components.css and style.css, so the header, footer, buttons and type stay the ones every page shares.
+ *
+ * First the whole table, seen from above on a tiled floor; then the same table close up, running down the page, with a
+ * cloth across it and one placemat for each thing we make. A place is a section, and an empty one is laid at the end.
+ * Every shadow is flat and falls down and to the right, as from one lamp.
+ *
+ * Layout is intrinsic, as on every page: no width query, wrapping flex rows with a rem basis, so a phone and a big
+ * Larger Text size both get one column, and Safari 15 has every function used here.
+ */
+
+/* Every pressable part on this page is at least 48 px tall, the frame's links included (style.css gives those 44). */
+.top .brand, .top nav a, .foot a { min-height: var(--target-min); }
+/* The address stays inline, so the full stop after it follows its last letter when large text wraps it. min-height does
+ * nothing to an inline link, so its padding makes the 48 px; it adds no space between the lines. */
+.foot p a { padding-block: 14px; }
+/* A deeper ember than the other pages' links: --ember-deep is 6.4 to 1 on the footer's ground. */
+.foot a { color: var(--ember-ink); }
+
+/* The four links share one row on a phone, as the owner picked, so the table starts higher. There the words and the space
+ * around them are a little smaller (the vw clamps give every page's usual sizes from a tablet up). They fit at an
+ * iPhone's own 17 px root too. Under 20rem (a narrow phone, large text) they sit two by two; style.css explains the
+ * min-width. The links grow to fill a phone's row. On a wide row the empty ::before outgrows them and keeps them at the
+ * right; its width is 0 under 28rem. */
+.top nav { --nav-gap: clamp(0px, 2vw - 10px, var(--space-1)); gap: var(--nav-gap); }
+.top nav::before { content: ""; flex: 9999 0 0px; max-width: max(0px, calc((100% - 28rem) * 999)); }
+.top nav a {
+  flex: 1 1 auto; padding-inline: clamp(6px, 1.5vw, var(--space-3)); font-size: clamp(0.9375rem, 0.8rem + 0.6vw, var(--step-0));
+  min-width: min(calc(50% - 2 * var(--nav-gap)), max(0px, calc((20rem - 100%) * 999)));
+}
+
+/* ---------- The kitchen floor: large, quiet tiles ----------
+ * Clipped, so a mat's shadow can never widen the page. */
+.floor { overflow: hidden; background: conic-gradient(var(--floor-tile) 25%, var(--floor-tile-2) 0 50%, var(--floor-tile) 0 75%, var(--floor-tile-2) 0) 50% 0 / 192px 192px; }
+
+/* ---------- The opening: words, and the whole table ---------- */
+.open {
+  box-sizing: border-box; max-width: var(--page-max); margin-inline: auto; padding: clamp(20px, 4vw, var(--space-7)) var(--space-4);
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-7);
+}
+.open__words { flex: 1.1 1 19rem; min-width: 0; }
+/* The vw cap keeps the longest word on a phone's line at the largest text sizes (headings below do the same). */
+.open h1 { font-size: min(14vw, var(--step-4)); line-height: 1.04; margin: 0; text-wrap: balance; }
+.open p { margin: var(--space-4) 0 0; max-width: 27em; font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem); line-height: 1.45; }
+.whole { flex: 1 1 20rem; min-width: 0; max-width: 34rem; margin-inline: auto; height: auto; display: block; }
+
+/* Words drawn on the sheets of paper. Their px are the drawing's own units, so they scale with the picture and not with
+ * Larger Text; each drawing's description says what they are. Atkinson Hyperlegible is the face the worksheets print in. */
+.s-h { font: 700 15px var(--font-head); fill: var(--ink); }
+.s-f { font: 400 12.25px var(--mh-font-body); fill: var(--ink); text-anchor: end; }
+.s-s { font: 400 8.5px var(--mh-font-body); fill: var(--ink-soft); }
+
+/* ---------- The same table close up, filling the window ----------
+ * A straight far edge at the top, its front edge at the foot. */
+.table { padding: clamp(24px, 3vw, 40px) 0 clamp(32px, 5vw, var(--space-8)); background: var(--table-top) url("art/home/wood.svg?v=1") 50% 0; border-bottom: 14px solid var(--table-edge); }
+
+/* The runner: a linen cloth laid right across the table, a thick and a thin ember stripe woven along each side. It holds
+ * the promises, before the products. */
+.runner {
+  padding: 26px 0; box-shadow: 0 8px 0 var(--table-shade);
+  background:
+    linear-gradient(var(--ember) 0 0) 0 8px / 100% 5px no-repeat, linear-gradient(var(--ember) 0 0) 0 17px / 100% 2px no-repeat,
+    linear-gradient(var(--ember) 0 0) 0 calc(100% - 8px) / 100% 5px no-repeat, linear-gradient(var(--ember) 0 0) 0 calc(100% - 17px) / 100% 2px no-repeat,
+    var(--linen);
+}
+.runner__in {
+  box-sizing: border-box; max-width: var(--page-max); margin-inline: auto; padding: clamp(12px, 2.5vw, 28px) var(--space-4);
+  display: flex; flex-wrap: wrap; gap: var(--space-2) clamp(var(--space-6), 5vw, var(--space-8)); align-items: flex-start;
+}
+.runner__in > div { flex: 1 1 20rem; min-width: 0; }
+.runner h2 { font-size: min(12vw, var(--step-3)); margin: 0; flex: 1 0 100%; min-width: 0; }
+.runner p, .place p { text-wrap: pretty; }
+.runner p { margin-bottom: var(--space-3); }
+.runner .lead { line-height: 1.45; color: var(--ink); }
+.runner__in > * > p:last-child { margin-bottom: 0; }
+
+/* ---------- The places ----------
+ * Set as they are on the small table: two side by side and the empty one across the end; one under another on a phone. */
+.places { box-sizing: border-box; max-width: var(--page-max); margin: clamp(36px, 5vw, var(--space-8)) auto 0; padding-inline: var(--space-4); display: flex; flex-wrap: wrap; gap: 36px clamp(20px, 2.4vw, 28px); }
+/* A placemat: its cloth, and a darker band woven near each end. */
+.place {
+  box-sizing: border-box; flex: 1 1 min(100%, 22rem); min-width: 0; position: relative; margin-block: 8px;
+  display: flex; flex-wrap: wrap; align-content: flex-start; align-items: center; gap: var(--space-3) var(--space-6); padding: 28px clamp(16px, 2.2vw, 32px) 32px;
+  background: linear-gradient(var(--mat-band) 0 0) 0 9px / 100% 5px no-repeat, linear-gradient(var(--mat-band) 0 0) 0 calc(100% - 9px) / 100% 5px no-repeat, var(--mat);
+  box-shadow: 5px 13px 0 var(--table-shade);
+}
+.place--mh { --mat: var(--mat-blue); --mat-band: var(--mat-blue-band); }
+.place--ws { --mat: var(--mat-green); --mat-band: var(--mat-green-band); }
+.place--next { --mat: var(--mat-peach); --mat-band: var(--mat-peach-band); }
+/* The fringe at each end of a mat. */
+.place::before, .place::after { content: ""; position: absolute; left: 0; right: 0; height: 8px; background: repeating-linear-gradient(90deg, var(--mat) 0 3px, transparent 3px 6px); }
+.place::before { bottom: 100%; }
+.place::after { top: 100%; }
+/* The empty place sits in the middle of its end, between the mug and the bowl, as on the small table. Where the row is
+ * under 60rem wide (a phone, a tablet, or large text) the clamp gives 0, so the mug and bowl shrink to nothing and the
+ * mat takes the row. */
+.end { flex: 1 0 100%; min-width: 0; display: flex; align-items: center; justify-content: space-between; }
+.end .place { max-width: calc(100% - 2 * clamp(0px, (100% - 60rem) * 999, 200px)); }
+.side { flex: none; width: clamp(0px, (100% - 60rem) * 999, 168px); height: auto; }
+
+.pic { flex: 1 1 17rem; min-width: 0; max-width: 26rem; margin-inline: auto; height: auto; display: block; }
+.pic--next { flex-basis: 14rem; max-width: 21rem; }
+.place__words { flex: 1 1 17rem; min-width: 0; }
+.place h2 { text-wrap: balance; font-size: min(12vw, clamp(1.625rem, 1.5rem + 0.5vw, 1.875rem)); margin-bottom: var(--space-2); }
+.place p { margin-bottom: var(--space-3); line-height: 1.5; }
+.place p:last-child { margin-bottom: 0; text-wrap: balance; }
+/* The 12 px gap is also the clear space Apple asks for around its badge. The narrower button padding lets the badge and
+ * its button share a line on a phone. */
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding-top: var(--space-1); }
+/* When large text wraps a button's words they are centered, and the corner stops at 28 px, so no letter meets the curve.
+ * On one line the corner is still the full pill. */
+.acts .press { box-sizing: border-box; padding: var(--space-2) 14px; text-align: center; border-radius: min(var(--radius-pill), 28px); }
+.acts .badge img { max-width: 100%; }
+
+/* Without color and shadow a mat and the cloth would vanish, so each keeps an edge. */
+@media (forced-colors: active) { .place, .runner { border: 2px solid CanvasText; } }

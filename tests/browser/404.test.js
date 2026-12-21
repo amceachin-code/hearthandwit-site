@@ -27,7 +27,7 @@ test("an unknown path returns the 404 page, its home link works, and axe passes 
     for (const v of result.violations) failures.push(`${v.id} (${v.impact}) at ${width}`);
     // The home link, reached by its words, leads to the home page.
     await Promise.all([page.waitForURL(base + "/"), page.getByRole("link", { name: "Go to the home page" }).click()]);
-    if (!(await page.textContent("h1")).includes("Math you can play")) failures.push("the home link did not reach Home at " + width);
+    if (!(await page.textContent("h1")).includes("A small app studio")) failures.push("the home link did not reach Home at " + width);
     await page.close();
   }
   assert.deepStrictEqual(failures, []);

@@ -69,7 +69,7 @@ test("each clip is a small H.264 MP4 with a poster and a README entry, and nothi
   }
 });
 
-// ---------- Clip rows on Home and the Math Hound page ----------
+// ---------- Clip rows on the Math Hound page ----------
 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const strip = (html) => html.replace(/<!--[\s\S]*?-->/g, "");
@@ -82,11 +82,12 @@ function clipsOf(html) {
   return out;
 }
 
-test("Home shows two clips and the Math Hound page seven, each set up the way the plan says", () => {
-  const home = clipsOf(read("index.html")), mh = clipsOf(read("math-hound/index.html"));
-  assert.deepStrictEqual(home.map((c) => c.attrs.match(/src="\/video\/([^.]+)/)[1]), ["walk-iphone", "home-iphone"]);
+test("the Math Hound page shows seven clips, each set up the way the plan says, and Home shows none", () => {
+  // Home shows three of the clips' posters as still pictures on drawn screens (owner, 2026-12-21), so nothing there plays.
+  assert.doesNotMatch(strip(read("index.html")), /<video/);
+  const mh = clipsOf(read("math-hound/index.html"));
   assert.deepStrictEqual(mh.map((c) => c.attrs.match(/src="\/video\/([^.]+)/)[1]), ["walk-ipad", "home-ipad", "fractions-street-ipad", "fractions-same-ipad", "dash-ipad", "tug-ipad", "balloons-ipad"]);
-  for (const c of [...home, ...mh]) {
+  for (const c of mh) {
     // Native controls, muted, looping, inline, nothing loaded but the first frame's data, a poster, and never autoplay.
     for (const a of ["controls", "muted", "loop", "playsinline", 'preload="metadata"', "poster=", "width=", "height="]) assert.ok(c.attrs.includes(a), `${c.id}: missing ${a}`);
     assert.doesNotMatch(c.attrs, /autoplay/, c.id + " autoplays");
@@ -97,13 +98,28 @@ test("Home shows two clips and the Math Hound page seven, each set up the way th
 
 test("the dog is named in a caption only where the recording shows him by name", () => {
   const readme = read("video/README.md");
-  for (const html of [read("index.html"), read("math-hound/index.html")]) {
+  for (const html of [read("math-hound/index.html")]) {
     for (const c of clipsOf(html)) {
       const slug = c.attrs.match(/src="\/video\/([^.]+)/)[1];
       const shown = /shown on screen in this clip: yes/.test(readme.split("## " + slug + "\n")[1].split("\n## ")[0]);
       if (!shown) assert.doesNotMatch(c.caption, /\bLeo\b/, `${slug}'s caption names the dog, but he is not shown by name`);
     }
   }
+});
+
+test("Home's drawn screens keep the same rule: a picture's description names the dog only where the recording does", () => {
+  const readme = read("video/README.md");
+  let checked = 0;
+  for (const [svg] of strip(read("index.html")).matchAll(/<svg [\s\S]*?<\/svg>/g)) {
+    const slugs = [...svg.matchAll(/<image href="\/video\/([^.]+)\.jpg/g)].map((m) => m[1]);
+    if (!slugs.length) continue;
+    checked++;
+    const title = svg.match(/<title [^>]*>([^<]+)<\/title>/)[1];
+    // A drawing may hold two screens under one description, so one screen without his name is enough to keep it out.
+    const shown = slugs.every((s) => /shown on screen in this clip: yes/.test(readme.split("## " + s + "\n")[1].split("\n## ")[0]));
+    if (!shown) assert.doesNotMatch(title, /\bLeo\b/, slugs.join(" and "));
+  }
+  assert.equal(checked, 2, "the whole table and Math Hound's place");
 });
 
 // ---------- Launch check (Step 11): posters sized for how big they show ----------
@@ -124,6 +140,12 @@ function jpegSize(buf) {
   return null;
 }
 
+test("the posters on Home's drawn screens are at most 764 px wide too", () => {
+  const drawn = [...strip(read("index.html")).matchAll(/<image href="\/([^"?]+)\?v=\d+"/g)].map((m) => m[1]);
+  assert.deepStrictEqual(drawn, ["video/home-ipad.jpg", "video/tug-ipad.jpg", "video/walk-iphone.jpg"]);
+  for (const f of drawn) assert.ok(jpegSize(fs.readFileSync(path.join(ROOT, f))).width <= 764, f);
+});
+
 test("jpegSize reads a real poster and finds nothing in a file that is not a JPEG", () => {
   assert.deepStrictEqual(jpegSize(fs.readFileSync(path.join(VIDEO, "balloons-ipad.jpg"))), { width: 764, height: 994 });
   assert.strictEqual(jpegSize(Buffer.from("not a jpeg at all, just some words")), null);
@@ -132,7 +154,7 @@ test("jpegSize reads a real poster and finds nothing in a file that is not a JPE
 test("every poster is at most 764 px wide and has its clip's shape (the Math Hound page's 600 KB budget)", () => {
   // Every browser fetches every poster when the page opens, so a full-size poster costs page weight for nothing.
   // A clip shows at most about 382 CSS px wide, and 764 px covers that on a 2x screen.
-  for (const html of [read("index.html"), read("math-hound/index.html")]) {
+  for (const html of [read("math-hound/index.html")]) {
     for (const tag of html.match(/<video\b[^>]*>/g)) {
       const poster = tag.match(/poster="\/([^"?]+)/)[1];
       const { width, height } = jpegSize(fs.readFileSync(path.join(ROOT, poster)));

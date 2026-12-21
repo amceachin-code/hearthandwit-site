@@ -1,0 +1,87 @@
+/* Kitchen table 3, "Places at the table". First the whole table, seen from above on a tiled floor; then the same table
+ * close up, running down the page, with a cloth across it and one placemat for each thing. A place is a section, and an
+ * empty one is laid at the end. Every shadow falls down and to the right. Layout is intrinsic: no width queries. */
+:root { --shade: rgba(95, 55, 19, 0.26); --wood: #eed3a9; --wood-edge: #c1935c; --tile: #f8efe1; --tile-2: #f5e9d8; --linen: #fffaf1; }
+
+/* Header: at a phone's width the four links share one row; under 20rem of room they sit two by two. */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-4);
+  padding-block: var(--space-1); padding-inline: max(var(--space-4), calc((100% - var(--page-max)) / 2 + var(--space-4))); background: var(--paper); }
+.brand { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 48px; color: var(--ink); text-decoration: none; font-size: var(--step-1); }
+.brand img { flex: none; }
+.top nav { flex: 1 1 auto; display: flex; flex-wrap: wrap; justify-content: space-between; max-width: 27rem; margin-inline: calc(-1 * var(--space-2)); }
+.top nav a { box-sizing: border-box; display: inline-flex; align-items: center; min-height: 48px; padding-inline: var(--space-2);
+  min-width: min(50%, max(0px, calc((20rem - 100%) * 999))); overflow-wrap: anywhere;
+  color: var(--ink); font-size: 0.9375rem; font-weight: 600; text-decoration: none; border-radius: var(--radius-sm); }
+.top nav a:hover, .top nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--ember); text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
+
+/* The kitchen floor: large, quiet tiles. */
+.floor { overflow: hidden; background: conic-gradient(var(--tile) 25%, var(--tile-2) 0 50%, var(--tile) 0 75%, var(--tile-2) 0) 50% 0 / 192px 192px; }
+
+/* The opening: words, and the whole table. */
+.open { box-sizing: border-box; max-width: var(--page-max); margin-inline: auto; padding: clamp(20px, 4vw, var(--space-7)) var(--space-4) clamp(20px, 4vw, var(--space-7));
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-7); }
+.open__words { flex: 1.1 1 19rem; min-width: 0; }
+.open h1 { font-size: min(14vw, clamp(2.25rem, 1.5rem + 3vw, 3.75rem)); line-height: 1.04; text-wrap: balance; }
+.open p { margin: var(--space-4) 0 0; max-width: 27em; font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem); line-height: 1.45; }
+.whole { flex: 1 1 20rem; min-width: 0; max-width: 34rem; margin-inline: auto; height: auto; display: block; }
+.s-h { font: 700 16px "Bricolage Grotesque", sans-serif; fill: #17202b; }
+.s-f { font: 400 12.25px "Atkinson Hyperlegible", sans-serif; fill: #17202b; text-anchor: end; }
+.s-s { font: 400 8.5px "Atkinson Hyperlegible", sans-serif; fill: #465060; }
+.s-n { font: 400 9.5px "Atkinson Hyperlegible", sans-serif; fill: #465060; text-anchor: middle; }
+
+/* The same table close up, filling the window: a straight far edge at the top, its front edge at the foot. */
+.table { padding: clamp(24px, 3vw, 40px) 0 clamp(32px, 5vw, var(--space-8)); background: var(--wood) url("wood.svg") 50% 0; border-bottom: 14px solid var(--wood-edge); }
+
+/* The runner: a linen cloth laid right across the table. */
+.runner { padding: 26px 0; box-shadow: 0 8px 0 var(--shade);
+  background: linear-gradient(var(--ember) 0 0) 0 8px / 100% 5px no-repeat, linear-gradient(var(--ember) 0 0) 0 17px / 100% 2px no-repeat,
+    linear-gradient(var(--ember) 0 0) 0 calc(100% - 8px) / 100% 5px no-repeat, linear-gradient(var(--ember) 0 0) 0 calc(100% - 17px) / 100% 2px no-repeat, var(--linen); }
+.runner__in { box-sizing: border-box; max-width: var(--page-max); margin-inline: auto; padding: clamp(12px, 2.5vw, 28px) var(--space-4);
+  display: flex; flex-wrap: wrap; gap: var(--space-2) clamp(var(--space-6), 5vw, var(--space-8)); align-items: flex-start; }
+.runner__in > div { flex: 1 1 20rem; min-width: 0; }
+.runner h2 { font-size: min(12vw, var(--step-3)); margin: 0; flex: 1 0 100%; min-width: 0; }
+.runner p, .place p { text-wrap: pretty; }
+.runner p { margin-bottom: var(--space-3); }
+.runner .lead { font-size: var(--step-1); line-height: 1.45; }
+.runner__in > * > p:last-child { margin-bottom: 0; }
+
+/* The places, set as they are on the small table: two side by side and the empty one across the end. One under another
+ * on a phone. */
+.places { box-sizing: border-box; max-width: var(--page-max); margin: clamp(36px, 5vw, var(--space-8)) auto 0; padding-inline: var(--space-4); display: flex; flex-wrap: wrap; gap: 36px clamp(20px, 2.4vw, 28px); }
+.place { --cloth: #b5cfd9; --band-c: #7ea5b5; box-sizing: border-box; flex: 1 1 min(100%, 22rem); min-width: 0; position: relative; margin-block: 8px;
+  display: flex; flex-wrap: wrap; align-content: flex-start; align-items: center; gap: var(--space-3) var(--space-6); padding: 28px clamp(16px, 2.2vw, 32px) 32px;
+  background: linear-gradient(var(--band-c) 0 0) 0 9px / 100% 5px no-repeat, linear-gradient(var(--band-c) 0 0) 0 calc(100% - 9px) / 100% 5px no-repeat, var(--cloth);
+  box-shadow: 5px 13px 0 var(--shade); }
+.place--ws { --cloth: #c3d2ab; --band-c: #93aa74; }
+.place--next { --cloth: #edbf9f; --band-c: #cf8a5e; }
+/* The empty place sits in the middle of its end, between the mug and the bowl, as on the small table. Where the row is
+ * under 60rem wide (a phone, a tablet, or large text) the mug and bowl shrink to nothing and the mat takes the row. */
+.end { flex: 1 0 100%; min-width: 0; display: flex; align-items: center; justify-content: space-between; }
+.end .place { max-width: calc(100% - 2 * clamp(0px, (100% - 60rem) * 999, 200px)); }
+.side { flex: none; width: clamp(0px, (100% - 60rem) * 999, 168px); height: auto; }
+/* The fringe at each end of a mat. */
+.place::before, .place::after { content: ""; position: absolute; left: 0; right: 0; height: 8px; background: repeating-linear-gradient(90deg, var(--cloth) 0 3px, transparent 3px 6px); }
+.place::before { bottom: 100%; }
+.place::after { top: 100%; }
+.pic { flex: 1 1 17rem; min-width: 0; max-width: 26rem; margin-inline: auto; height: auto; display: block; }
+.pic--next { flex-basis: 14rem; max-width: 21rem; }
+.place__words { flex: 1 1 17rem; min-width: 0; }
+.place h2 { text-wrap: balance; font-size: min(12vw, clamp(1.625rem, 1.5rem + 0.5vw, 1.875rem)); margin-bottom: var(--space-2); }
+.place p { margin-bottom: var(--space-3); line-height: 1.5; }
+.place p:last-child { margin-bottom: 0; text-wrap: balance; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding-top: var(--space-1); }
+.press { box-sizing: border-box; padding: var(--space-2) 14px; border-radius: 24px; }
+.badge img { max-width: 100%; }
+
+/* Footer */
+.foot { background: var(--paper); }
+.foot__inner { box-sizing: border-box; max-width: var(--page-max); margin-inline: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-5); padding: var(--space-6) var(--space-4); }
+.foot__inner > * { min-width: 0; }
+.foot h2 { font-size: var(--step-2); }
+.foot p { margin: 0; }
+.foot a { display: inline-flex; align-items: center; min-height: 48px; overflow-wrap: anywhere; color: #8a2f0e; }
+.foot__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; column-gap: var(--space-5); }
+.foot__mark .wordmark { display: block; font-size: var(--step-2); }
+.foot__line { font-size: var(--step--1); color: var(--ink-soft); }
+
+@media (forced-colors: active) { .place, .runner { border: 2px solid CanvasText; } }

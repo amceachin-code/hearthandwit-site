@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="1200" viewBox="0 0 520 1200">
+<!-- Four boards running down the table. The tile repeats, so every line meets itself at the edges. -->
+<path fill="#eed3a9" d="M0 0h520v1200H0z"/><path fill="#e9cb9d" d="M130 0h130v1200H130z"/><path fill="#f1d9b3" d="M390 0h130v1200H390z"/>
+<path fill="none" stroke="#ddbb8a" stroke-width="2" d="M1 0v1200M130 0v1200M260 0v1200M390 0v1200M0 1130h130M130 340h130M260 720h130M390 210h130"/>
+</svg>

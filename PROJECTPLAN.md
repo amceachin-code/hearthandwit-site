@@ -846,6 +846,16 @@ With Cornice off the page, the promises could no longer speak of a ski map or sk
 
 When the shop opens, its own privacy note says what Etsy keeps and that addresses are used only to ship.
 
+#### The promises (2026-12-21)
+
+Home became the page of a small, mindful app studio (`design/round-7/decisions.md`), and the owner picked the design "Places at the table" with its words. The promises are now under "What mindful means here", before the products. They say what the ones above said, in three paragraphs: the opening speaks of everything we make, "Your stuff stays yours." is gone, and the privacy sentence is unchanged. These words replace the ones above on the page:
+
+> Everything we make is meant to be used with care, a little at a time, alongside someone you like.
+>
+> There are no ads, no streaks to keep alive and no buzzing reminders. Our apps never send your data anywhere, so we never see it, and we never sell or share it.
+>
+> When you're done, put it down and go have fun.
+
 ### Step 4. Build the pages
 
 - 4.0 Design system to round 4's choice: Bricolage Grotesque and Figtree into `fonts/` (OFL, with their licenses), the frame tokens and components changed as "The choice" above lists, Math Hound's tokens kept for its own pages, `DESIGN.md` and `tests/tokens.test.js` updated. **Check:** `node --test tests/*.test.js` passes, and the contrast pairs include white text on each door panel color.

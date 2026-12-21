@@ -3,7 +3,7 @@
 The rules every page of hearthandwit.com follows (PROJECTPLAN.md, steps 1 and 4.0). Two files carry them:
 
 - `tokens.css`: every color, type role, size, space, radius, and duration. Pages never write a raw hex or a one-off size.
-- `components.css`: the parts below, built only from the tokens. It loads after `tokens.css`; each page's own stylesheet does layout and nothing else.
+- `components.css`: the parts below, built only from the tokens. It loads after `tokens.css`; `style.css` (every page) and `home.css` (Home only) do layout and nothing else.
 
 Two tests hold the rules. `tests/tokens.test.js` checks the contrast of every text pair, the type roles, the font licenses, and Less motion. `tests/components.test.js` checks that the components use no raw colors, that Math Hound's look stays on its sign board and the one play action, that buttons are flat, that every pressable part is at least 44 px tall (the play action 48), that no stylesheet has a container query or a px width in a media query, and that each new part has a forced-colors rule. Run `node --test tests/*.test.js` after any change.
 
@@ -23,6 +23,18 @@ Before the app's public launch the owner chose "scene bands" (round 5, design-sy
 - **Math Hound's faces stay out of the frame's type.** Headings, buttons, and body text use Bricolage Grotesque and Figtree everywhere, including on the scene band.
 - **Nothing moves on its own.** A clip has a poster and the browser's own controls, with no autoplay; under Less motion nothing differs, because nothing started.
 
+### Home: places at the table (owner, 2026-12-21)
+
+Home is the studio's page. It is a kitchen table: first the whole table from above, then the same table close up, with one placemat for each thing we make. Source and decisions are in `design/round-7/`; the layout is `home.css`, which only Home loads.
+
+- **The products are equals.** Each has one mat (`section.place`), the same size, with one picture, one `h2`, and its own way in. A new product gets a mat of its own, not a bigger one.
+- **The empty place** (`.place--next`) says there is more to come. It has no link, and nothing unreleased is named or hinted at.
+- **The promises come first**, on the linen cloth (`.runner`) that crosses the table before the products.
+- **Words on the floor, the linen and the mats are ink.** Ink-soft and `--ember-deep` links fall under 7 to 1 on the mats, so neither goes there. No words sit on the wood.
+- **Shadows are flat** (`--table-shade`) and fall down and to the right.
+- **Pictures are inline SVG**, each with one description and its raw colors inside the drawing. The screens are real posters from `video/`. A drawn worksheet must be one the maker prints, in its own title and layout.
+- The frame is the same header, footer, buttons and type as every page, with three differences in `home.css`: its links are 48 px tall, the four nav links share one row on a phone, and the footer's links are `--ember-ink`.
+
 ## Tokens
 
 ### Color
@@ -38,6 +50,7 @@ Before the app's public launch the owner chose "scene bands" (round 5, design-sy
 | `--control-edge` | `#7a6f62` | The edge of a control that needs one, such as a quiet button |
 | `--ember` | `#c2481a` | The ampersand, a door's arrow, large display text only |
 | `--ember-deep` | `#9a3510` | Links, small ember text, the eyebrow line |
+| `--ember-ink` | `#8a2f0e` | Home's footer links, at 7 to 1 on the band |
 
 Each product has a color, a deep shade for its button's hover and pressed ground, and a fixed text color for words on both:
 
@@ -51,7 +64,9 @@ Each product has a color, a deep shade for its button's hover and pressed ground
 
 Picture grounds sit behind a product's picture and never behind text: `--cn-tint` (`#e9ecd9`, a light moss for Cornice's tile, so the screen carries the color), `--print-ground` (`#eef1f5`, behind clicker renders and photos), and `--cn-contour` (the faint cream lines on Cornice's door panel).
 
-Math Hound's scene colors (`--sky-*`, `--hill-back`, `--grass`, `--hedge`, `--tree`, `--trunk`, `--wood`, `--roof-*`) are for drawings and for the grounds under ink text in the scene band, never for text themselves. They are copied from `look-art.js` and `look.css`; if the app's change, change them here. `--sky-low` is `#e9f6fd`, the app's `--look-sky-low` (it was `#e4f3fb` until 2026-12-17). `--roof-frac` is the Fractions house's roof, used on Home's card art and the Math Hound page's Fractions entry since round 6.
+Math Hound's scene colors (`--sky-*`, `--hill-back`, `--grass`, `--hedge`, `--tree`, `--trunk`, `--wood`, `--roof-*`) are for drawings and for the grounds under ink text in the scene band, never for text themselves. They are copied from `look-art.js` and `look.css`; if the app's change, change them here. `--sky-low` is `#e9f6fd`, the app's `--look-sky-low` (it was `#e4f3fb` until 2026-12-17). `--roof-frac` is the Fractions house's roof, used on the Math Hound page's Fractions entry since round 6.
+
+Home's table has its own grounds and cloths: `--floor-tile` and `--floor-tile-2`, `--table-top`, `--table-edge` and `--table-shade`, `--linen`, and a cloth and a band for each mat (`--mat-blue`, `--mat-green`, `--mat-peach`, each with `-band`). Ink is 9.8 to 1 or better on all that carry words; `tokens.css` has each number and `tests/tokens.test.js` holds them at 7.
 
 New with the launch revision: `--video-ground` and `--video-on` (the ink stage behind a clip and its glyphs), `--play-ground`, `--play-on`, `--play-edge` (a control drawn over a picture), `--lead-edge` (the play action's 2 px ink edge), `--target-min` (48 px, the least height of a pressable part), `--press-sink` (how far a sign board sinks when pressed; 0 under Less motion), `--ratio-ipad` and `--ratio-phone` (the two picture frames), `--radius-shot`, and `--shadow-shot`.
 
@@ -115,7 +130,7 @@ All nine font files are in `fonts/`, each family with its license: `OFL-Bricolag
 
 ### Doors
 
-**What it is.** The home page's way in: a list of white cards, one per theme, each card a single link. A picture panel shows the theme in its product's own look; beside it are the theme's name, what is in it, and an arrow. The panel sits at the left of each door, and the doors wrap side by side as the room allows (each wants 20rem), with no query: a narrow screen or a big text size gives one door a row.
+**What it is.** A way in to a theme or a page: a list of white cards, one per theme, each card a single link. A picture panel shows the theme in its product's own look; beside it are the theme's name, what is in it, and an arrow. The panel sits at the left of each door, and the doors wrap side by side as the room allows (each wants 20rem), with no query: a narrow screen or a big text size gives one door a row.
 
 | Part | Class | Holds |
 |---|---|---|
@@ -147,6 +162,8 @@ No panel has an edge between picture and words. The Math Hound panel had an ink 
 ```
 
 ### Product tile
+
+The worksheets' ground (`.tile--ws`) is used by no page since 2026-12-21; the clickers page uses the tile.
 
 **What it is.** One product: a picture on the product's ground, its name with the app's icon, two or three lines, its button, and small links. It holds any kind of product: a screen, a map, or a photo of a print. The picture area is always 260 px tall, so tiles in a row line up.
 
@@ -211,6 +228,8 @@ The tile itself is not a link and has no hover state, so its button and small li
 
 ### Play action
 
+Used by no page since 2026-12-21.
+
 **What it is.** The one thing a child should press on a page ("Play"): Math Hound yellow with ink words and a 2 px ink edge (`--lead-edge`), because yellow alone is 1.6 to 1 on paper. Class `.play`, on a link. Flat like the other buttons (no shadow), `--target-min` (48 px) tall, rounded by `--radius-pill`. At most one a screen.
 
 | State | Looks | Behaves |
@@ -224,6 +243,8 @@ The tile itself is not a link and has no hover state, so its button and small li
 **What it is.** A screenshot of the app as a picture: hairline, `--radius-shot` corners, `--shadow-shot`, a caption under it. Class `.shot` on a `figure`, with `.shot--ipad` (4 to 3) or `.shot--phone` (9 to 19.5, at most 20rem wide). No device bezel and no label over the picture; the picture already carries the app's own ink edge. **Accessibility.** The `alt` says what a blind visitor would miss: the houses, the dog, what presses. The caption states the same fact in words.
 
 ### Clip
+
+The phone shape (`.clip--phone`) is used by no page since 2026-12-21; the Math Hound page uses the iPad one.
 
 **What it is.** A short gameplay video, self-hosted, on an ink stage. `figure.clip` holds `.clip__stage` with a `video` (muted, `loop`, `playsinline`, `poster`, `preload="metadata"`, **the browser's own `controls`, no `autoplay`**) and a `figcaption` that says what the clip shows. `.clip--ipad` (4 to 3) and `.clip--phone` (9 to 19.5). No script: the native controls are the visitor's pause button on every device, and the poster shows until they press play, so under Less motion and in Low Power Mode nothing moves on its own. A clip with sound would need a captions track.
 
@@ -254,10 +275,10 @@ The tile itself is not a link and has no hover state, so its button and small li
 - Load `tokens.css`, then `components.css`, then the page's own stylesheet, each with a `?v=` tag raised on every change (GitHub Pages lets browsers cache for ten minutes).
 - No raw colors or sizes in a page stylesheet. A new need is a new token here, with a row in the test if it carries text.
 - Math Hound's tokens (`--mh-*`) only on Math Hound's own pictures and pages, the sign board, and the play action (the frame rule above).
-- No layout query of any kind: no `@container` rule and no px width in a `@media` rule. Layout is intrinsic (`repeat(auto-fit, minmax(min(100%, Nrem), 1fr))`). Lists that must not leave one item alone on a line (the trust list, the house cards, the facts, the clips) are wrapping flex rows whose item basis picks the column count against a rem threshold; the rule and the counts are in `style.css`, "Rows that never leave one item alone". The phone nav gets its two by two from a min-width on each link (`.top nav a`).
+- No layout query of any kind: no `@container` rule and no px width in a `@media` rule. Layout is intrinsic (`repeat(auto-fit, minmax(min(100%, Nrem), 1fr))`). Lists that must not leave one item alone on a line (the houses, the facts, the clips) are wrapping flex rows whose item basis picks the column count against a rem threshold; the rule and the counts are in `style.css`, "Rows that never leave one item alone". The phone nav gets its two by two from a min-width on each link (`.top nav a`).
 - No outside requests: fonts, art, and scripts come from this site. A link to Etsy, the App Store, or TestFlight is a plain link and loads nothing until pressed.
 - Every page keeps a skip link first in the Tab order, one `main`, and headings in order.
 
 ## Larger Text (step 6.1)
 
-On an iPhone or iPad the root size comes from the device's Larger Text setting (`font: -apple-system-body` on `html`, only where `-webkit-touch-callout` exists, because the same keyword is a fixed 13 px on a Mac). Every rem follows it: 17 px at the default setting, up to 53 px at the largest accessibility size. So the layout never measures in px, and since the launch revision it has no breakpoints at all: grids say `repeat(auto-fit, minmax(min(100%, Nrem), 1fr))`, so as the text grows fewer columns fit and a big size gets one column (Safari 15 on an old iPad has no container queries, and a px or em media query ignores the Larger Text setting). The minimum is capped at 100% so a track cannot outgrow the page, a long word may break (`overflow-wrap`), and a button's corners are in em. Words drawn inside a picture (the worksheet) use `--art-label`, a fixed 14 px, because they are part of the picture.
+On an iPhone or iPad the root size comes from the device's Larger Text setting (`font: -apple-system-body` on `html`, only where `-webkit-touch-callout` exists, because the same keyword is a fixed 13 px on a Mac). Every rem follows it: 17 px at the default setting, up to 53 px at the largest accessibility size. So the layout never measures in px, and since the launch revision it has no breakpoints at all: grids say `repeat(auto-fit, minmax(min(100%, Nrem), 1fr))`, so as the text grows fewer columns fit and a big size gets one column (Safari 15 on an old iPad has no container queries, and a px or em media query ignores the Larger Text setting). The minimum is capped at 100% so a track cannot outgrow the page, a long word may break (`overflow-wrap`), and a button's corners are in em. Words drawn inside a picture (Home's worksheets) are SVG text in the drawing's own units, so they scale with the picture and not with the text setting; the picture's description says what they are. `--art-label` and `--art-sheet`, for a sheet drawn in HTML, are used by no page since 2026-12-21.
