@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="1200" viewBox="0 0 520 1200">
+<!-- Home's table top: four boards running down the page. The picture repeats, so every line meets itself at the edges.
+     The first color is the table-top token in tokens.css, which shows while this file loads. (Two hyphens together would
+     end this comment early and break the picture, so the token is named here without its own.) -->
+<path fill="#eed3a9" d="M0 0h520v1200H0z"/><path fill="#e9cb9d" d="M130 0h130v1200H130z"/><path fill="#f1d9b3" d="M390 0h130v1200H390z"/>
+<path fill="none" stroke="#ddbb8a" stroke-width="2" d="M1 0v1200M130 0v1200M260 0v1200M390 0v1200M0 1130h130M130 340h130M260 720h130M390 210h130"/>
+</svg>

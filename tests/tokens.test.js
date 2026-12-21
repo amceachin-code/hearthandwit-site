@@ -88,6 +88,10 @@ const PAIRS = [
   ["--ink", "--hill-back", 7],
   ["--control-edge", "--sky-top", 3],
   ["--play-on", "--play-ground", 7],
+  // Home's kitchen table: ink on the floor's two tiles, the linen and the three placemats: 7 to 1.
+  ...["--floor-tile", "--floor-tile-2", "--linen", "--mat-blue", "--mat-green", "--mat-peach"].map((g) => ["--ink", g, 7]),
+  // Home's footer links: 7 to 1 on the band, where --ember-deep is 6.4.
+  ["--ember-ink", "--band", 7],
 ];
 
 for (const [fg, bg, floor] of PAIRS) {

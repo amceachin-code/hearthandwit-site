@@ -1,8 +1,9 @@
 /*
- * The home page's layout (PROJECTPLAN.md, step 4.1). The parts themselves (doors, tiles, buttons, the base type) live
- * in components.css and the values in tokens.css, both loaded first. This file only places those parts on the page:
- * the header, the hero, the three theme sections, the promises, and the footer. It uses tokens for every color and
- * space, so a change to the design system reaches this page without edits here.
+ * The layout the pages share (PROJECTPLAN.md, step 4.1). The parts themselves (doors, tiles, buttons, the base type) live
+ * in components.css and the values in tokens.css, both loaded first. This file only places those parts on the page: the
+ * header and footer of every page, and the sections of the Math Hound, support, clickers and 404 pages. Home's own
+ * sections are in home.css. It uses tokens for every color and space, so a change to the design system reaches these
+ * pages without edits here.
  *
  * No breakpoints (launch plan, Step 2). Layout is intrinsic: a grid says repeat(auto-fit, minmax(min(100%, Nrem), 1fr)),
  * so it has as many columns as fit at the current text size and window, and one column when nothing else fits. That
@@ -15,7 +16,7 @@
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 /* Every section shares one column: centered, never wider than the page, with room at the sides on a phone. */
-.hero, .theme, .promises, .foot__inner, .lost {
+.hero, .theme, .foot__inner, .lost {
   box-sizing: border-box; width: 100%; max-width: var(--page-max); margin-inline: auto; padding-inline: var(--space-4);
 }
 
@@ -49,45 +50,21 @@
 }
 .top nav a:hover { background: var(--band); }
 
-/* ---------- Hero: the headline, one line under it, then the doors ---------- */
+/* ---------- Hero: the headline and one line under it ---------- */
 .hero { padding-block: clamp(var(--space-5), 6vw, var(--space-8)); }
 .hero h1 { margin-bottom: var(--space-3); }
 .lead { font-size: var(--step-1); color: var(--ink-soft); }
 .hero .lead { margin-bottom: var(--space-5); }
 
 /* ---------- Theme sections ----------
- * Rooms divided by hairlines. Learn holds two tiles, side by side when there is room.
+ * Rooms divided by hairlines.
  */
 .theme { padding-block: clamp(var(--space-6), 6vw, var(--space-8)); border-top: var(--hairline); }
-/* On a phone the product pictures are shorter, so the page stays within its length budget (PROJECTPLAN.md, round 4
- * gates). Only the tiles in a theme's grid: the clickers set their own height below. */
-.theme__tiles .tile__art { height: clamp(210px, 28vw, 260px); }
 .theme > h2 { margin-bottom: var(--space-5); }
-.theme__tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-5); }
-
-/* A phone screenshot gets rounded corners and a soft shadow, so it reads as a phone. */
-.tile__phone { border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
-
-/* The drawn worksheet: a white sheet, a little crooked on the red ground, the facts in four columns. */
-.sheet {
-  box-sizing: border-box; width: min(100%, var(--art-sheet)); padding: var(--space-4);
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3) var(--space-2);
-  background: var(--card); color: var(--ink); border-radius: var(--radius-sm); box-shadow: var(--shadow-card);
-  font: 700 var(--art-label)/1 var(--font-body); white-space: nowrap; rotate: -2deg;
-}
-.sheet b { grid-column: 1 / -1; font-family: var(--font-head); }
 
 /* ---------- The clickers page's design names, and the small print under its tiles ---------- */
 .designs .tile__body h3 { font-size: var(--step-1); }
 .note { font-size: var(--step--1); color: var(--ink-soft); margin: var(--space-3) 0 0; }
-
-/* ---------- The promises ----------
- * The owner's words, set as reading text: the heading, then the paragraphs at a readable width. On a wide screen
- * the heading sits at the left of the words.
- */
-.promises { padding-block: clamp(var(--space-6), 6vw, var(--space-8)); border-top: var(--hairline); }
-.promises p { font-size: var(--step-1); }
-.promises p:last-child { margin-bottom: 0; }
 
 /* ---------- Footer: support, and the name once more ---------- */
 .foot { background: var(--band); border-top: var(--hairline); }
@@ -102,7 +79,7 @@
 .lost .paper { max-width: var(--measure); }
 
 /* ---------- The Math Hound page (/math-hound/) ----------
- * The top is the scene band and the .hero2 layout shared with Home (Step 5 of the launch plan). The name is an ordinary heading
+ * The top is the scene band and the .hero2 layout (Step 5 of the launch plan). The name is an ordinary heading
  * in the company's type with the app icon beside it: Math Hound's own board, edge and lip stay out of the frame (D2).
  */
 .mh-name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
@@ -134,9 +111,6 @@
 
 /* A door standing alone in a section (Hold it in your hand; The game they come from): at most a reading line wide. */
 .door--solo { max-width: var(--measure); }
-
-/* A section's way on to a page of its own (Home's Make and hold leads to /clickers/). */
-.theme__more { margin-top: var(--space-5); }
 
 /* ---------- The clickers page (/clickers/, step 4.4) ----------
  * One tile per design, as many across as fit (each wants 15rem). Each tile lists its keys and size as a short
@@ -178,11 +152,9 @@
 a[href^="mailto:"] { overflow-wrap: anywhere; }
 .foot__inner > div { min-width: 0; }
 
-/* ---------- Home, launch revision (Step 5) ----------
- * The scene-band hero, the trust list, the four house cards and the grown-ups list. All intrinsic, so Larger Text and a narrow
- * phone each get fewer columns without a query: the hero and the worksheet tile are auto-fit grids with a rem minimum capped
- * at 100%, and the lists are flex rows that pick their column count ("Rows that never leave one item alone", below).
- */
+/* ---------- The scene band's words and street picture (launch plan, Step 5) ----------
+ * The Math Hound page's top: an auto-fit grid with a rem minimum capped at 100%, so Larger Text and a narrow phone get one
+ * column without a query. (Home had it too until 2026-12-21.) */
 .hero2 { display: grid; gap: var(--space-6); align-items: center; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); padding-block: clamp(var(--space-5), 5vw, var(--space-7)); }
 .hero2__text > :last-child { margin-bottom: 0; }
 .hero2 .lead { color: var(--ink); }
@@ -191,27 +163,13 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 .hero2__try { display: inline-flex; align-items: center; min-height: var(--target-min); color: var(--ember-deep); font-weight: 700; text-decoration: underline; }
 .hero2__try:hover { text-decoration-thickness: 2px; }
 .hero2__street { display: block; width: 100%; height: auto; border: var(--hairline); border-radius: var(--radius-shot); box-shadow: var(--shadow-shot); background: var(--sky-low); }
-.trusted { padding-block: var(--space-5); }
-.trusted__list { list-style: none; margin: 0; padding: 0; --col-gap: var(--space-6); gap: var(--space-3) var(--col-gap); }
-.trusted__list b { display: block; font-family: var(--font-head); letter-spacing: var(--tracking-head); }
-.picks { list-style: none; margin: 0; padding: 0; --col-gap: var(--space-4); gap: var(--col-gap); }
-.pick { display: flex; flex-direction: column; height: 100%; background: var(--card); border: var(--hairline); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); color: var(--ink); text-decoration: none; overflow: hidden; transition: transform var(--dur-quick) var(--ease-out); }
-.pick:hover { transform: translateY(var(--lift)); }
-.pick img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: var(--sky-low); }
-/* The body fills the card, and its link sits at the foot, so the four links line up across a row whatever the text length. */
-.pick__body { flex: 1; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); }
-.pick__body b { font: 700 var(--step-2)/1.15 var(--font-head); letter-spacing: var(--tracking-head); overflow-wrap: anywhere; }
-.pick__go { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; min-height: var(--target-min); color: var(--ember-deep); font-weight: 700; text-decoration: underline; }
-.pick:hover .pick__go { text-decoration-thickness: 2px; }
-/* One worksheet tile: a readable width, not the whole row. */
-#worksheets .theme__tiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 36rem)); }
 @media (forced-colors: active) {
-  .pick, .hero2__street { border: 2px solid CanvasText; box-shadow: none; }
+  .hero2__street { border: 2px solid CanvasText; box-shadow: none; }
 }
 
 /* ---------- Rows that never leave one item alone ----------
- * An auto-fit grid fits as many columns as it can, so four items went 3 + 1 at some widths (the trust list, the house
- * cards) and seven clips went 3 + 3 + 1. These lists choose their column count instead, from the list's own width, with
+ * An auto-fit grid fits as many columns as it can, so four items went 3 + 1 at some widths (the
+ * houses) and seven clips went 3 + 3 + 1. These lists choose their column count instead, from the list's own width, with
  * no query: each item's flex-basis is a calc that is either tiny or huge depending on whether the list is wider than a
  * threshold in rem. (W - 100%) * 999 is a large positive length when the list is narrower than W and negative when it is
  * wider, and max() and min() pick a stage from that. A rem threshold grows with the text size, so iOS Larger Text gets the
@@ -220,8 +178,8 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
  * Four items (and the seven clips): four across while the list is at least --four-up wide, else two across while it is at
  * least --two-up, else one column. Never three and one. Each item gives up one column gap (--col-gap, set on each list),
  * so four or two fit a line with a gap to spare. */
-.trusted__list, .picks, .houses, .clips { display: flex; flex-wrap: wrap; --four-up: 56rem; --two-up: 30rem; }
-.trusted__list > li, .picks > li, .houses > li, .clips > li {
+.houses, .clips { display: flex; flex-wrap: wrap; --four-up: 56rem; --two-up: 30rem; }
+.houses > li, .clips > li {
   box-sizing: border-box; min-width: 0; /* border-box: a house card's padding must count inside its share of the line */
   flex: 1 1 max(
     calc(25% - var(--col-gap)),
@@ -229,8 +187,7 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
     calc((var(--two-up) - 100%) * 999)
   );
 }
-/* Three or five short facts: three across, else one column, so Home's three are never two and one. Five go three and two,
- * and the two on the last line share its width. */
+/* The five short facts: three across, else one column. Five go three and two, and the two on the last line share its width. */
 .facts { --three-up: 40rem; }
 .facts > li { box-sizing: border-box; min-width: 0; flex: 1 1 max(calc(33.333% - var(--col-gap)), calc((var(--three-up) - 100%) * 999)); }
 /* Seven clips never divide evenly, so they do not grow: every clip in a line keeps the same width, and the last line is

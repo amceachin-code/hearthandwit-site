@@ -1,19 +1,16 @@
 {
-  "_about": "Every line on Home meant for a child to read. 'names' are labels (house names, a button); 'sentences' are graded by tests/reading-level.test.js. Each must appear on the page.",
+  "_about": "Lines on the Math Hound page meant for a child to read. 'names' are labels (the houses); 'sentences' are graded by tests/reading-level.test.js. Each must appear on the page.",
   "names": [
     "Plus and Minus",
     "Times tables",
     "Division",
     "Fractions",
-    "New in version 2.2.",
-    "Walk to this house",
-    "Play this house"
+    "Walk with Leo"
   ],
   "sentences": [
-    "Pick a house to start.",
-    "Add and take away, up to 20.",
-    "Tables 1 to 12. Play games with them.",
-    "Share and compare equal parts. Grades 3 and 4.",
-    "The same facts the other way round, with its own progress."
+    "Pick a house on the street, then play.",
+    "Each house is a side of the game.",
+    "The same facts the other way round.",
+    "There is no clock."
   ]
 }

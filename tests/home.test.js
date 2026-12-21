@@ -1,6 +1,7 @@
 /*
- * Checks the home page and the 404 page (PROJECTPLAN.md, step 4.1) without a browser: what the page links to exists,
- * old addresses still land, the owner's promises are word for word, and the page stylesheet keeps to the tokens.
+ * Checks the pages (PROJECTPLAN.md, step 4.1) without a browser: what each page links to exists, old addresses still
+ * land, the owner's promises are word for word, the page stylesheets keep to the tokens, and Home keeps the owner's
+ * decisions of 2026-12-21 (design/round-7/decisions.md): a studio with two products, shown as equals.
  * The layout itself (overflow, what is in view on a phone) is checked in headless Chromium, as the plan says.
  * Run with `node --test tests/*.test.js` from the repository root.
  */
@@ -18,7 +19,9 @@ const MH = read("math-hound/index.html");
 const CK = read("clickers/index.html");
 const SUP = read("support/index.html");
 const PAGES = { "index.html": HOME, "404.html": LOST, "math-hound/index.html": MH, "clickers/index.html": CK, "support/index.html": SUP };
-const PAGE_CSS = read("style.css").replace(/\/\*[\s\S]*?\*\//g, "");
+const noComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, "");
+// The page stylesheets together: style.css, which every page loads, and home.css, which only Home does.
+const PAGE_CSS = noComments(read("style.css")) + noComments(read("home.css"));
 
 /**
  * Every local file a page loads (src and stylesheet or icon href), without its ?v= tag or leading slash.
@@ -34,6 +37,11 @@ function localFiles(html) {
 /** The text of the page with tags removed and whitespace folded, as a reader would see it. */
 const text = (html) => html.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
 
+/** One of Home's places, from its section tag to its close, by the class that names it: mh, ws or next. */
+const place = (name) => (HOME.match(new RegExp(`<section[^>]*class="place place--${name}"[\\s\\S]*?</section>`)) || [""])[0];
+/** The words of a page with its drawings taken out: what is set as text, not what is drawn on a sheet of paper. */
+const words = (html) => text(html.replace(/<svg[\s\S]*?<\/svg>/g, " "));
+
 test("every local file the home page and the 404 page load exists", () => {
   for (const [name, html] of [["index.html", HOME], ["404.html", LOST], ["math-hound/index.html", MH], ["clickers/index.html", CK], ["support/index.html", SUP]]) {
     const files = localFiles(html);
@@ -43,7 +51,7 @@ test("every local file the home page and the 404 page load exists", () => {
 });
 
 test("addresses shared before the redesign still land on the page", () => {
-  for (const id of ["math-hound", "worksheets", "times-tables-games", "support"]) {
+  for (const id of ["learn", "math-hound", "worksheets", "times-tables-games", "support"]) {
     assert.match(HOME, new RegExp('id="' + id + '"'), "#" + id + " is gone");
   }
 });
@@ -63,8 +71,8 @@ test("the promises are the owner's words, exactly as PROJECTPLAN.md last records
   const end = plan.indexOf("\n#", start + 1);
   const quoted = [...plan.slice(start, end).matchAll(/^> (.+)$/gm)].map((m) => m[1].trim());
   assert.ok(quoted.length >= 1, "no quoted promises in the plan");
-  const section = HOME.slice(HOME.indexOf('class="promises"'), HOME.indexOf("</section>", HOME.indexOf('class="promises"')));
-  assert.strictEqual((section.match(/<p>/g) || []).length, quoted.length, "the page has a paragraph the plan does not");
+  const section = HOME.slice(HOME.indexOf('class="runner"'), HOME.indexOf("</section>", HOME.indexOf('class="runner"')));
+  assert.strictEqual((section.match(/<p\b/g) || []).length, quoted.length, "the page has a paragraph the plan does not");
   const page = text(section);
   for (const para of quoted) assert.ok(page.includes(para), "missing or changed: " + para);
 });
@@ -82,7 +90,13 @@ test("every page loads the same stylesheet versions, so a raised ?v= is raised o
   assert.deepStrictEqual(versions(SUP), versions(HOME));
 });
 
-test("the page stylesheet has no raw colors: every color comes from tokens.css", () => {
+test("Home's own stylesheet loads last, with a version, and on no other page", () => {
+  const sheets = [...HOME.matchAll(/<link rel="stylesheet" href="([^"?]+)\?v=\d+">/g)].map((m) => m[1]);
+  assert.deepStrictEqual(sheets, ["tokens.css", "components.css", "style.css", "home.css"]);
+  for (const [name, html] of Object.entries(PAGES)) if (name !== "index.html") assert.doesNotMatch(html, /home\.css/, name);
+});
+
+test("the page stylesheets have no raw colors: every color comes from tokens.css", () => {
   assert.doesNotMatch(PAGE_CSS, /#[0-9a-f]{3,8}\b/i);
   assert.doesNotMatch(PAGE_CSS, /\b(?:rgba?|hsla?)\(/i);
 });
@@ -102,10 +116,7 @@ test("each page has one H1 and a skip link first", () => {
   }
 });
 
-test("the Math Hound page: the home tile links to it (step 4.2)", () => {
-  // Launch plan Step 5: the lead action and the three house cards each link into the Math Hound page.
-  assert.match(HOME, /<a class="play" href="\/math-hound\/">/);
-  assert.equal((HOME.match(/<a class="pick" href="\/math-hound\/#(?:plus|times|division)">/g) || []).length, 3);
+test("the Math Hound and support pages say where the app is: on its way, or in the App Store, never both (step 7.3)", () => {
   // Until 2.0 is in the App Store the page says so and links no listing; after (step 7.3) the line goes. Never both.
   for (const [name, html] of [["math-hound/index.html", MH], ["support/index.html", SUP]]) {
     const soon = /on its way to the App Store/.test(html);
@@ -120,7 +131,7 @@ test("Home and the Math Hound page link no clickers; Home, the Math Hound page a
     assert.doesNotMatch(html, /href="[^"]*\/clickers\/|href="#make"|href="\/#make"/, name + " links the clickers or #make");
   }
   // Round 6 (owner, F2): Fractions goes on the site as soon as it is ready, before 2.2 is on sale, with "New in version 2.2."
-  // on the card. Home, the Math Hound page and Support (the start-over answer names all four houses) say it; no other page
+  // on the Math Hound page. Home, the Math Hound page and Support (the start-over answer names all four houses) say it; no other page
   // has a reason to, so a stray mention elsewhere fails.
   const NAMES_IT = ["index.html", "math-hound/index.html", "support/index.html"];
   const visible = (html) => html.replace(/<!--[\s\S]*?-->/g, "");
@@ -130,7 +141,7 @@ test("Home and the Math Hound page link no clickers; Home, the Math Hound page a
   }
 });
 
-test("Math Hound's App Store link is Apple's badge, on the home tile and the Math Hound page, once each", () => {
+test("Math Hound's App Store link is Apple's badge, on Home's Math Hound place and the Math Hound page, once each", () => {
   const url = "https://apps.apple.com/us/app/math-hound/id6832071385";
   for (const [name, html] of [["index.html", HOME], ["math-hound/index.html", MH]]) {
     assert.strictEqual((html.match(new RegExp('class="badge" href="' + url + '"', "g")) || []).length, 1, name + " has the badge link once");
@@ -185,9 +196,8 @@ test("the clickers page names no price and no age until decisions D5 and D6", ()
   assert.doesNotMatch(words, /\bages?\s+\d|\d+\s*\+|for (?:kids|children)\b/i);
 });
 
-test("style.css has no comment inside a selector list (one once swallowed a rule whole)", () => {
-  const raw = read("style.css");
-  assert.doesNotMatch(raw, /,\s*\/\*/, "a comma followed by a comment: a selector list was cut in two");
+test("no page stylesheet has a comment inside a selector list (one once swallowed a rule whole)", () => {
+  for (const f of ["style.css", "home.css"]) assert.doesNotMatch(read(f), /,\s*\/\*/, f + ": a comma followed by a comment: a selector list was cut in two");
 });
 
 test("every page has the same footer, with id support, and its nav leads to the support page (step 4.5)", () => {
@@ -260,7 +270,7 @@ test("no page or stylesheet sets an inline style, and nothing loads from another
       assert.doesNotMatch(ref, /^(?:https?:)?\/\//, name + " loads " + ref + " from another host");
     }
   }
-  for (const f of ["tokens.css", "components.css", "style.css"]) {
+  for (const f of ["tokens.css", "components.css", "style.css", "home.css"]) {
     for (const m of read(f).matchAll(/url\(["']?([^)"']+)/g)) assert.doesNotMatch(m[1], /^(?:https?:)?\/\//, f + " loads " + m[1]);
   }
 });
@@ -314,51 +324,106 @@ test("every in-page anchor, and every link to an anchor on Home, lands on an id 
   }
 });
 
-// ---------- Launch plan, Step 5: Home ----------
+// ---------- Home: places at the table (owner, 2026-12-21; design/round-7/decisions.md) ----------
 
-test("Home never says clickers: not in its meta, its social text, or anything a visitor reads (Step 5)", () => {
-  const visible = HOME.replace(/<!--[\s\S]*?-->/g, "");
-  assert.doesNotMatch(visible, /clicker/i);
-  assert.doesNotMatch(HOME, /<meta[^>]+clicker/i);
+test("Home is a studio's page: its title, H1, description and social text say so", () => {
+  const meta = (name, attr) => (HOME.match(new RegExp(`<meta ${attr}="${name}" content="([^"]+)"`)) || [])[1];
+  assert.match(HOME, /<title>Hearth &amp; Wit: a small, mindful app studio<\/title>/);
+  assert.match(HOME, /<h1 id="title">A small app studio with room at&nbsp;the&nbsp;table<\/h1>/);
+  for (const words of [meta("description", "name"), meta("og:description", "property")]) {
+    assert.match(words, /math app/, words);
+    assert.match(words, /worksheet maker/, words);
+  }
+  // There is no studio picture yet. Math Hound's would show one product as the whole studio, so Home sends none.
+  assert.doesNotMatch(HOME, /og:image|twitter:image/);
 });
 
-test("Home's one lead action goes to the Math Hound page, and the store badge is the one store action (Step 5, D3)", () => {
-  assert.equal((HOME.match(/class="play"/g) || []).length, 1);
-  assert.match(HOME, /<a class="play" href="\/math-hound\/">Pick a house to start\.<\/a>/);
-  const body = (HOME.match(/<main[\s\S]*<\/main>/) || [""])[0];
-  assert.equal((body.match(/apps\.apple\.com/g) || []).length, 1, "one store link in the page body (the footer's text link is the frame's)");
-  assert.doesNotMatch(HOME.replace(/<!--[\s\S]*?-->/g, ""), /Play on the website|Play Math Hound on the web/i);
+test("Home shows two products as equals: two places, each with one picture, one H2 and its own way in", () => {
+  assert.deepStrictEqual([...HOME.matchAll(/class="place place--([a-z]+)"/g)].map((m) => m[1]), ["mh", "ws", "next"]);
+  const links = (html) => [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepStrictEqual(links(place("mh")), ["https://apps.apple.com/us/app/math-hound/id6832071385", "/math-hound/"]);
+  assert.deepStrictEqual(links(place("ws")), ["https://worksheets.hearthandwit.com/"]);
+  for (const p of ["mh", "ws"]) {
+    assert.equal((place(p).match(/<svg /g) || []).length, 1, p + " has one picture");
+    assert.equal((place(p).match(/<h2 /g) || []).length, 1, p + " has one heading");
+  }
+  assert.match(text(place("mh")), /A math app for ages 5 to 10/, "the one age line (D4)");
+  assert.match(text(place("ws")), /A free worksheet maker/);
+});
+
+test("Home says there is more to come, once in the opening and once at the empty place, and no more than that", () => {
+  const main = words((HOME.match(/<main[\s\S]*<\/main>/) || [""])[0]);
+  assert.equal((main.match(/more to come/gi) || []).length, 1);
+  assert.equal((main.match(/plans for more/gi) || []).length, 1);
+  const next = place("next");
+  assert.match(text(next), /We have plans for more\. When something new is ready, we'll set it down here\./);
+  assert.doesNotMatch(next, /<a |<image/, "the empty place links to nothing and shows no screen: it hints at nothing");
+});
+
+test("Home names nothing that is not live, in its words, its pictures' descriptions, its meta or its comments", () => {
+  // Cornice is live but "too different" (owner, 2026-12-21), so it stays off with the unreleased things.
+  assert.doesNotMatch(HOME, /decimal|flip ?wits|cornice|\bski\b|clicker|coming soon|sneak peek/i);
+});
+
+test("the promises come before the products", () => {
+  const promises = HOME.indexOf('class="runner"'), products = HOME.indexOf('class="places"');
+  assert.ok(promises > 0 && promises < products);
+});
+
+test("Math Hound's place makes only the claims its privacy page and the build back (owner, 2026-12-18 and 2026-12-21)", () => {
+  // No account and nothing sent (privacy page); offline (the iOS build loads its files from the app); no AI (the app has none).
+  assert.ok(place("mh").includes("There's no account to make, and no AI or chatbots. It works without internet, and progress stays on the device."));
+});
+
+test("every sheet drawn on Home is one the worksheet maker prints, in its own title and layout", () => {
+  // The maker titles its sheets "Multiplication: 4s" and "Dividing by 6". It sets a times table on one line or stacked,
+  // but division only stacked or as long division. Its color-by-number page prints one picture, so no other may be drawn.
+  const drawn = [...HOME.matchAll(/<text class="s-h"[^>]*>([^<]+)<\/text>/g)].map((m) => m[1]);
+  assert.deepStrictEqual(drawn, ["Multiplication: 4s", "Dividing by 6", "Dividing by 6", "Multiplication: 4s"]);
+  const facts = [...HOME.matchAll(/<text class="s-f"[^>]*>([^<]+)<\/text>/g)].map((m) => m[1]);
+  assert.ok(facts.length > 20, "found " + facts.length + " drawn facts; the class may have changed");
+  for (const f of facts) {
+    assert.match(f, /^(?:4 × (?:[1-9]|1[0-2]) =|÷|\d+)$/, "a problem in a layout the maker does not print: " + f);
+    // Every number in a stacked problem is the 6 or something 6 divides, since the maker prints no remainders.
+    if (/^\d+$/.test(f)) assert.equal(Number(f) % 6, 0, f + " does not divide by 6");
+  }
+  assert.match(text(place("ws")), /a times table, division or color-by-number sheet/, "the words name all three kinds");
+});
+
+test("each drawing on Home has a description or is hidden from screen readers", () => {
+  const svgs = HOME.match(/<svg [^>]*>/g);
+  assert.equal(svgs.length, 6);
+  for (const tag of svgs) {
+    if (/aria-hidden="true"/.test(tag)) continue;
+    const id = (tag.match(/role="img" aria-labelledby="([^"]+)"/) || [])[1];
+    assert.match(HOME, new RegExp(`<title id="${id}">[^<]{20,}</title>`), tag);
+  }
+  // An id used twice would give a picture another's clip or description.
+  const ids = [...HOME.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+  assert.strictEqual(new Set(ids).size, ids.length, "an id is used twice");
+});
+
+test("no comment in an SVG file holds two hyphens, which would stop the picture from drawing", () => {
+  // It happened to art/home/wood.svg: a token's name in its comment made the file invalid, and the table lost its boards.
+  const svgs = fs.readdirSync(path.join(ROOT, "art"), { recursive: true }).filter((f) => f.endsWith(".svg"));
+  assert.ok(svgs.length > 5);
+  for (const f of svgs) for (const [, body] of read(path.join("art", f)).matchAll(/<!--([\s\S]*?)-->/g)) assert.doesNotMatch(body, /--/, f);
+});
+
+test("every pressable part of Home is at least 48 px tall, the shared header and footer links included", () => {
+  assert.match(PAGE_CSS, /\.top \.brand, \.top nav a, \.foot a \{ min-height: var\(--target-min\); \}/);
+  // The address is inline (a full stop follows it), where min-height does nothing, so padding makes its height.
+  assert.match(PAGE_CSS, /\.foot p a \{ padding-block: 14px; \}/);
 });
 
 test("Home links the web app only for its privacy and accessibility pages (Step 5, D3)", () => {
   for (const m of HOME.matchAll(/href="https:\/\/timestables\.hearthandwit\.com([^"]*)"/g)) assert.match(m[1], /^\/(?:privacy|accessibility)\/$/, "links the web app at " + m[1]);
+  assert.doesNotMatch(text(HOME), /Play on the website|Play Math Hound on the web/i);
 });
 
-test("Home has four house cards, with the ages, tables and grades the app states (round 6, Step 5)", () => {
-  const cards = [...HOME.matchAll(/<a class="pick" href="([^"]+)">[\s\S]*?<b>([^<]+)<\/b><span>([^<]+)<\/span>/g)].map((m) => [m[1], m[2], m[3]]);
-  assert.deepStrictEqual(cards.map((c) => c[1]), ["Plus and Minus", "Times tables", "Division", "Fractions"]);
-  assert.deepStrictEqual(cards.map((c) => c[0]), ["/math-hound/#plus", "/math-hound/#times", "/math-hound/#division", "/math-hound/#fractions"]);
-  assert.match(cards[0][2], /Ages 5 to 7/);
-  assert.match(cards[1][2], /Tables 1 to 12/);
-  assert.match(cards[3][2], /Grades 3 and 4/, "the Fractions card's age line (Q3)");
-  assert.match(text(HOME), /Ages 5 to 10/);
-  // The Q1 line stays until 2.2 is on sale, and release day's one-line PR removes it with this assertion.
-  assert.match(HOME, /<span>New in version 2\.2\.<\/span>/);
-});
-
-test("no page says Leo walks in Fractions: the Fractions card's link is Play, not Walk (claims.md)", () => {
+test("the Math Hound page does not say Leo walks in Fractions (claims.md)", () => {
   // Walks are a Plus and Minus, Times tables and Division feature. Fractions has a street picture and a ball, no walk.
-  const frac = HOME.match(/<a class="pick" href="\/math-hound\/#fractions">[\s\S]*?<\/a>/)[0];
-  assert.doesNotMatch(text(frac), /walk/i, "the Fractions card talks of a walk");
-  assert.match(frac, /<span class="pick__go">Play this house<\/span>/);
   assert.doesNotMatch(text(MH.match(/<li id="fractions"[\s\S]*?<\/li>/)[0]), /walk/i, "the Math Hound Fractions entry talks of a walk");
-});
-
-test("the trust block sits directly under the hero and makes only the four claims the privacy page and the build back (Step 5, no AI added 2026-12-18)", () => {
-  const hero = HOME.indexOf('aria-labelledby="hero-title"'), trust = HOME.indexOf('class="theme trusted"'), houses = HOME.indexOf('class="picks"');
-  assert.ok(hero < trust && trust < houses, "the trust block is not between the hero and the houses");
-  const block = HOME.slice(trust, houses);
-  for (const claim of ["No account.", "No ads or tracking.", "Progress stays on the device.", "No AI, no chatbots."]) assert.ok(block.includes(claim), claim);
 });
 
 // ---------- Launch plan, Step 6: the Math Hound page ----------
@@ -368,9 +433,8 @@ test("the Math Hound page has no web-play link and links the web app only for pr
   for (const m of MH.matchAll(/href="https:\/\/timestables\.hearthandwit\.com([^"]*)"/g)) assert.match(m[1], /^\/(?:privacy|accessibility)\/$/, "links the web app at " + m[1]);
 });
 
-test("the four houses each have the anchor Home links to, Pull together is named, and clickers are absent (Step 6)", () => {
+test("the four houses each keep their anchor, Pull together is named, and clickers are absent (Step 6)", () => {
   for (const id of ["plus", "times", "division", "fractions"]) assert.match(MH, new RegExp(`<li id="${id}" class="house--`), id);
-  for (const m of HOME.matchAll(/href="\/math-hound\/#([^"]+)"/g)) assert.match(MH, new RegExp(`\\bid="${m[1]}"`), "Home links #" + m[1] + " but the Math Hound page has no such id");
   assert.doesNotMatch(MH.replace(/<!--[\s\S]*?-->/g, ""), /clicker/i);
   const mh = text(MH);
   assert.match(mh, /Pull together is for two children on one team/);
@@ -423,12 +487,10 @@ test("the clicker-only door and help rules are gone, and the tokens the clickers
 
 // ---------- Launch check copy fixes (Step 11) ----------
 
-test("the Diplomas line names no website, since Home and the Math Hound page send no one there (D3)", () => {
+test("the Diplomas line names no website, since the Math Hound page sends no one there (D3)", () => {
   // Build 30's iOS app has no Print button (app.js, G.canPrint), so the printable diploma is only on the web version.
-  for (const html of [HOME, MH]) {
-    assert.match(html, /<h3>Diplomas<\/h3><p>Pass one, and its certificate shows on screen in the app\.<\/p>/);
-    assert.doesNotMatch(text(html), /on the website/);
-  }
+  assert.match(MH, /<h3>Diplomas<\/h3><p>Pass one, and its certificate shows on screen in the app\.<\/p>/);
+  assert.doesNotMatch(text(MH), /on the website/);
 });
 
 test("Clear progress is named as the app's button says, and the houses are counted as three", () => {
@@ -446,11 +508,11 @@ test("Support offers no web play either: the web app is linked only for its priv
   assert.deepStrictEqual([...new Set(web)].sort(), ["https://timestables.hearthandwit.com/accessibility/", "https://timestables.hearthandwit.com/privacy/"]);
 });
 
-test("Home and the Math Hound page offer the ten-minute web preview beside the store badge, and no other page or frame links it (owner, 2026-12-18)", () => {
+test("the Math Hound page offers the ten-minute web preview beside the store badge, and no other page or frame links it (owner, 2026-12-18; Home's went with its new design, 2026-12-21)", () => {
   const link = /<a class="hero2__try" href="https:\/\/try\.hearthandwit\.com\/">Try it for ten minutes<\/a>/;
   const frame = (html) => ((html.match(/<header class="top">[\s\S]*?<\/header>/) || [""])[0]) + ((html.match(/<footer id="support"[\s\S]*?<\/footer>/) || [""])[0]);
   for (const [name, html] of Object.entries(PAGES)) {
-    if (name === "index.html" || name === "math-hound/index.html") {
+    if (name === "math-hound/index.html") {
       assert.match(html, link, name);
       assert.doesNotMatch(frame(html), /try\.hearthandwit\.com/, name + "'s frame links the preview");
     } else {
@@ -460,7 +522,7 @@ test("Home and the Math Hound page offer the ten-minute web preview beside the s
 });
 
 test("the no-AI wording is on Home, the Math Hound page, Support and every footer, and claims only what is true (owner, 2026-12-18)", () => {
-  assert.match(HOME, /<li><b>No AI, no chatbots\.<\/b> Your child never talks to a computer helper\.<\/li>/);
+  assert.match(HOME, /no AI or chatbots\./);
   assert.match(MH, /Think flashcards, but more fun: a dog, a street, and four houses of facts to practice\./);
   assert.match(MH, /<h3>No AI, no chatbots<\/h3>/);
   assert.match(SUP, /<summary>Does Math Hound use AI\?<\/summary>/);
