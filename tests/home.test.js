@@ -20,7 +20,8 @@ const CK = read("clickers/index.html");
 const SUP = read("support/index.html");
 const PAGES = { "index.html": HOME, "404.html": LOST, "math-hound/index.html": MH, "clickers/index.html": CK, "support/index.html": SUP };
 const noComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, "");
-// The page stylesheets together: style.css, which every page loads, and home.css, which only Home does.
+// The page stylesheets together: style.css, which every page loads, and home.css, which only Home does. The Math Hound
+// page's own math-hound.css is held to the same rules in tests/math-hound.test.js.
 const PAGE_CSS = noComments(read("style.css")) + noComments(read("home.css"));
 
 /**
@@ -130,8 +131,7 @@ test("Home and the Math Hound page link no clickers; Home, the Math Hound page a
   for (const [name, html] of [["index.html", HOME], ["math-hound/index.html", MH]]) {
     assert.doesNotMatch(html, /href="[^"]*\/clickers\/|href="#make"|href="\/#make"/, name + " links the clickers or #make");
   }
-  // Round 6 (owner, F2): Fractions goes on the site as soon as it is ready, before 2.2 is on sale, with "New in version 2.2."
-  // on the Math Hound page. Home, the Math Hound page and Support (the start-over answer names all four houses) say it; no other page
+  // Fractions is in the app on sale (2.2, 2026-12-20). Home, the Math Hound page and Support (the start-over answer names all four houses) say it; no other page
   // has a reason to, so a stray mention elsewhere fails.
   const NAMES_IT = ["index.html", "math-hound/index.html", "support/index.html"];
   const visible = (html) => html.replace(/<!--[\s\S]*?-->/g, "");
@@ -270,7 +270,7 @@ test("no page or stylesheet sets an inline style, and nothing loads from another
       assert.doesNotMatch(ref, /^(?:https?:)?\/\//, name + " loads " + ref + " from another host");
     }
   }
-  for (const f of ["tokens.css", "components.css", "style.css", "home.css"]) {
+  for (const f of ["tokens.css", "components.css", "style.css", "home.css", "math-hound.css"]) {
     for (const m of read(f).matchAll(/url\(["']?([^)"']+)/g)) assert.doesNotMatch(m[1], /^(?:https?:)?\/\//, f + " loads " + m[1]);
   }
 });
@@ -433,14 +433,12 @@ test("the Math Hound page has no web-play link and links the web app only for pr
   for (const m of MH.matchAll(/href="https:\/\/timestables\.hearthandwit\.com([^"]*)"/g)) assert.match(m[1], /^\/(?:privacy|accessibility)\/$/, "links the web app at " + m[1]);
 });
 
-test("the four houses each keep their anchor, Pull together is named, and clickers are absent (Step 6)", () => {
+test("the four houses each keep their anchor, Fractions names its grades, and clickers are absent (Step 6)", () => {
   for (const id of ["plus", "times", "division", "fractions"]) assert.match(MH, new RegExp(`<li id="${id}" class="house--`), id);
   assert.doesNotMatch(MH.replace(/<!--[\s\S]*?-->/g, ""), /clicker/i);
-  const mh = text(MH);
-  assert.match(mh, /Pull together is for two children on one team/);
-  // The Fractions entry says what the claims table backs: grades 3 and 4, eight questions, no clock, and the version line.
-  const frac = MH.match(/<li id="fractions"[\s\S]*?<\/li>/)[0];
-  for (const w of ["grades 3 and 4", "Rounds are eight questions", "There is no clock", "New in version 2.2."]) assert.ok(frac.includes(w), "the Fractions entry lacks: " + w);
+  // The Fractions sign says what the claims table backs: equal parts, number lines, and grades 3 and 4.
+  const frac = MH.match(/<li id="fractions"[\s\S]*?<\/li>/)[0].replace(/&nbsp;/g, " ");
+  for (const w of ["Equal parts, number lines", "Grades 3 and 4"]) assert.ok(frac.includes(w), "the Fractions sign lacks: " + w);
 });
 
 test("the Math Hound page has the Open Graph and Twitter tags, and the image is a 1200 by 630 PNG that exists (Step 6)", () => {
@@ -489,7 +487,7 @@ test("the clicker-only door and help rules are gone, and the tokens the clickers
 
 test("the Diplomas line names no website, since the Math Hound page sends no one there (D3)", () => {
   // Build 30's iOS app has no Print button (app.js, G.canPrint), so the printable diploma is only on the web version.
-  assert.match(MH, /<h3>Diplomas<\/h3><p>Pass one, and its certificate shows on screen in the app\.<\/p>/);
+  assert.match(MH, /<h3>Diplomas<\/h3><p>Pass one, and its certificate shows on screen in the app\. Diplomas and the Speed test are timed\. Practice and Fractions have no clock\.<\/p>/);
   assert.doesNotMatch(text(MH), /on the website/);
 });
 

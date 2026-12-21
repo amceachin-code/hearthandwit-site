@@ -39,7 +39,7 @@
 
   /* ---- The accent: the logo's ember ---- */
   --ember: #c2481a;          /* the ampersand, the doors' arrows, and large display text only (4.7 to 1 on paper) */
-  --ember-ink: #8a2f0e;      /* Home's footer links: ember at 7 to 1 on the band */
+  --ember-ink: #8a2f0e;      /* the footer's links on Home and the Math Hound page: ember at 7 to 1 on the band */
   --ember-deep: #9a3510;     /* links, small ember text, the eyebrow line (about 7 to 1 on paper) */
 
   /* ---- Product colors: each product's button and picture ground. Text color on each is fixed beside it. ----
@@ -76,7 +76,15 @@
   --roof-plus: #16733d;
   --roof-times: #2c5ba6;
   --roof-div: #6a4fa3;
-  --roof-frac: #b4471d;        /* the Fractions house (round 6: on Home and the Math Hound page from build 35) */
+  --roof-frac: #b4471d;        /* the Fractions house (round 6) */
+
+  /* ---- The Math Hound page's street (math-hound.css). The road and kerbs are as the app draws them; drawings only, no words
+   * sit on them. The plank carries words, with the contrast beside it. ---- */
+  --road: #8e959f;
+  --road-line: #ffffff;
+  --kerb: #f4efe4;
+  --shade: rgba(23, 32, 43, 0.38);   /* the contact shadow under each house and note */
+  --plank: #e3b47c;            /* a light plank, lettered in ink: 8.6 to 1 */
 
   /* ---- Home's kitchen table (home.css): grounds and cloths, never text. Ink sits on the floor, the linen and the mats;
    * its contrast is beside each. Ink-soft and links stay off the mats, where they fall under 7 to 1. ---- */

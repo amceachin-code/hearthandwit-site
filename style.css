@@ -79,35 +79,11 @@
 .lost .paper { max-width: var(--measure); }
 
 /* ---------- The Math Hound page (/math-hound/) ----------
- * The top is the scene band and the .hero2 layout (Step 5 of the launch plan). The name is an ordinary heading
- * in the company's type with the app icon beside it: Math Hound's own board, edge and lip stay out of the frame (D2).
+ * The name is an ordinary heading in the company's type with the app icon beside it. The page's street, houses and park
+ * are in math-hound.css, which only that page loads.
  */
 .mh-name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 .mh-name .name-icon { width: 1em; height: 1em; border-radius: 0.22em; }
-
-/* The four houses, as cards topped with each house's roof color (the street above already shows the houses
- * themselves): four across, two by two, or one column ("Rows that never leave one item alone", below). */
-.houses { list-style: none; margin: var(--space-5) 0 0; padding: 0; --col-gap: var(--space-5); gap: var(--col-gap); }
-/* The houses and the walk share one card: white, a hairline, round corners, a soft shadow. */
-.houses li, .walk { padding: var(--space-5); background: var(--card); border: var(--hairline); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
-.houses li { border-top: var(--space-2) solid var(--house-roof); }
-.houses h3 { font-size: var(--step-1); margin-bottom: var(--space-2); }
-.houses p { color: var(--ink-soft); margin: 0; }
-.house--plus { --house-roof: var(--roof-plus); }
-.house--times { --house-roof: var(--roof-times); }
-.house--div { --house-roof: var(--roof-div); }
-.house--frac { --house-roof: var(--roof-frac); }
-
-/* Walk with Leo: Leo beside the words when there is room, above them on a phone. */
-.walk { margin-top: var(--space-7); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); }
-.walk img { width: 10rem; max-width: 100%; height: auto; flex: none; }
-.walk > div { flex: 1 1 18rem; }
-.walk p { margin: 0; color: var(--ink-soft); }
-
-/* What a grown-up sees: a few short facts, three across or one column ("Rows that never leave one item alone", below). */
-.facts { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: flex; flex-wrap: wrap; --col-gap: var(--space-7); gap: var(--space-5) var(--col-gap); }
-.facts h3 { font-size: var(--step-1); margin-bottom: var(--space-2); }
-.facts p { color: var(--ink-soft); margin: 0; }
 
 /* A door standing alone in a section (Hold it in your hand; The game they come from): at most a reading line wide. */
 .door--solo { max-width: var(--measure); }
@@ -152,44 +128,31 @@
 a[href^="mailto:"] { overflow-wrap: anywhere; }
 .foot__inner > div { min-width: 0; }
 
-/* ---------- The scene band's words and street picture (launch plan, Step 5) ----------
- * The Math Hound page's top: an auto-fit grid with a rem minimum capped at 100%, so Larger Text and a narrow phone get one
- * column without a query. (Home had it too until 2026-12-21.) */
-.hero2 { display: grid; gap: var(--space-6); align-items: center; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); padding-block: clamp(var(--space-5), 5vw, var(--space-7)); }
-.hero2__text > :last-child { margin-bottom: 0; }
-.hero2 .lead { color: var(--ink); }
+/* ---------- The Math Hound page's actions, on the scene band (launch plan, Step 5) ---------- */
 .hero2__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
 /* A plain text link beside the store badge: the badge is the main action, this one is the free look. */
 .hero2__try { display: inline-flex; align-items: center; min-height: var(--target-min); color: var(--ember-deep); font-weight: 700; text-decoration: underline; }
 .hero2__try:hover { text-decoration-thickness: 2px; }
-.hero2__street { display: block; width: 100%; height: auto; border: var(--hairline); border-radius: var(--radius-shot); box-shadow: var(--shadow-shot); background: var(--sky-low); }
-@media (forced-colors: active) {
-  .hero2__street { border: 2px solid CanvasText; box-shadow: none; }
-}
 
 /* ---------- Rows that never leave one item alone ----------
- * An auto-fit grid fits as many columns as it can, so four items went 3 + 1 at some widths (the
- * houses) and seven clips went 3 + 3 + 1. These lists choose their column count instead, from the list's own width, with
- * no query: each item's flex-basis is a calc that is either tiny or huge depending on whether the list is wider than a
+ * An auto-fit grid fits as many columns as it can, so seven clips went 3 + 3 + 1. This list chooses its column count
+ * instead, from its own width, with no query: each item's flex-basis is a calc that is either tiny or huge depending on whether the list is wider than a
  * threshold in rem. (W - 100%) * 999 is a large positive length when the list is narrower than W and negative when it is
  * wider, and max() and min() pick a stage from that. A rem threshold grows with the text size, so iOS Larger Text gets the
  * narrow stage, as the auto-fit grids did, and Safari 15 has calc, min() and max().
  *
- * Four items (and the seven clips): four across while the list is at least --four-up wide, else two across while it is at
- * least --two-up, else one column. Never three and one. Each item gives up one column gap (--col-gap, set on each list),
- * so four or two fit a line with a gap to spare. */
-.houses, .clips { display: flex; flex-wrap: wrap; --four-up: 56rem; --two-up: 30rem; }
-.houses > li, .clips > li {
-  box-sizing: border-box; min-width: 0; /* border-box: a house card's padding must count inside its share of the line */
+ * Four across while the list is at least --four-up wide, else two across while it is at least --two-up, else one column.
+ * Each item gives up one column gap (--col-gap), so four or two fit a line with a gap to spare. math-hound.css sets the
+ * clips' own counts for its park. */
+.clips { display: flex; flex-wrap: wrap; --four-up: 56rem; --two-up: 30rem; }
+.clips > li {
+  box-sizing: border-box; min-width: 0; /* border-box: an item's padding must count inside its share of the line */
   flex: 1 1 max(
     calc(25% - var(--col-gap)),
     min(calc(50% - var(--col-gap)), calc((var(--four-up) - 100%) * 999)),
     calc((var(--two-up) - 100%) * 999)
   );
 }
-/* The five short facts: three across, else one column. Five go three and two, and the two on the last line share its width. */
-.facts { --three-up: 40rem; }
-.facts > li { box-sizing: border-box; min-width: 0; flex: 1 1 max(calc(33.333% - var(--col-gap)), calc((var(--three-up) - 100%) * 999)); }
 /* Seven clips never divide evenly, so they do not grow: every clip in a line keeps the same width, and the last line is
  * centered under the others (.clips sets justify-content) instead of left on its own at the start. */
 .clips > li { flex-grow: 0; }

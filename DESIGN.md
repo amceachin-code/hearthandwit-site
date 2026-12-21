@@ -3,7 +3,7 @@
 The rules every page of hearthandwit.com follows (PROJECTPLAN.md, steps 1 and 4.0). Two files carry them:
 
 - `tokens.css`: every color, type role, size, space, radius, and duration. Pages never write a raw hex or a one-off size.
-- `components.css`: the parts below, built only from the tokens. It loads after `tokens.css`; `style.css` (every page) and `home.css` (Home only) do layout and nothing else.
+- `components.css`: the parts below, built only from the tokens. It loads after `tokens.css`; `style.css` (every page) and `home.css` (Home only) do layout and nothing else. `math-hound.css` (the Math Hound page only) draws that page's street.
 
 Two tests hold the rules. `tests/tokens.test.js` checks the contrast of every text pair, the type roles, the font licenses, and Less motion. `tests/components.test.js` checks that the components use no raw colors, that Math Hound's look stays on its sign board and the one play action, that buttons are flat, that every pressable part is at least 44 px tall (the play action 48), that no stylesheet has a container query or a px width in a media query, and that each new part has a forced-colors rule. Run `node --test tests/*.test.js` after any change.
 
@@ -19,7 +19,7 @@ Before the app's public launch the owner chose "scene bands" (round 5, design-sy
 
 - **Allowed.** A section may sit on the scene's grounds (`--sky-top` to `--sky-low`, with the hill lines `--hill-back` and `--grass` at its foot): the scene band. Pictures and clips of the app sit on the page in a hairline frame. One yellow play action per screen carries Math Hound's ink edge.
 - **Words on a scene ground are ink.** Ink-soft is never used on `--sky-top`, `--grass`, or `--hill-back`, where it is under 7 to 1 (it holds 7.4 on `--sky-low`, so secondary lines may sit on the low sky only). Links on the band use `--ember-deep`.
-- **The Math Hound edge, lip, and radius tokens** (`--mh-edge`, `--mh-lip-size`, `--mh-radius`, and the play action's `--lead-edge`) appear only on `.sign`, on `.play`, and inside the app's own screenshots. `tests/components.test.js` holds the two selectors.
+- **The Math Hound edge, lip, and radius tokens** (`--mh-edge`, `--mh-lip-size`, `--mh-radius`, and the play action's `--lead-edge`) appear only on `.sign`, on `.play`, inside the app's own screenshots, and on the Math Hound page's own street (`math-hound.css`). `tests/components.test.js` holds the two selectors in the shared parts.
 - **Math Hound's faces stay out of the frame's type.** Headings, buttons, and body text use Bricolage Grotesque and Figtree everywhere, including on the scene band.
 - **Nothing moves on its own.** A clip has a poster and the browser's own controls, with no autoplay; under Less motion nothing differs, because nothing started.
 
@@ -50,7 +50,7 @@ Home is the studio's page. It is a kitchen table: first the whole table from abo
 | `--control-edge` | `#7a6f62` | The edge of a control that needs one, such as a quiet button |
 | `--ember` | `#c2481a` | The ampersand, a door's arrow, large display text only |
 | `--ember-deep` | `#9a3510` | Links, small ember text, the eyebrow line |
-| `--ember-ink` | `#8a2f0e` | Home's footer links, at 7 to 1 on the band |
+| `--ember-ink` | `#8a2f0e` | The footer's links on Home and the Math Hound page, at 7 to 1 on the band |
 
 Each product has a color, a deep shade for its button's hover and pressed ground, and a fixed text color for words on both:
 
@@ -64,7 +64,9 @@ Each product has a color, a deep shade for its button's hover and pressed ground
 
 Picture grounds sit behind a product's picture and never behind text: `--cn-tint` (`#e9ecd9`, a light moss for Cornice's tile, so the screen carries the color), `--print-ground` (`#eef1f5`, behind clicker renders and photos), and `--cn-contour` (the faint cream lines on Cornice's door panel).
 
-Math Hound's scene colors (`--sky-*`, `--hill-back`, `--grass`, `--hedge`, `--tree`, `--trunk`, `--wood`, `--roof-*`) are for drawings and for the grounds under ink text in the scene band, never for text themselves. They are copied from `look-art.js` and `look.css`; if the app's change, change them here. `--sky-low` is `#e9f6fd`, the app's `--look-sky-low` (it was `#e4f3fb` until 2026-12-17). `--roof-frac` is the Fractions house's roof, used on the Math Hound page's Fractions entry since round 6.
+Math Hound's scene colors (`--sky-*`, `--hill-back`, `--grass`, `--hedge`, `--tree`, `--trunk`, `--wood`, `--roof-*`) are for drawings and for the grounds under ink text in the scene band, never for text themselves. They are copied from `look-art.js` and `look.css`; if the app's change, change them here. `--sky-low` is `#e9f6fd`, the app's `--look-sky-low` (it was `#e4f3fb` until 2026-12-17). The `--roof-*` colors are used by no page since 2026-12-21, when the Math Hound page's houses became pictures.
+
+The Math Hound page's street adds `--road`, `--road-line`, `--kerb` and `--shade`, for drawings only, and one ground that carries words: `--plank` (ink is 8.6 to 1 on it).
 
 Home's table has its own grounds and cloths: `--floor-tile` and `--floor-tile-2`, `--table-top`, `--table-edge` and `--table-shade`, `--linen`, and a cloth and a band for each mat (`--mat-blue`, `--mat-green`, `--mat-peach`, each with `-band`). Ink is 9.8 to 1 or better on all that carry words; `tokens.css` has each number and `tests/tokens.test.js` holds them at 7.
 
@@ -228,7 +230,7 @@ The tile itself is not a link and has no hover state, so its button and small li
 
 ### Play action
 
-Used by no page since 2026-12-21.
+Used once, on the Math Hound page ("See the four houses").
 
 **What it is.** The one thing a child should press on a page ("Play"): Math Hound yellow with ink words and a 2 px ink edge (`--lead-edge`), because yellow alone is 1.6 to 1 on paper. Class `.play`, on a link. Flat like the other buttons (no shadow), `--target-min` (48 px) tall, rounded by `--radius-pill`. At most one a screen.
 
@@ -244,7 +246,7 @@ Used by no page since 2026-12-21.
 
 ### Clip
 
-The phone shape (`.clip--phone`) is used by no page since 2026-12-21; the Math Hound page uses the iPad one.
+The phone shape (`.clip--phone`) is used by no page since 2026-12-21; the Math Hound page's iPad clips are `.clip--tall` (upright) and `.clip--wide`, on wooden stands.
 
 **What it is.** A short gameplay video, self-hosted, on an ink stage. `figure.clip` holds `.clip__stage` with a `video` (muted, `loop`, `playsinline`, `poster`, `preload="metadata"`, **the browser's own `controls`, no `autoplay`**) and a `figcaption` that says what the clip shows. `.clip--ipad` (4 to 3) and `.clip--phone` (9 to 19.5). No script: the native controls are the visitor's pause button on every device, and the poster shows until they press play, so under Less motion and in Low Power Mode nothing moves on its own. A clip with sound would need a captions track.
 
@@ -275,9 +277,26 @@ The phone shape (`.clip--phone`) is used by no page since 2026-12-21; the Math H
 - Load `tokens.css`, then `components.css`, then the page's own stylesheet, each with a `?v=` tag raised on every change (GitHub Pages lets browsers cache for ten minutes).
 - No raw colors or sizes in a page stylesheet. A new need is a new token here, with a row in the test if it carries text.
 - Math Hound's tokens (`--mh-*`) only on Math Hound's own pictures and pages, the sign board, and the play action (the frame rule above).
-- No layout query of any kind: no `@container` rule and no px width in a `@media` rule. Layout is intrinsic (`repeat(auto-fit, minmax(min(100%, Nrem), 1fr))`). Lists that must not leave one item alone on a line (the houses, the facts, the clips) are wrapping flex rows whose item basis picks the column count against a rem threshold; the rule and the counts are in `style.css`, "Rows that never leave one item alone". The phone nav gets its two by two from a min-width on each link (`.top nav a`).
+- No layout query of any kind: no `@container` rule and no px width in a `@media` rule. Layout is intrinsic (`repeat(auto-fit, minmax(min(100%, Nrem), 1fr))`). Lists that must not leave one item alone on a line (the clips; the Math Hound page's houses and notes) are wrapping flex rows whose item basis picks the column count against a rem threshold; the rule is in `style.css`, "Rows that never leave one item alone", and the Math Hound page's counts are in `math-hound.css`. The phone nav gets its two by two from a min-width on each link (`.top nav a`).
 - No outside requests: fonts, art, and scripts come from this site. A link to Etsy, the App Store, or TestFlight is a plain link and loads nothing until pressed.
 - Every page keeps a skip link first in the Tab order, one `main`, and headings in order.
+
+## The Math Hound page's street
+
+The owner picked this page on 2026-12-21, after trying it on an iPhone (`design/round-7/decisions.md`). The same day they had its opening doors taken out. It is the app's home street: the name, with Leo on the road; the app's four houses, doors shut, each with its words on one sign; the park gate; and across the road the park, with the clips and the grown-ups' notes. All of it is in `math-hound.css`, which only this page loads. `tests/math-hound.test.js` holds the structure and `tests/browser/math-hound.test.js` measures the laid-out page.
+
+- **One column.** The hero, the houses' heading, the clips and the noticeboard share `--col` and start their words `--col-pad` in. The street alone is wider (76rem), so four houses fit a laptop at a good size.
+- **The hero.** The name and lead are ink on the sky. The one yellow action jumps to the houses; the store badge and the ten-minute link are beside it, and the houses have no links of their own. Leo stands on the road at the right, or under the words where they do not fit side by side.
+- **The road shows twice**, at the top of the street and at its end. The houses between stand on a pavement with a lawn. The first lot's lawn runs on down behind any later row, so no sky shows between rows. That hillside is a box-shadow which the section clips: as a tall box it gave Safari 15 (no `overflow: clip`) something to scroll, and an anchor scrolled the houses out of sight. Keep Plus and Minus first, and give the street and the park no background.
+- **The houses.** Four to a row once the street is 60rem wide, two where two 14.5rem lots fit, else one, and never three. The houses of a row are one height, with roofs and doors level.
+- **One sign a house.** Its name and one line, as real text on a white sign over the fact picture. Those are the only words a house has. A range ("Ages 5 to 7") is held together with no-break spaces, and every line is at reading grade 3 or under (`tests/kid-lines.json`).
+- **The slices.** Each house is the app's own drawing, cut so the wall can grow with the words: the roof, a plain band stretched behind the sign, the fact, and the foot with the door and windows. Only the plain band stretches, and all of them share one width and offset, so the outline is one straight line.
+- **Nothing moves.** The page has no animation, no transition and no 3D of its own, so Reduce Motion has nothing to change. A house's address (`#plus`, `#times`, `#division`, `#fractions`) still lands on it.
+- **The house pictures** are `art/math-hound/street-house-*.png`. The roof and slice numbers in `math-hound.css` are percentages measured from those files, so a picture of another size or crop needs its own numbers. `house-*.png` are the same houses at 723 px with thicker lines, too small for a laptop's sharp screen.
+- **A fifth house** needs its own `house--` rule with its slice numbers, and a picture at the size of the others. It would also leave one house alone in a row of its own at every width above a phone, so the row counts need a decision first.
+- **The park.** Drawn grass, a path from the kerb down, and trees along the far hedge. No words sit on the grass. Each clip is a screen on a wooden stand, its description lettered in ink on the plank: four and three to a row, two on a phone, one at 320 px and at the largest text sizes. The stands of a row share their tops, and a short one stands on longer posts. The grown-ups' facts are paper notes on a noticeboard; the two long notes are drawn last by `order`, and the markup keeps the reading order.
+- **Sizes.** Drawings are in px or vw, and anything with words is in rem. At the largest text sizes the words on a sign and on the gate's board are held to a share of the window (`vw`), and so are the two policy links, so that no word is split on a 390 px phone. Every link is a 48 px target.
+- **Weight.** The page is held to 580 KB without its clips (`tests/browser/weight.test.js`).
 
 ## Larger Text (step 6.1)
 

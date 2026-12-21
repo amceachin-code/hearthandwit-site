@@ -39,7 +39,7 @@ function grade(sentence) {
 
 /** The page's visible text with tags and comments removed and entities decoded, so a listed line can be found in it. */
 function pageText(html) {
-  return html.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+  return html.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/\s+/g, " ");
 }
 
 test("the syllable and grade counter behaves on known cases", () => {
