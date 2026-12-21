@@ -75,6 +75,7 @@
   --roof-plus: #16733d;
   --roof-times: #2c5ba6;
   --roof-div: #6a4fa3;
+  --roof-dec: #0b6477;         /* the Decimals house (the app's --look-dec; white on it is 6.77 to 1) */
   --roof-frac: #b4471d;        /* the Fractions house (round 6: on Home and the Math Hound page from build 35) */
 
   /* ---- A clip on its stage (a self-hosted gameplay video). The stage is ink so the clip's edge reads on paper and on

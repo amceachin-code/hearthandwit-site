@@ -5,15 +5,18 @@
     "Times tables",
     "Division",
     "Fractions",
+    "Decimals",
     "New in version 2.2.",
     "Walk to this house",
-    "Play this house"
+    "Play this house",
+    "New in version 2.3."
   ],
   "sentences": [
     "Pick a house to start.",
     "Add and take away, up to 20.",
     "Tables 1 to 12. Play games with them.",
     "Share and compare equal parts. Grades 3 and 4.",
+    "Tenths, hundredths and more. Grades 4 and 5.",
     "The same facts the other way round, with its own progress."
   ]
 }

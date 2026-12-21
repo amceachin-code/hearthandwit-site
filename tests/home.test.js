@@ -334,16 +334,19 @@ test("Home links the web app only for its privacy and accessibility pages (Step 
   for (const m of HOME.matchAll(/href="https:\/\/timestables\.hearthandwit\.com([^"]*)"/g)) assert.match(m[1], /^\/(?:privacy|accessibility)\/$/, "links the web app at " + m[1]);
 });
 
-test("Home has four house cards, with the ages, tables and grades the app states (round 6, Step 5)", () => {
+test("Home has five house cards, with the ages, tables and grades the app states (round 6, Step 5)", () => {
   const cards = [...HOME.matchAll(/<a class="pick" href="([^"]+)">[\s\S]*?<b>([^<]+)<\/b><span>([^<]+)<\/span>/g)].map((m) => [m[1], m[2], m[3]]);
-  assert.deepStrictEqual(cards.map((c) => c[1]), ["Plus and Minus", "Times tables", "Division", "Fractions"]);
-  assert.deepStrictEqual(cards.map((c) => c[0]), ["/math-hound/#plus", "/math-hound/#times", "/math-hound/#division", "/math-hound/#fractions"]);
+  assert.deepStrictEqual(cards.map((c) => c[1]), ["Plus and Minus", "Times tables", "Division", "Fractions", "Decimals"]);
+  assert.deepStrictEqual(cards.map((c) => c[0]), ["/math-hound/#plus", "/math-hound/#times", "/math-hound/#division", "/math-hound/#fractions", "/math-hound/#decimals"]);
   assert.match(cards[0][2], /Ages 5 to 7/);
   assert.match(cards[1][2], /Tables 1 to 12/);
   assert.match(cards[3][2], /Grades 3 and 4/, "the Fractions card's age line (Q3)");
+  assert.match(cards[4][2], /Grades 4 and 5/, "the Decimals card's grade line (the app's store words)");
   assert.match(text(HOME), /Ages 5 to 10/);
   // The Q1 line stays until 2.2 is on sale, and release day's one-line PR removes it with this assertion.
   assert.match(HOME, /<span>New in version 2\.2\.<\/span>/);
+  // Decimals' line stays until 2.3 is on sale (issue 412): release day's one-line PR removes it with this assertion.
+  assert.match(HOME, /<span>New in version 2\.3\.<\/span>/);
 });
 
 test("no page says Leo walks in Fractions: the Fractions card's link is Play, not Walk (claims.md)", () => {
@@ -368,8 +371,8 @@ test("the Math Hound page has no web-play link and links the web app only for pr
   for (const m of MH.matchAll(/href="https:\/\/timestables\.hearthandwit\.com([^"]*)"/g)) assert.match(m[1], /^\/(?:privacy|accessibility)\/$/, "links the web app at " + m[1]);
 });
 
-test("the four houses each have the anchor Home links to, Pull together is named, and clickers are absent (Step 6)", () => {
-  for (const id of ["plus", "times", "division", "fractions"]) assert.match(MH, new RegExp(`<li id="${id}" class="house--`), id);
+test("the five houses each have the anchor Home links to, Pull together is named, and clickers are absent (Step 6)", () => {
+  for (const id of ["plus", "times", "division", "fractions", "decimals"]) assert.match(MH, new RegExp(`<li id="${id}" class="house--`), id);
   for (const m of HOME.matchAll(/href="\/math-hound\/#([^"]+)"/g)) assert.match(MH, new RegExp(`\\bid="${m[1]}"`), "Home links #" + m[1] + " but the Math Hound page has no such id");
   assert.doesNotMatch(MH.replace(/<!--[\s\S]*?-->/g, ""), /clicker/i);
   const mh = text(MH);
@@ -377,6 +380,10 @@ test("the four houses each have the anchor Home links to, Pull together is named
   // The Fractions entry says what the claims table backs: grades 3 and 4, eight questions, no clock, and the version line.
   const frac = MH.match(/<li id="fractions"[\s\S]*?<\/li>/)[0];
   for (const w of ["grades 3 and 4", "Rounds are eight questions", "There is no clock", "New in version 2.2."]) assert.ok(frac.includes(w), "the Fractions entry lacks: " + w);
+  // The Decimals entry says what the app backs: grades 4 and 5, its three games, eight questions, no clock, and the version line.
+  const dec = MH.match(/<li id="decimals"[\s\S]*?<\/li>/)[0];
+  for (const w of ["grades 4 and 5", "tenths, hundredths and thousandths", "Rounds are eight questions", "There is no clock", "New in version 2.3."]) assert.ok(dec.includes(w), "the Decimals entry lacks: " + w);
+  assert.doesNotMatch(dec, /walk|chart|diploma/i, "Decimals has no walk, chart or diploma");
 });
 
 test("the Math Hound page has the Open Graph and Twitter tags, and the image is a 1200 by 630 PNG that exists (Step 6)", () => {
@@ -435,7 +442,7 @@ test("Clear progress is named as the app's button says, and the houses are count
   // The button in build 30 reads "Clear progress on this device" (app.js, clearProgressBox); the chart covers
   // Times tables and Division (app.js, the Grown-ups page's line on the chart).
   assert.match(text(SUP), /Open the chart for Times tables and Division, and choose Clear progress on this device\./);
-  assert.match(text(SUP), /in all four houses at once: Plus and Minus, Times tables, Division and Fractions\./);
+  assert.match(text(SUP), /in all five houses at once: Plus and Minus, Times tables, Division, Fractions and Decimals\./);
   assert.doesNotMatch(text(SUP), /both sides/);
 });
 
@@ -461,7 +468,7 @@ test("Home and the Math Hound page offer the ten-minute web preview beside the s
 
 test("the no-AI wording is on Home, the Math Hound page, Support and every footer, and claims only what is true (owner, 2026-12-18)", () => {
   assert.match(HOME, /<li><b>No AI, no chatbots\.<\/b> Your child never talks to a computer helper\.<\/li>/);
-  assert.match(MH, /Think flashcards, but more fun: a dog, a street, and four houses of facts to practice\./);
+  assert.match(MH, /Think flashcards, but more fun: a dog, a street, and five houses of facts to practice\./);
   assert.match(MH, /<h3>No AI, no chatbots<\/h3>/);
   assert.match(SUP, /<summary>Does Math Hound use AI\?<\/summary>/);
   for (const [name, html] of Object.entries(PAGES)) assert.match(html, /no ads, no AI chat, and nothing to chase\./, name + " footer");
