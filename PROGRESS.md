@@ -2,6 +2,18 @@
 
 A dated log of the work, newest first.
 
+## 2026-12-21, later: "Down the lane" on the Math Hound page
+
+The owner asked for another pass at the scrolling street, "especially for how it could look on a phone", picked "Down the lane" from three flat designs ("down the lane is great"), and put it on the Math Hound page. PR #48, live.
+
+- **What changed:** one lane winds down over green hills with a house on each, in place of the row of four houses. Leo trots across each hill as it passes, sits down in the park, and the lane runs on as the park's path. The houses' words, shut doors and addresses are the same.
+- **Decisions:** the houses' boards are not links, since this is the page they led to. The prototype's worksheet stand came off, since Home covers worksheets. The two designs not picked, and the measurements, stay in `design/open-house/` (`SPEC.md`, "Second pass").
+- **Checked:** 158 static and 25 browser tests and the link check pass. The live page loads without errors at a phone and a laptop size. In a slowed-down Chromium 14 of 458 frames were late, against 11 of 394 on the page before it. It is 558 KB of its 580 KB limit, and 10.8 screens tall on a phone (9.5 before).
+- **Found on the way:** in Safari 15, which has no `overflow: clip`, anything reaching past the lane's foot lets an anchor scroll the lane inside itself. A test holds that now (D16).
+- **Not checked:** a real iPhone or iPad, and VoiceOver.
+- **Files touched:** `math-hound/index.html`, `lane.css` (new), `art/lane/` (new), `tools/lane-houses.py` (new), `math-hound.css`, `tokens.css`, `tests/` (lane, math-hound, home, browser), `design/open-house/`, `DESIGN.md`, `README.md`; `index.html`, `support/`, `clickers/` and `404.html` only for their `?v=` numbers.
+- **Next:** the owner's scroll on an iPhone. The next steps under the entry below still stand.
+
 ## 2026-12-21, Home for the studio, and a street of houses for Math Hound
 
 The owner, after trying the rotating street on their iPhone ("it really struggles on a phone"), asked for a home page about "a small mindful app studio less just about the math hound game", and picked the test Math Hound page to take forward. Decisions and the picked design: `design/round-7/`. All of it is live.
@@ -24,7 +36,7 @@ The owner, after trying the rotating street on their iPhone ("it really struggle
 
 ### Next steps
 
-- **Decimals (PR #43, open):** do not merge it as it is; it was built for the old pages. Rework it before Math Hound 2.3 goes on sale: "decimals" in Home's Math Hound line, a fifth house with its own picture and measurements, and a layout for five (a fifth house would stand alone on a second row). The page is 541 KB of its 580 KB limit.
+- **Decimals (PR #43, open):** do not merge it as it is; it was built for the old pages. Rework it before Math Hound 2.3 goes on sale: "decimals" in Home's Math Hound line, and one more hill on the lane, with its own house picture, garden and board. The page is 558 KB of its 580 KB limit.
 - **times-tables-games:** `tools/build-on-sale.txt` still names 2.1.0 build 30. Move it to 2.2.0 build 35 and run `tools/check-clip-staleness.sh`.
 - **Optional:** a sharing picture for Home, and whether to keep the two iPhone clips that no page plays.
 
