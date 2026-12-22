@@ -68,10 +68,10 @@ The kid-facing lines the reading level test holds (`tests/kid-lines.json`, grade
 
 ## The Math Hound page
 
-`math-hound/index.html` with `math-hound.css`, the app's street (owner, 2026-12-21). `DESIGN.md`, "The Math Hound page's street", has the rules. Top to bottom:
+`math-hound/index.html` with `lane.css` and `math-hound.css`: a lane over green hills, then the park (owner, 2026-12-21). `DESIGN.md`, "The Math Hound page's lane" and "The Math Hound page's park", has the rules. Top to bottom:
 
-- The name and Leo on the road, with "See the four houses", the App Store badge and "Try it for ten minutes".
-- "What a child does": the four houses, doors shut, each with its name and one line on a sign, at the anchors `#plus`, `#times`, `#division` and `#fractions`. Then "Walk with Leo" on the park gate.
+- The name in the sky and Leo on the first hill, with "See the four houses", the App Store badge and "Try it for ten minutes".
+- "What a child does": the four houses down the lane, doors shut, each with its name and one line on a board, at the anchors `#plus`, `#times`, `#division` and `#fractions`. Leo trots across each hill as it passes. Then "Walk with Leo" at the park gate, where he sits down.
 - "Watch the games played": seven iPad clips.
 - "For the grown-ups": five facts on a noticeboard, and the privacy and accessibility links.
 - The shared footer.
@@ -106,7 +106,7 @@ The site is being redesigned as the home of a family brand. `PROJECTPLAN.md` is 
 - `components.css` builds the parts from those tokens: flat pill buttons, the doors, the product tile, the paper card, Math Hound's sign board, and `.visually-hidden` for words that only screen readers read (moved from `style.css` in step 4.4).
 - `DESIGN.md` documents the tokens and each component, with its states and accessibility notes.
 
-Since step 4.1 `index.html` and `404.html` load them, in that order, then `style.css` (Home then loads its own `home.css`, and the Math Hound page its `math-hound.css`), since step 4.2 so does `math-hound/index.html`, since step 4.4 so does `clickers/index.html`, and since step 4.5 so does `support/index.html`. `style.css` is layout only: it places the parts on the page and takes every color and space from the tokens.
+Since step 4.1 `index.html` and `404.html` load them, in that order, then `style.css` (Home then loads its own `home.css`, and the Math Hound page its `lane.css` and `math-hound.css`), since step 4.2 so does `math-hound/index.html`, since step 4.4 so does `clickers/index.html`, and since step 4.5 so does `support/index.html`. `style.css` is layout only: it places the parts on the page and takes every color and space from the tokens.
 
 Step 4.0 is done (pull request #6). The frame now uses Cornice's Bricolage Grotesque and Figtree, thin lines, soft card shadows, and flat round buttons that turn a deep shade on hover. Fredoka, Andika, the ink edge, the lip, and Math Hound's corners moved to `--mh-*` tokens, and only Math Hound's sign board uses them. The doors wrap side by side as the room allows, with no query. At the owner's word, the Math Hound door has no line beside Leo. Tiles have a fixed 260 px picture.
 
@@ -128,7 +128,7 @@ node --test tests/*.test.js
 - `tree.svg`, `fence.svg`, `cloud.svg`, `flowers.svg`, `bush.svg`, `hills.svg`: drawings from the app's `ios/look/look-art.js`, unchanged but for the SVG namespace.
 - `street.png` (Home on a big iPad held sideways, 2732 by 2048), `home-phone.png` (Home on an iPhone, 696 by 1513, the live picture's size), `leo.png`, and `house-plus.png`, `house-times.png`, `house-div.png` (Leo and each house on a clear background): Home in the app's 2.1 look, rendered in headless Chromium with nothing saved, so the dog is Leo.
 
-The rest were made for the Math Hound page's street, in the same colors, and the tool does not write them: `park-*.svg` and `street-*.svg`. `street-house-*.png` are the tool's four houses from an earlier run, about 1020 px wide, under names of their own so that a new run cannot replace them: `math-hound.css` cuts them at measured places.
+The rest were made for the Math Hound page, in the same colors, and the tool does not write them: `park-*.svg` here, and the lane's drawings in `art/lane/`. `street-house-*.png` are the tool's four houses from an earlier run, about 1020 px wide, under names of their own so that a new run cannot replace them: `tools/lane-houses.py` makes `art/lane/house-*.png` from them, with the painted name taken off.
 
 `leo.png` is on the Math Hound page and the clickers page. `street.png`, `home-phone.png` and `house-*.png` are used by no page since 2026-12-21, and neither is `apps/math-hound-icon.png` (256 px), which only the round 5 example D still shows; the page uses `apps/math-hound-icon-144.png`. times-tables-games' `WORKFLOW.md` asks any pull request that changes the look's houses, Leo, trees, or colors to rerun the tool.
 

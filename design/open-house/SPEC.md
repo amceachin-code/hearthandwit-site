@@ -43,7 +43,7 @@ It is Math Hound's street, so its natural home is the Math Hound page, not the s
 
 ## Second pass: phone first (2026-12-21)
 
-Three flat versions, each a whole page, in `design/open-house/phone/` (`a`, `b`, `c`; shared drawings in `art`). They are prototypes: nothing links to them and the live Home is unchanged. In all three the houses stay shut with one sign each, following the owner's choice for the Math Hound page. The old 3D street stays on the branch `street-5c-full`.
+Three flat versions, each a whole page, in `design/open-house/phone/` (`a`, `b`, `c`; shared drawings in `art`). They are prototypes: nothing links to them. In all three the houses stay shut with one sign each, following the owner's choice for the Math Hound page. The old 3D street stays on the branch `street-5c-full`.
 
 | Version | Idea | Screens on a phone | Most drawn layers | Late frames |
 | --- | --- | --- | --- | --- |
@@ -56,6 +56,8 @@ Measured at 390 by 844 in headless Chromium with a fourfold slowdown, after a 3 
 
 **The owner chose c, Down the lane, on 2026-12-21 ("down the lane is great").** The other two stay as a record.
 
-Done since the choice: each house says its name once (the painted sign is taken off the wall by `phone/c/houses.py`, and the board keeps the name), which also shortens the page to 6.6 screens at 390 by 844, 7.9 at 375 by 667 and 8.5 at 320 by 568. `tests/browser/lane.test.js` holds its length, its text sizes, the one whole Leo, the names and links, and the still page.
+Done since the choice: each house says its name once (the painted sign is taken off the wall by `tools/lane-houses.py`, and the board keeps the name), which also shortens the page to 6.6 screens at 390 by 844, 7.9 at 375 by 667 and 8.5 at 320 by 568. `tests/browser/lane.test.js` holds its length, its text sizes, the one whole Leo, the names and links, and the still page.
 
-Still open: which page the lane lives on (Math Hound's page is recommended, since Home is about the studio); a frame rate from a real iPhone and a look on a real iPad; a hill for Decimals when 2.3 is on sale.
+**The owner put it on the Math Hound page, 2026-12-21.** It replaces that page's top and its row of four houses, and runs into the park with the clips and the notes. Its files moved out of `phone/c/` to `lane.css`, `art/lane/` and `tools/lane-houses.py`, so the site has one copy. The boards lost their links, since this is the page they led to, and the worksheet stand came off.
+
+Still open: a frame rate from a real iPhone and a look on a real iPad; a hill for Decimals when 2.3 is on sale.

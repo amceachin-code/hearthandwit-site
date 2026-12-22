@@ -1,6 +1,7 @@
 /*
- * Version C, "Down the lane" (prototype). The page's own scroll is the walk: one lane winds down over a row of round
- * green hills, each lying over the one before, with a house on every top.
+ * Down the lane: the top of the Math Hound page (this page only; tests/lane.test.js, tests/browser/lane.test.js; DESIGN.md,
+ * "The Math Hound page's lane"). The page's own scroll is the walk: one lane winds down over a row of round green hills, each
+ * lying over the one before, with a house on every top.
  *
  * Nothing is pinned. Everything you see is ordinary page, so it moves with the finger by itself. The one moving part
  * is Leo. On each hill he is turned about the middle of the lane's own arc, so his feet stay on the lane at every
@@ -12,18 +13,25 @@
  * goes on down beside the next house, which stands on the next hill and covers the run's end).
  * The lane's pieces lie over each other by 4 u, never edge to edge, so no part pixel lets the grass through.
  */
+.mh {
+  /* A share of the screen's height. Safari before 15.4 has no svh, and one unknown unit would undo every length made from it. */
+  --sh: 1vh;
+  --w: min(100vw, 560px, calc(74 * var(--sh)));
+  --u: calc(var(--w) / 390);              /* on .mh, because the park's path takes the lane's width too */
+}
+@supports (height: 1svh) { .mh { --sh: 1svh; } }
 .lane {
-  --w: min(100vw, 560px, 74svh);
-  --u: calc(var(--w) / 390);
   --house: calc(290 * var(--u));          /* a house's width */
   --tall: calc(290 * 1156 / 1023 * var(--u));   /* and its height; each drawing's own is set with its hill below */
   --next: var(--tall);                    /* the height of the next house down, which the run is made to fit */
   --foot: calc(80 * var(--u));            /* how far below the hill's top a house stands, so both its corners are on grass */
   --under: calc(200 * var(--u));          /* how far each hill lies over the one before */
-  --hill: #b4e0a6; --hill-mid: #a0d496; --hill-low: #6fb068;   /* a hill's sunny top, and its foot, darker so the next top shows against it */
-  --lit: #d3efc6; --round: calc(280 * var(--u));   /* the light edge of a hill's top, and how round the top is */
-  --sign: #fffefb;
-  position: relative; overflow-x: clip; background: var(--hill-low);
+  --hill: var(--lane-hill); --hill-mid: var(--lane-hill-mid); --hill-low: var(--lane-hill-low);   /* a hill's sunny top, and its foot, darker so the next top shows against it */
+  --lit: var(--lane-lit); --round: calc(280 * var(--u));   /* the light edge of a hill's top, and how round the top is */
+  position: relative; background: var(--hill-low);
+  /* clip, not hidden: a hidden box can still be scrolled by an anchor. Safari 15 knows only hidden, so nothing in here may
+     reach past its foot as a box. */
+  overflow: hidden; overflow: clip;
 }
 .lane img { display: block; }
 
@@ -32,23 +40,25 @@
 .first__sky {
   position: relative; box-sizing: border-box; display: grid; align-content: start; justify-items: center;
   /* The rest of the first screen, less the header and the hill with Leo on it. */
-  min-height: calc(100svh - 10.1rem - 190 * var(--u));
-  padding: clamp(12px, 3.4svh, 40px) var(--space-4) calc(8 * var(--u));
+  min-height: calc(100 * var(--sh) - 10.1rem - 190 * var(--u));
+  padding: clamp(12px, 3.4 * var(--sh), 40px) var(--space-4) calc(8 * var(--u));
   background: linear-gradient(var(--sky-top), var(--sky-mid) 60%, var(--sky-low));
 }
 .first__words { position: relative; width: 100%; max-width: 34rem; text-align: center; }
-.first h1 { font-size: min(0.6rem + 7.6vw, 3.25rem, max(1.55rem, 4.9svh)); line-height: 1.08; margin-bottom: clamp(6px, 1.4svh, 14px); text-wrap: balance; }
-.first p { margin: 0 auto clamp(10px, 1.9svh, 20px); max-width: 26rem; line-height: 1.45; text-wrap: balance; }
-.lane .play, .lane .press { box-sizing: border-box; min-height: 52px; }
-.first__more { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-4); margin-top: clamp(8px, 1.4svh, 14px); }
-.first__more .badge { flex: none; }
-.first__more .hero2__try { color: var(--ink); flex: 1 1 4.5rem; max-width: max-content; line-height: 1.25; }   /* beside the badge, until large text sends it below */
+/* The name; at the largest text sizes on a phone it is held to the window's width (22vw), so "Hound" stays one word. */
+.first h1 { justify-content: center; font-size: min(clamp(2.5rem, 1.6rem + 4vw, 4rem), 22vw); line-height: 1.08; margin-bottom: clamp(6px, 1.4 * var(--sh), 14px); }
+.first .mh-name .name-icon { width: 0.9em; height: 0.9em; border-radius: 0.21em; box-shadow: 0 0 0 2px var(--ink); }
+.first__words p { margin: 0 auto clamp(10px, 1.9 * var(--sh), 20px); max-width: 34rem; color: var(--ink); font-size: var(--step-0); line-height: 1.45; text-wrap: balance; }
+/* The yellow action has a row of its own; the badge and the free look share one until large text parts them. */
+.first .hero2__actions { justify-content: center; gap: var(--space-2) var(--space-4); }
+.first .hero2__actions .play { margin: 0 max(0px, 50% - 8rem); padding-inline: var(--space-5); }
+.first .hero2__actions a.hero2__try { color: var(--ink); }
 .cloud { position: absolute; width: calc(104 * var(--u)); height: auto; }
 /* Low in the sky, under the words: they stand on the ground's own sky, so a short screen cannot push them behind a link. */
 .cloud--a { left: calc(50% - 212 * var(--u)); top: 0; }
 .cloud--b { left: calc(50% + 76 * var(--u)); top: calc(-4 * var(--u)); width: calc(124 * var(--u)); }
 /* A third one, high up, only where the window is tall enough to leave the sky empty: elsewhere it stays behind the hill. */
-.cloud--c { left: calc(50% - 150 * var(--u)); bottom: clamp(-90 * var(--u), (100svh - 1000px) * 0.9, 24svh); width: calc(88 * var(--u)); }
+.cloud--c { left: calc(50% - 150 * var(--u)); bottom: clamp(-90 * var(--u), (100 * var(--sh) - 1000px) * 0.9, 24 * var(--sh)); width: calc(88 * var(--u)); }
 
 .first__ground { position: relative; background: linear-gradient(var(--sky-low) calc(100 * var(--u)), var(--hill-back) calc(150 * var(--u))); }
 .first .land { top: calc(88 * var(--u)); }
@@ -56,6 +66,17 @@
 .start__far, .start__lane { position: absolute; left: calc(50% - 600 * var(--u)); width: calc(1200 * var(--u)); max-width: none; }
 .start__far { top: calc(-8 * var(--u)); }
 .start__lane { top: 0; }
+
+/* The signpost before the first house: the page's heading for the four, in ink on a plank, on two posts. The lane goes down
+ * beside it, as long as its words need. */
+.run.run--sign { box-sizing: border-box; height: auto; padding: calc(20 * var(--u)) 0 calc(var(--next) - var(--foot) + 36 * var(--u) + var(--under)); }
+.post {
+  position: relative; z-index: 1; box-sizing: border-box; width: min(max(268 * var(--u), 13rem), 100vw - 32px); margin-left: max(16px, 50% - 183 * var(--u));
+  padding: var(--space-3) var(--space-4); background: var(--plank); color: var(--ink); border: var(--mh-edge); border-radius: 6px; box-shadow: 0 4px 0 var(--ink);
+  scroll-margin-top: calc(150 * var(--u));
+}
+.post h2 { margin: 0 0 2px; font-size: min(1.5rem, 11vw); }
+.post p { margin: 0; line-height: 1.45; font-size: min(var(--step-0), 10vw); text-wrap: balance; }
 
 /* ---------- A hill ---------- */
 .hill { position: relative; isolation: isolate; margin-top: calc(-1 * var(--under)); }
@@ -70,8 +91,8 @@
 }
 .land__hill {
   top: calc(12 * var(--u));
-  background: url("tufts.svg") 50% calc(90 * var(--u)) / calc(220 * var(--u)) auto, linear-gradient(var(--hill), var(--hill-mid) 34%, var(--hill-low) 88%);
-  box-shadow: inset 0 calc(6 * var(--u)) 0 var(--lit), 0 calc(-10 * var(--u)) 0 rgba(23, 32, 43, 0.17);
+  background: url("/art/lane/tufts.svg?v=1") 50% calc(90 * var(--u)) / calc(220 * var(--u)) auto, linear-gradient(var(--hill), var(--hill-mid) 34%, var(--hill-low) 88%);
+  box-shadow: inset 0 calc(6 * var(--u)) 0 var(--lit), 0 calc(-10 * var(--u)) 0 var(--lane-dusk);
 }
 /* The lane comes over the top. It is cut by the top's own curve, so it looks to rise from behind it.
  * It is stretched to the hill's height, whatever the words need, and is narrower at the top: the lane dips, then comes nearer.
@@ -79,9 +100,9 @@
 .over { position: absolute; inset: 0 0 calc(-120 * var(--u)); overflow: hidden; }
 .over__lane { top: 0; background: var(--lane-art) var(--lane-x) 0 / calc(96 * var(--u)) calc(100% - 116 * var(--u)) no-repeat; }
 /* "r": the lane comes over the top at the right, and crosses to the left. "l" is its mirror. */
-.hill--r { --lane-art: url("over-r.svg"); --lane-x: calc(50% + 148 * var(--u)); --out-art: url("dip-l.svg"); --out-x: calc(50% - 148 * var(--u)); --stand: calc(-38 * var(--u)); --from: 12.5deg; --to: -12.5deg; --face: -1; }
-.hill--l { --lane-art: url("over-l.svg"); --lane-x: calc(50% - 148 * var(--u)); --out-art: url("dip-r.svg"); --out-x: calc(50% + 148 * var(--u)); --stand: calc(38 * var(--u)); --from: -12.5deg; --to: 12.5deg; --face: 1; }
-.first { --out-art: url("dip-r.svg"); --out-x: calc(50% + 148 * var(--u)); --from: -11deg; --to: 12.5deg; --face: 1; }
+.hill--r { --lane-art: url("/art/lane/over-r.svg?v=1"); --lane-x: calc(50% + 148 * var(--u)); --out-art: url("/art/lane/dip-l.svg?v=1"); --out-x: calc(50% - 148 * var(--u)); --stand: calc(-38 * var(--u)); --from: 12.5deg; --to: -12.5deg; --face: -1; }
+.hill--l { --lane-art: url("/art/lane/over-l.svg?v=1"); --lane-x: calc(50% - 148 * var(--u)); --out-art: url("/art/lane/dip-r.svg?v=1"); --out-x: calc(50% + 148 * var(--u)); --stand: calc(38 * var(--u)); --from: -12.5deg; --to: 12.5deg; --face: 1; }
+.first { --out-art: url("/art/lane/dip-r.svg?v=1"); --out-x: calc(50% + 148 * var(--u)); --from: -11deg; --to: 12.5deg; --face: 1; }
 
 .turn { position: relative; z-index: 1; height: calc(190 * var(--u)); }
 .turn__lane { position: absolute; top: 0; left: calc(50% - 195 * var(--u)); width: calc(390 * var(--u)); }
@@ -111,24 +132,21 @@
   /* As wide as the house; big text widens it toward the middle, and never past the window's far edge. */
   --board: min(max(100%, 14rem), 100vw - 32px, 50vw + 183 * var(--u) - 16px); width: var(--board);
   margin-top: calc(14 * var(--u)); margin-bottom: calc(20 * var(--u)); padding: var(--space-3) var(--space-4) var(--space-4);
-  background: var(--sign); border: var(--mh-edge); border-radius: 18px; box-shadow: 0 5px 0 var(--ink);
+  background: var(--card); border: var(--mh-edge); border-radius: 18px; box-shadow: 0 5px 0 var(--ink);
 }
 .hill--l .board { margin-left: calc(100% - var(--board)); }
-.board::before, .board::after {  /* its two posts */
+.board::before, .board::after, .post::before, .post::after {  /* two posts */
   content: ""; position: absolute; z-index: -1; top: calc(100% + 4px); width: calc(11 * var(--u)); height: calc(20 * var(--u)); background: var(--trunk); border: 2px solid var(--ink); border-top: 0; box-sizing: border-box;
 }
-.board::before { left: 14%; } .board::after { right: 14%; }
-.board h2 { font-size: min(1.75rem, 12vw); margin: 0 0 2px; }
-.board p { margin: 0; line-height: 1.45; }
-/* The whole house and its board are one link; the words are its name. */
-.board a { color: inherit; text-decoration: none; }
-.board h2 a::before { content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; top: calc(-1 * var(--tall)); border-radius: 18px; }
-.board h2 a:focus-visible { box-shadow: none; }
-.board h2 a:focus-visible::before { box-shadow: var(--focus-ring); }
-.board h2 + p { padding-right: 46px; text-wrap: balance; }
-.board h2 a::after {  /* a round button on the board's corner, so it reads as something to press */
-  content: ""; position: absolute; right: 12px; bottom: 14px; width: 40px; height: 40px; border-radius: 50%; border: var(--lead-edge); background: var(--mh) url("arrow.svg") center / 22px no-repeat;
-}
+.board::before, .post::before { left: 14%; } .board::after, .post::after { right: 14%; }
+.board h3 { font-size: min(1.75rem, 11vw); margin: 0 0 2px; }
+.board p { margin: 0; line-height: 1.45; text-wrap: balance; }
+.board--park p { text-wrap: wrap; }
+/* The way back to Home from the end of the lane. */
+.board .mh-gate__home { margin-top: var(--space-2); }
+.mh-gate__home a { display: inline-flex; align-items: center; min-height: var(--target-min); color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+/* At the largest text sizes the words are held to a share of the window, so that no word is split on a small phone. */
+.board p { font-size: min(var(--step-0), 10vw); }
 
 /* ---------- Things growing and standing about ----------
  * --x is a thing's left edge from the page's middle, --y the ground its foot is on, both in drawing units. --m mirrors a hill.
@@ -168,20 +186,15 @@
 .gate { position: absolute; z-index: 1; left: calc(50% + 101 * var(--u)); top: calc(-72 * var(--u)); width: calc(94 * var(--u)); }
 .hill--park .plot { margin-top: calc(76 * var(--u)); }
 .hill--park .plot::before { content: none; }
-.board--park .press { margin-top: var(--space-3); }
 .rest { position: absolute; left: calc(50% - 40 * var(--u)); width: calc(104 * var(--u)); top: calc(6 * var(--u)); }
 .lane .rest-tree { --x: -188; --y: 112; --wide: 68; } .lane .rest-bench { --x: -124; --y: 104; --wide: 74; }
-.market { position: relative; margin-top: calc(-4 * var(--u)); padding: calc(20 * var(--u)) 0 var(--space-7); background: url("run-l.svg") var(--out-x) 0 / calc(96 * var(--u)) auto no-repeat; }
-.stall { position: relative; z-index: 0; --stall: min(max(var(--house), 14rem), 100vw - 32px); width: var(--stall); margin-left: calc(50% + 183 * var(--u) - var(--stall)); }
-.stall::after { content: ""; position: absolute; z-index: -1; left: 0; width: 100%; bottom: calc(-10 * var(--u)); height: calc(20 * var(--u)); border-radius: 50%; background: var(--shade); }
-.stall__awning { position: relative; z-index: 1; width: 104%; max-width: none; margin-left: -2%; }
-.stall__front { box-sizing: border-box; margin: calc(-26 * var(--u)) 2% 0; padding: calc(28 * var(--u)) var(--space-4) var(--space-5); background: var(--sign); border: var(--mh-edge); box-shadow: 0 5px 0 var(--ink); border-radius: 0 0 12px 12px; }
-.stall__sheets { width: 100%; margin-bottom: var(--space-3); }
-.stall h2 { font-size: min(1.75rem, 12vw); margin-bottom: var(--space-1); }
-.stall p { margin: 0 0 var(--space-3); line-height: 1.45; }
-/* At the largest text sizes the words are held to a share of the window, so that no word is split on a small phone. */
-.board p, .stall p { font-size: min(var(--step-0), 10vw); }
-.lane .stall .press { font-size: min(1em, 9vw); padding-inline: min(1.4em, 5vw); }
+/* The lawn's near edge: the lane's last piece ends straight, at the place the park's path (math-hound.css) takes it up. */
+.hill--park { --next: calc(100 * var(--u)); }
+/* As tall as the hills overlap, so the hill under it ends where the lane does (Safari 15, above). */
+.hill--lawn { height: calc(200 * var(--u)); --hill-mid: var(--grass); --hill-low: var(--grass); }
+.hill--lawn .over { bottom: 0; }
+.hill--lawn .land__hill, .hill--lawn .over__lane { bottom: calc(-160 * var(--u)); }
+.hill--lawn .over__lane { background-size: calc(96 * var(--u)) calc(201 * var(--u)); }   /* its whole drawing, whose foot is straight and at the path's width */
 
 /* ---------- The walk ---------- */
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {

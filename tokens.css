@@ -78,12 +78,12 @@
   --roof-div: #6a4fa3;
   --roof-frac: #b4471d;        /* the Fractions house (round 6) */
 
-  /* ---- The Math Hound page's street (math-hound.css). The road and kerbs are as the app draws them; drawings only, no words
-   * sit on them. The plank carries words, with the contrast beside it. ---- */
-  --road: #8e959f;
-  --road-line: #ffffff;
-  --kerb: #f4efe4;
+  /* ---- The Math Hound page's lane and park (lane.css, math-hound.css). Drawings only, but for the plank, which carries words,
+   * with the contrast beside it. ---- */
   --shade: rgba(23, 32, 43, 0.38);   /* the contact shadow under each house and note */
+  /* The lane's hills (lane.css): sunny at the top, darker at the foot so the next hill's top shows against it. Drawings only. */
+  --lane-hill: #b4e0a6;        --lane-hill-mid: #a0d496;     --lane-hill-low: #6fb068;
+  --lane-lit: #d3efc6;         --lane-dusk: rgba(23, 32, 43, 0.17);   /* the light edge of a top, and the shade it casts on the hill behind */
   --plank: #e3b47c;            /* a light plank, lettered in ink: 8.6 to 1 */
 
   /* ---- Home's kitchen table (home.css): grounds and cloths, never text. Ink sits on the floor, the linen and the mats;
