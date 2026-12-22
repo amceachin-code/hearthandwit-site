@@ -20,11 +20,13 @@
 <meta name="theme-color" content="#fff9f3">
 <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
 <!-- Paths start at the site root, as on the 404 page. The three shared stylesheets and their ?v= tags match index.html; raise
-     them together (tests/home.test.js holds that). math-hound.css is this page's own street, and only this page loads it. -->
-<link rel="stylesheet" href="/tokens.css?v=5">
+     them together (tests/home.test.js holds that). lane.css (the lane) and math-hound.css (the park) are
+     this page's own, and only this page loads them. -->
+<link rel="stylesheet" href="/tokens.css?v=6">
 <link rel="stylesheet" href="/components.css?v=10">
 <link rel="stylesheet" href="/style.css?v=22">
-<link rel="stylesheet" href="/math-hound.css?v=1">
+<link rel="stylesheet" href="/lane.css?v=1">
+<link rel="stylesheet" href="/math-hound.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -39,86 +41,141 @@
 </header>
 
 <main id="main" class="mh">
-  <!-- The app's home street seen from the side: the name and Leo on the road first, then the four houses with their doors
-       shut and a sign on each, then the park gate, and across the road the park's lawn, with the clips as outdoor screens and the grown-ups' noticeboard. Its own stylesheet, math-hound.css, holds all of it.
-       The sky, the trees, the road and Leo are drawings (aria-hidden or alt=""); every word is real text. -->
-  <section class="scene mh-hero" aria-labelledby="mh-title">
-    <div class="mh-hero__body">
-      <div class="mh-hero__words">
-        <h1 id="mh-title" class="mh-name"><img class="name-icon" src="/apps/math-hound-icon-144.png?v=1" alt="" width="144" height="144">Math Hound</h1>
-        <p class="lead">Math you can play, with a dog named Leo. Plus and minus, times tables, division and fractions, for ages&nbsp;5&nbsp;to&nbsp;10. Think flashcards, but more fun: a dog, a street, and four houses of facts to practice.</p>
-        <div class="hero2__actions">
-          <a class="play" href="#child-title">See the four houses</a>
-          <a class="badge" href="https://apps.apple.com/us/app/math-hound/id6832071385"><img src="/art/badges/download-on-the-app-store.svg?v=1" width="144" height="48" alt="Download Math Hound on the App Store"></a>
-          <a class="hero2__try" href="https://try.hearthandwit.com/">Try it for ten minutes</a>
+  <!-- Down the lane (owner, 2026-12-21; DESIGN.md, "The Math Hound page's lane"). The page's own scroll is the walk: one lane
+       winds down over round green hills, with one of the app's houses on each, and Leo trots across each hill as it passes
+       (lane.css). It ends in the park, where Leo sits down, and runs on into the park's lawn, with the clips as outdoor
+       screens and the grown-ups' noticeboard (math-hound.css). Drawings are decorative (alt=""); every word is real text. -->
+  <div class="lane">
+  <!-- The first hill: the name and the words in the sky, Leo on the lane that goes over the top, then a signpost. -->
+  <section class="first" aria-labelledby="mh-title">
+    <div class="first__sky">
+      <img class="cloud cloud--c" src="/art/lane/cloud.svg?v=1" alt="" width="104" height="56">
+      <div class="first__words mh-hero">
+      <h1 id="mh-title" class="mh-name"><img class="name-icon" src="/apps/math-hound-icon-144.png?v=1" alt="" width="144" height="144">Math Hound</h1>
+      <p class="lead">Math you can play, with a dog named Leo. Plus and minus, times tables, division and fractions, for ages&nbsp;5&nbsp;to&nbsp;10. Think flashcards, but more fun: a dog, a street, and four houses of facts to practice.</p>
+      <div class="hero2__actions">
+        <a class="play" href="#child-title">See the four houses</a>
+        <a class="badge" href="https://apps.apple.com/us/app/math-hound/id6832071385"><img src="/art/badges/download-on-the-app-store.svg?v=1" width="144" height="48" alt="Download Math Hound on the App Store"></a>
+        <a class="hero2__try" href="https://try.hearthandwit.com/">Try it for ten minutes</a>
+      </div>
+      </div>
+    </div>
+    <div class="first__ground">
+      <img class="cloud cloud--a" src="/art/lane/cloud.svg?v=1" alt="" width="104" height="56"><img class="cloud cloud--b" src="/art/lane/cloud.svg?v=1" alt="" width="104" height="56">
+      <img class="start__far" src="/art/lane/far.svg?v=1" alt="">
+      <div class="land"><div class="land__hill"></div></div>
+      <div class="start"><img class="start__lane" src="/art/lane/start.svg?v=1" alt=""><div class="walk"><div class="walk__turn"><div class="walk__dog"><img src="/art/lane/leo-trot.svg?v=1" alt=""></div></div></div></div>
+      <div class="run run--sign">
+        <div class="post" id="child">
+          <h2 id="child-title">What a child does</h2>
+          <p>In the app, a child picks a house, then a game. Here is what each house is for.</p>
         </div>
       </div>
-      <img class="mh-leo" src="/art/math-hound/leo.png?v=2" width="783" height="546" alt="">
     </div>
   </section>
 
-  <!-- The four houses of the app's street: four to a row on a laptop, two on an upright iPad, one on a phone. The first row
-       stands against the sky; its lawn runs on down the hill behind any later row. Each house is the app's own drawing, its
-       door shut, and the sign over the door is real text: the name and one line, the only words a house has. The owner took
-       out the opening doors and the second set of words inside (2026-12-21). The ids are the page's old anchors
-       (/math-hound/#plus and the rest). -->
-  <section class="mh-child" aria-labelledby="child-title">
-    <div class="mh-child__head">
-      <h2 id="child-title">What a child does</h2>
-      <p class="lead">In the app, a child picks a house, then a game. Here is what each house is for.</p>
+  <!-- The four houses, their doors shut. The board by each is the only words a house has: its name and one line. No name is
+       painted on the wall (tools/lane-houses.py), so a house says it once. The ids are the page's old anchors
+       (/math-hound/#plus and the rest). Each garden shows its house's own sum. -->
+  <!-- Hill 1: Plus and Minus. -->
+  <div class="hill hill--r hill--plus">
+    <div class="hill__behind" aria-hidden="true"><img class="prop far-a" src="/art/math-hound/street-lot-a.svg?v=1" alt=""><img class="prop far-b" src="/art/math-hound/street-lot-c.svg?v=1" alt=""><img class="prop tree back-a" src="/art/math-hound/tree.svg?v=1" alt=""></div>
+    <div class="land" aria-hidden="true"><div class="land__hill"></div></div>
+    <div class="hill__top">
+      <div class="over" aria-hidden="true"><div class="over__lane"></div></div>
+      <div class="plot" id="plus">
+        <img class="plot__house" src="/art/lane/house-plus.png?v=1" alt="" width="1023" height="1156" decoding="async">
+        <div class="board">
+          <h3>Plus and Minus</h3>
+          <p>Add and take away up to&nbsp;20. Ages&nbsp;5&nbsp;to&nbsp;7.</p>
+        </div>
+      </div>
+      <img class="garden" src="/art/lane/garden-plus.svg?v=1" alt="" width="240" height="76">
     </div>
-    <ul class="mh-street">
-      <li id="plus" class="house--plus mh-lot">
-        <div class="mh-house"><div class="mh-front">
-          <div class="mh-sign">
-            <h3>Plus and Minus</h3>
-            <p>Add and take away up to&nbsp;20. Ages&nbsp;5&nbsp;to&nbsp;7.</p>
-          </div>
-          <i class="mh-fact" aria-hidden="true"></i>
-        </div></div>
-      </li>
-      <li id="times" class="house--times mh-lot">
-        <div class="mh-house"><div class="mh-front">
-          <div class="mh-sign">
-            <h3>Times tables</h3>
-            <p>Learn tables 1&nbsp;to&nbsp;12. About grades 2&nbsp;to&nbsp;5.</p>
-          </div>
-          <i class="mh-fact" aria-hidden="true"></i>
-        </div></div>
-      </li>
-      <li id="division" class="house--div mh-lot">
-        <div class="mh-house"><div class="mh-front">
-          <div class="mh-sign">
-            <h3>Division</h3>
-            <p>Use times tables to divide. About grades 2&nbsp;to&nbsp;5.</p>
-          </div>
-          <i class="mh-fact" aria-hidden="true"></i>
-        </div></div>
-      </li>
-      <li id="fractions" class="house--frac mh-lot">
-        <div class="mh-house"><div class="mh-front">
-          <div class="mh-sign">
-            <h3>Fractions</h3>
-            <p>Equal parts, number lines and more. Grades&nbsp;3&nbsp;and&nbsp;4.</p>
-          </div>
-          <i class="mh-fact" aria-hidden="true"></i>
-        </div></div>
-      </li>
-    </ul>
-    <!-- The end of the street: the park gate, with the walk's words on the board that hangs from it, and Leo on his way in. -->
-    <div class="mh-park">
-      <img class="mh-leo mh-leo--park" src="/art/math-hound/leo.png?v=2" width="783" height="546" alt="">
-      <div class="mh-gate">
-        <div class="mh-gate__board">
+    <div class="turn" aria-hidden="true"><img class="turn__lane" src="/art/lane/turn-rl.svg?v=1" alt=""><img class="prop fence yard-a" src="/art/math-hound/fence.svg?v=1" alt=""><img class="prop flowers yard-b" src="/art/lane/flowers.svg?v=1" alt=""><img class="prop bush yard-c" src="/art/math-hound/bush.svg?v=1" alt=""><div class="walk"><div class="walk__turn"><div class="walk__dog"><img src="/art/lane/leo-trot.svg?v=1" alt=""></div></div></div></div>
+    <div class="run" aria-hidden="true"></div>
+  </div>
+
+  <!-- Hill 2: Times tables. -->
+  <div class="hill hill--l hill--times">
+    <div class="hill__behind" aria-hidden="true"><img class="prop far-a" src="/art/math-hound/street-lot-a.svg?v=1" alt=""><img class="prop far-b" src="/art/math-hound/street-lot-c.svg?v=1" alt=""><img class="prop tree back-a" src="/art/math-hound/tree.svg?v=1" alt=""><img class="prop tree back-b" src="/art/math-hound/tree.svg?v=1" alt=""></div>
+    <div class="land" aria-hidden="true"><div class="land__hill"></div></div>
+    <div class="hill__top">
+      <div class="over" aria-hidden="true"><div class="over__lane"></div></div>
+      <div class="plot" id="times">
+        <img class="plot__house" src="/art/lane/house-times.png?v=1" alt="" width="1020" height="1146" decoding="async">
+        <div class="board">
+          <h3>Times tables</h3>
+          <p>Learn tables 1&nbsp;to&nbsp;12. About grades 2&nbsp;to&nbsp;5.</p>
+        </div>
+      </div>
+      <img class="garden" src="/art/lane/garden-times.svg?v=1" alt="" width="240" height="166">
+    </div>
+    <div class="turn" aria-hidden="true"><img class="turn__lane" src="/art/lane/turn-lr.svg?v=1" alt=""><img class="prop lamp yard-a" src="/art/math-hound/street-lamp.svg?v=1" alt=""><img class="prop bush yard-c" src="/art/math-hound/bush.svg?v=1" alt=""><div class="walk"><div class="walk__turn"><div class="walk__dog"><img src="/art/lane/leo-trot.svg?v=1" alt=""></div></div></div></div>
+    <div class="run" aria-hidden="true"></div>
+  </div>
+
+  <!-- Hill 3: Division. -->
+  <div class="hill hill--r hill--div">
+    <div class="hill__behind" aria-hidden="true"><img class="prop far-a" src="/art/math-hound/street-lot-a.svg?v=1" alt=""><img class="prop far-b" src="/art/math-hound/street-lot-c.svg?v=1" alt=""><img class="prop tree back-b" src="/art/math-hound/tree.svg?v=1" alt=""><img class="prop bush back-c" src="/art/math-hound/bush.svg?v=1" alt=""></div>
+    <div class="land" aria-hidden="true"><div class="land__hill"></div></div>
+    <div class="hill__top">
+      <div class="over" aria-hidden="true"><div class="over__lane"></div></div>
+      <div class="plot" id="division">
+        <img class="plot__house" src="/art/lane/house-div.png?v=1" alt="" width="1023" height="1151" decoding="async">
+        <div class="board">
+          <h3>Division</h3>
+          <p>Use times tables to divide. About grades 2&nbsp;to&nbsp;5.</p>
+        </div>
+      </div>
+      <img class="garden" src="/art/lane/garden-div.svg?v=1" alt="" width="240" height="96">
+    </div>
+    <div class="turn" aria-hidden="true"><img class="turn__lane" src="/art/lane/turn-rl.svg?v=1" alt=""><img class="prop bench yard-a" src="/art/math-hound/street-bench.svg?v=1" alt=""><img class="prop flowers yard-b" src="/art/lane/flowers.svg?v=1" alt=""><div class="walk"><div class="walk__turn"><div class="walk__dog"><img src="/art/lane/leo-trot.svg?v=1" alt=""></div></div></div></div>
+    <div class="run" aria-hidden="true"></div>
+  </div>
+
+  <!-- Hill 4: Fractions. -->
+  <div class="hill hill--l hill--frac">
+    <div class="hill__behind" aria-hidden="true"><img class="prop far-a" src="/art/math-hound/street-lot-a.svg?v=1" alt=""><img class="prop far-b" src="/art/math-hound/street-lot-c.svg?v=1" alt=""><img class="prop tree back-a" src="/art/math-hound/tree.svg?v=1" alt=""><img class="prop bush back-c" src="/art/math-hound/bush.svg?v=1" alt=""></div>
+    <div class="land" aria-hidden="true"><div class="land__hill"></div></div>
+    <div class="hill__top">
+      <div class="over" aria-hidden="true"><div class="over__lane"></div></div>
+      <div class="plot" id="fractions">
+        <img class="plot__house" src="/art/lane/house-frac.png?v=1" alt="" width="924" height="1005" decoding="async">
+        <div class="board">
+          <h3>Fractions</h3>
+          <p>Equal parts, number lines and more. Grades&nbsp;3&nbsp;and&nbsp;4.</p>
+        </div>
+      </div>
+      <img class="garden" src="/art/lane/garden-frac.svg?v=1" alt="" width="240" height="114">
+    </div>
+    <div class="turn" aria-hidden="true"><img class="turn__lane" src="/art/lane/turn-lr.svg?v=1" alt=""><img class="prop flowers yard-b" src="/art/lane/flowers.svg?v=1" alt=""><div class="walk"><div class="walk__turn"><div class="walk__dog"><img src="/art/lane/leo-trot.svg?v=1" alt=""></div></div></div></div>
+    <div class="run" aria-hidden="true"><img class="pond" src="/art/lane/pond.svg?v=1" alt=""></div>
+  </div>
+
+  <!-- The last hill is the park: the walk's words by the gate, and Leo sitting under a tree. -->
+  <div class="hill hill--r hill--park">
+    <div class="hill__behind" aria-hidden="true"><img class="prop grove" src="/art/lane/grove.svg?v=1" alt=""></div>
+    <div class="land" aria-hidden="true"><div class="land__hill"></div></div>
+    <div class="hill__top">
+      <div class="over" aria-hidden="true"><div class="over__lane"></div></div>
+      <img class="gate" src="/art/lane/gate.svg?v=1" alt="">
+      <div class="plot">
+        <div class="board board--park">
           <h3>Walk with Leo</h3>
           <p>Each walk takes Leo down a new street. He grows from Puppy to Top Dog, and new places open on the way. Times tables and Division have more games too, like Secret Squares, Leo's Dash and Tug of war. In Pull together, in Plus and Minus, two children play as one team.</p>
           <p class="mh-gate__home"><a href="/">Back to Home</a></p>
         </div>
       </div>
     </div>
-  </section>
+    <div class="turn" aria-hidden="true"><img class="turn__lane" src="/art/lane/turn-rl.svg?v=1" alt=""><img class="prop tree rest-tree" src="/art/math-hound/tree.svg?v=1" alt=""><img class="prop bench rest-bench" src="/art/math-hound/street-bench.svg?v=1" alt=""><img class="rest" src="/art/lane/leo-sit.svg?v=1" alt=""><img class="prop flowers yard-b" src="/art/lane/flowers.svg?v=1" alt=""></div>
+    <div class="run" aria-hidden="true"></div>
+  </div>
+  <!-- The near edge of the park's lawn: one more round top, where the lane goes over and becomes the park's path. -->
+  <div class="hill hill--l hill--lawn" aria-hidden="true"><div class="land"><div class="land__hill"></div></div><div class="over"><div class="over__lane"></div></div></div>
+  </div>
 
-  <!-- Across the road from the houses is the park: drawn grass with a winding path, trees down
+  <!-- Over that edge is the park: drawn grass with a winding path, trees down
        the edges and along the far hedge (div.mh-lawn). Everything below stands on it, in wood and paper. -->
   <div class="mh-lawn">
   <!-- Seven clips recorded from builds 30 and 35, each with the browser's own controls, a poster, no autoplay and no script.

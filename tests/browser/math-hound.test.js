@@ -1,29 +1,26 @@
 /*
- * The Math Hound page's geometry, measured in a real page (DESIGN.md, "The Math Hound page's street").
- * tests/math-hound.test.js holds the page's structure; these hold what only a laid-out page can show:
- *   D1  no dead sky: the houses stand one, two or four to a row, never three, each filling its lot, roofs and doors level,
- *       and no band above, between or below the rows is taller than 12% of the screen;
+ * The Math Hound page's geometry, measured in a real page (DESIGN.md, "The Math Hound page's lane" and "The Math Hound page's
+ * park"). tests/math-hound.test.js and tests/lane.test.js hold the page's structure; tests/browser/lane.test.js holds what is
+ * the lane's alone. These hold what only a laid-out page can show:
  *   D3  the seven clips are a grid: two to a row on a phone and at most three screens tall, the last row centred;
- *   D4  one content column: the houses' heading, the houses, the clips and the grown-ups' note share their edges;
+ *   D4  one content column in the park: the clips and the grown-ups' note share their edges;
  *   D5  every link on the page is a 48 px target;
- *   D6  nothing moves, with or without Reduce Motion, and the page is whole: signs whole, Leo there, nothing cut;
- *   D7  at the large text sizes on a phone the signs grow, nothing is cut and no word on a sign is split in two;
+ *   D7  at the large text sizes on a phone the boards grow, nothing is cut and no word on a board is split in two;
  *   D8  the policy pills grow with Larger Text;
- *   D9  what no-break spaces hold together stays on one line, and from 1024 px the hero's three actions share one row;
- *   D10 below the street the page is drawn as a park: the clips on wooden stands with posts in the grass, the
+ *   D9  what no-break spaces hold together stays on one line, and the hero's three actions keep their order and rows;
+ *   D10 below the lane the page is drawn as a park: the clips on wooden stands with posts in the grass, the
  *       grown-ups' facts on a roofed noticeboard on posts, and no word on the grass;
  *   D11 the noticeboard's notes fill the felt: no row leaves more than one note's width of it bare, or more than 40 px of it under a note;
  *   D12 each clip's stand ends under its own caption, with no blank plank below it, and a row's feet are level;
  *   D15 Safari's engine lays the page out as Chromium does, with nothing cut;
- *   D16 in Safari 15, which has no overflow: clip, an anchor never scrolls the houses out of their section;
- *   D17 a house's slices line up: one straight outline from the roof to the ground, and no drawing cut at a joint.
- * D2, D13 and D14 were about the open houses, which the owner took out on 2026-12-21.
+ *   D16 in Safari 15, which has no overflow: clip, an anchor scrolls the page and never the lane inside itself.
+ * D1, D6 and D17 were about the row of four houses, which the lane replaced on 2026-12-21; D2, D13 and D14 were about the open
+ * houses, which the owner took out the same day.
  */
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert");
 const { chromium, webkit } = require("playwright-core");
-const { PNG } = require("playwright-core/lib/utilsBundle");
 const { ROOT, CHROMIUM, serve } = require("./helpers");
 
 /** Open the Math Hound page at a size; `still` asks for Reduce Motion, `text` sets the root font size (Larger Text). */
@@ -45,85 +42,6 @@ async function setup(t) {
   t.after(() => { browser.close(); server.close(); });
   return { browser, base: "http://127.0.0.1:" + server.address().port };
 }
-
-/** In the page: each lot's boxes in page coordinates (the house with its roof, its front wall, the sign, the fact picture). */
-const readStreet = () => {
-  const box = (el) => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top + scrollY, bottom: r.bottom + scrollY, width: r.width, height: r.height }; };
-  return {
-    vw: document.documentElement.clientWidth,
-    head: box(document.querySelector(".mh-child__head")),
-    street: box(document.querySelector(".mh-street")),
-    gate: box(document.querySelector(".mh-gate")),
-    lots: [...document.querySelectorAll(".mh-lot")].map((lot) => ({
-      id: lot.id, lot: box(lot), house: box(lot.querySelector(".mh-house")), front: box(lot.querySelector(".mh-front")),
-      sign: box(lot.querySelector(".mh-sign")), fact: box(lot.querySelector(".mh-fact")),
-    })),
-  };
-};
-
-/** The lots grouped into rows by where they start, from the top. */
-function rowsOf(lots) {
-  const rows = [];
-  for (const l of lots) {
-    const row = rows.find((r) => Math.abs(r[0].lot.top - l.lot.top) <= 1);
-    if (row) row.push(l); else rows.push([l]);
-  }
-  return rows;
-}
-
-test("D1: the houses stand one, two or four to a row, level, filling their lots, with no blank band over 12% of the screen", { timeout: 120000 }, async (t) => {
-  const { browser, base } = await setup(t);
-  const bad = [];
-  for (const [w, h, perRow] of [[390, 844, 1], [820, 1180, 2], [1024, 1366, 4], [1366, 1024, 4], [1440, 900, 4]]) {
-    const page = await open(browser, base, w, h);
-    const s = await page.evaluate(readStreet);
-    const at = `${w}x${h}: `, rows = rowsOf(s.lots);
-    if (rows.some((r) => r.length !== perRow)) bad.push(at + "the rows are " + rows.map((r) => r.length).join(" ") + ", not " + perRow + " each");
-    for (const row of rows) {
-      for (const [i, b] of row.entries()) {
-        const a = row[0];
-        // Level roofs, one pavement, and so level doors: the houses share their top and foot, and each door stands on its foot.
-        if (Math.abs(a.house.top - b.house.top) > 1 || Math.abs(a.house.bottom - b.house.bottom) > 1) bad.push(at + a.id + " and " + b.id + " are not the same height");
-        if (Math.abs(b.house.bottom - b.front.bottom) > 1) bad.push(at + b.id + "'s door is " + (b.house.bottom - b.front.bottom).toFixed(1) + " px off the ground");
-        // Close together: the gap between two houses is small next to a house.
-        const gap = i ? b.house.left - row[i - 1].house.right : 0;
-        if (gap < 0 || gap > 0.08 * a.house.width) bad.push(at + "the gap before " + b.id + " is " + gap.toFixed(0) + " px");
-      }
-    }
-    for (const l of s.lots) if (l.house.width < 0.9 * l.lot.width) bad.push(at + l.id + " is " + l.house.width.toFixed(0) + " px wide in a " + l.lot.width.toFixed(0) + " px lot");
-    // On a laptop the street uses most of the width: 80% or more of a 1440 px window.
-    if (w === 1440 && s.street.width < 0.8 * s.vw) bad.push(at + "the street is " + s.street.width.toFixed(0) + " px of " + s.vw);
-    const bands = [["above the houses", rows[0][0].house.top - s.head.bottom], ["below the houses", s.gate.top - rows.at(-1)[0].house.bottom]];
-    for (let r = 1; r < rows.length; r++) bands.push(["over row " + (r + 1), rows[r][0].house.top - rows[r - 1][0].house.bottom]);
-    for (const [name, px] of bands) if (px > 0.12 * h) bad.push(at + "the band " + name + " is " + px.toFixed(0) + " px, over 12% of " + h);
-    await page.close();
-  }
-  assert.deepStrictEqual(bad, []);
-});
-
-test("D1: at every width from 320 to 1500 px, and with Larger Text, no house is left over in a row, and every sign clears the fact under it", { timeout: 120000 }, async (t) => {
-  const { browser, base } = await setup(t);
-  const bad = [];
-  for (const [text, step] of [["100%", 1], ["150%", 10], ["200%", 10], ["312%", 10]]) {
-    const page = await open(browser, base, 320, 900, { text });
-    const seen = new Set();
-    for (let w = 320; w <= 1500; w += step) {
-      await page.setViewportSize({ width: w, height: 900 });
-      const s = await page.evaluate(readStreet);
-      const rows = rowsOf(s.lots).map((r) => r.length).join(" ");
-      seen.add(rows);
-      if (!["1 1 1 1", "2 2", "4"].includes(rows)) bad.push(`${w} px at ${text}: the rows are ${rows}`);
-      // The sign's ink foot is a 6 px shadow, so 8 px of wall leaves daylight between it and the picture.
-      for (const l of s.lots) {
-        if (l.fact.top - l.sign.bottom < 8) bad.push(`${w} px at ${text}: ${l.id}'s sign is ${(l.fact.top - l.sign.bottom).toFixed(1)} px over its fact`);
-        if (l.sign.top < l.front.top + 8) bad.push(`${w} px at ${text}: ${l.id}'s sign touches its roof`);
-      }
-    }
-    if (text === "100%") assert.deepStrictEqual([...seen], ["1 1 1 1", "2 2", "4"], "the sweep did not see all three layouts");
-    await page.close();
-  }
-  assert.deepStrictEqual(bad, []);
-});
 
 test("D3: the clips are a grid, two to a row and at most three screens tall on a phone, the last row centred on a wide screen", { timeout: 120000 }, async (t) => {
   const { browser, base } = await setup(t);
@@ -178,28 +96,17 @@ test("D3: the clips are a grid, two to a row and at most three screens tall on a
   }
 });
 
-test("D4: the houses' heading, the houses, the clips and the grown-ups' note share one column and one left edge", { timeout: 120000 }, async (t) => {
+test("D4: the clips and the grown-ups' note share one column and one left edge", { timeout: 120000 }, async (t) => {
   const { browser, base } = await setup(t);
   const bad = [];
   for (const [w, h] of [[320, 568], [390, 844], [820, 1180], [1024, 1366], [1366, 1024], [1440, 900]]) {
     const page = await open(browser, base, w, h);
     const e = await page.evaluate(() => {
-      const edge = (sel) => { const r = document.querySelector(sel).getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right)]; };
-      return {
-        boxes: { head: edge(".mh-child__head"), street: edge(".mh-street"), clips: edge(".mh-clips"), grown: edge(".mh-grown"), hero: edge(".mh-hero__body") },
-        // Where each section's heading starts: one edge for the words too.
-        words: { hero: edge("#mh-title")[0], child: edge("#child-title")[0], clips: edge("#play-title")[0], grown: edge("#grown-title")[0] },
-      };
+      const edge = (sel) => { const r = document.querySelector(sel).getBoundingClientRect(); return [r.left, r.right]; };
+      return { clips: edge(".mh-clips"), grown: edge(".mh-grown"), words: [edge("#play-title")[0], edge("#grown-title")[0]] };
     });
-    const boxes = Object.entries(e.boxes), words = Object.entries(e.words);
-    // The street alone may be wider than the column (the lots use a laptop's width), centred
-    // on it and never narrower; everything else shares the column's two edges.
-    const [hl, hr] = boxes[0][1];
-    for (const [name, [l, r]] of boxes) {
-      if (name === "street") { if (l > hl + 1 || r < hr - 1 || Math.abs((l + r) - (hl + hr)) > 2) bad.push(`${w}: the street spans ${l} to ${r}, the column ${hl} to ${hr}`); continue; }
-      if (Math.abs(l - hl) > 1 || Math.abs(r - hr) > 1) bad.push(`${w}: ${name} spans ${l} to ${r}, the heading ${boxes[0][1]}`);
-    }
-    for (const [name, l] of words) if (Math.abs(l - words[0][1]) > 3) bad.push(`${w}: the ${name} heading starts at ${l}, the hero's at ${words[0][1]}`);
+    if (Math.abs(e.clips[0] - e.grown[0]) > 1 || Math.abs(e.clips[1] - e.grown[1]) > 1) bad.push(`${w}: the clips span ${e.clips}, the noticeboard ${e.grown}`);
+    if (Math.abs(e.words[0] - e.words[1]) > 3) bad.push(`${w}: the headings start at ${e.words}`);
     await page.close();
   }
   assert.deepStrictEqual(bad, []);
@@ -224,7 +131,7 @@ test("D5: every link on the page is a 48 px target at 320, 390, 820 and 1440 px"
   assert.deepStrictEqual(bad, []);
 });
 
-/** In the page: what is cut. Text boxes wider than their column, signs that spill off their walls, sideways scroll. */
+/** In the page: what is cut. Text boxes wider than their column, words that spill off their board, sideways scroll. */
 const readCuts = () => {
   const out = [];
   const root = document.documentElement;
@@ -232,24 +139,24 @@ const readCuts = () => {
   for (const el of document.querySelectorAll(".mh h1, .mh h2, .mh h3, .mh p, .mh a, .mh figcaption, .mh li, .foot a, .top a")) {
     const r = el.getBoundingClientRect();
     if (r.width && (r.left < -0.5 || r.right > root.clientWidth + 0.5)) out.push("past the screen's edge: " + el.textContent.trim().slice(0, 30));
-    // A block of words wider than its own box is cut or spills (the lots are left out: their ground strips are wide).
+    // A block of words wider than its own box is cut or spills (other boxes are left out: a drawn ground may be wide).
     if (/^(H\d|P|FIGCAPTION)$/.test(el.tagName) && el.scrollWidth > el.clientWidth + 1) out.push("wider than its box: " + el.textContent.trim().slice(0, 30));
   }
-  for (const lot of document.querySelectorAll(".mh-lot")) {
-    const front = lot.querySelector(".mh-front").getBoundingClientRect(), el = lot.querySelector(".mh-sign"), sign = el.getBoundingClientRect();
-    if (sign.top < front.top || sign.bottom > front.bottom || sign.left < front.left || sign.right > front.right) out.push(lot.id + "'s sign leaves its wall");
-    for (const words of el.children) {
+  // A board's words stay on it.
+  for (const board of document.querySelectorAll(".board, .post")) {
+    const b = board.getBoundingClientRect();
+    for (const words of board.children) {
       const r = words.getBoundingClientRect();
-      if (r.top < sign.top || r.bottom > sign.bottom || r.left < sign.left || r.right > sign.right) out.push(lot.id + "'s words leave their sign");
+      if (r.top < b.top || r.bottom > b.bottom || r.left < b.left || r.right > b.right) out.push("off its board: " + words.textContent.trim().slice(0, 30));
     }
   }
   return out;
 };
 
-/** In the page: the words of the signs and the gate's board that are broken inside themselves (more than one line box). */
+/** In the page: the words of the lane's boards that are broken inside themselves (more than one line box). */
 const readSplits = () => {
   const out = [];
-  for (const board of document.querySelectorAll(".mh-sign, .mh-gate__board")) {
+  for (const board of document.querySelectorAll(".board, .post")) {
     const walker = document.createTreeWalker(board, NodeFilter.SHOW_TEXT);
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
       // \S leaves out the no-break space, so a held phrase ("Ages 5 to 7.") is several words here; D9 holds the phrases.
@@ -263,38 +170,10 @@ const readSplits = () => {
   return out;
 };
 
-test("D6: nothing on the page moves, with or without Reduce Motion, and it is whole: Leo in the hero and at the park, nothing cut", { timeout: 120000 }, async (t) => {
+test("D7: at 200% and 312% text on a phone the boards grow, nothing is cut, and no word on a board is split in two", { timeout: 120000 }, async (t) => {
   const { browser, base } = await setup(t);
   const bad = [];
-  for (const [w, h] of [[390, 844], [1024, 1366], [1440, 900]]) for (const still of [true, false]) {
-    const page = await open(browser, base, w, h, { still });
-    const at = `${w}${still ? " with Reduce Motion" : ""}: `;
-    // Read at the top, with the houses in view and at the foot, so a scroll-driven animation would be caught.
-    for (const y of [0, 0.3, 1]) {
-      const moving = await page.evaluate((f) => { scrollTo(0, f * document.documentElement.scrollHeight); return document.getAnimations().length; }, y);
-      if (moving) bad.push(at + moving + " animations run");
-    }
-    const m = await page.evaluate(() => {
-      scrollTo(0, 0);
-      const layers = [];
-      for (const el of document.querySelectorAll(".mh, .mh *")) for (const pseudo of [null, "::before", "::after"]) {
-        const c = getComputedStyle(el, pseudo);
-        if (c.animationName !== "none" || c.willChange !== "auto" || c.transformStyle !== "flat" || c.perspective !== "none" || c.transform.startsWith("matrix3d")) layers.push(el.className + (pseudo || ""));
-      }
-      return { layers, leos: [...document.querySelectorAll("img.mh-leo")].map((i) => { const r = i.getBoundingClientRect(); return i.complete && i.naturalWidth > 0 && r.width > 100 && r.left >= 0 && r.right <= document.documentElement.clientWidth; }) };
-    });
-    if (m.layers.length) bad.push(at + "animated, 3D or a kept layer: " + m.layers.join(", "));
-    if (m.leos.length !== 2 || m.leos.includes(false)) bad.push(at + `Leo is missing or cut (${m.leos})`);
-    for (const c of await page.evaluate(readCuts)) bad.push(at + c);
-    await page.close();
-  }
-  assert.deepStrictEqual(bad, []);
-});
-
-test("D7: at 200% and 312% text on a phone the signs grow, nothing is cut, and no word on a sign or the gate's board is split in two", { timeout: 120000 }, async (t) => {
-  const { browser, base } = await setup(t);
-  const bad = [];
-  const signs = () => [...document.querySelectorAll(".mh-sign")].map((el) => ({ id: el.closest("li").id, height: el.getBoundingClientRect().height, name: parseFloat(getComputedStyle(el.querySelector("h3")).fontSize), line: parseFloat(getComputedStyle(el.querySelector("p")).fontSize) }));
+  const signs = () => [...document.querySelectorAll(".plot[id] .board")].map((el) => ({ id: el.closest(".plot").id, height: el.getBoundingClientRect().height, name: parseFloat(getComputedStyle(el.querySelector("h3")).fontSize), line: parseFloat(getComputedStyle(el.querySelector("p")).fontSize) }));
   for (const [w, h] of [[390, 844], [320, 568]]) {
     const usual = await open(browser, base, w, h);
     const before = await usual.evaluate(signs);
@@ -305,7 +184,7 @@ test("D7: at 200% and 312% text on a phone the signs grow, nothing is cut, and n
       for (const c of await page.evaluate(readCuts)) bad.push(at + c);
       for (const word of await page.evaluate(readSplits)) bad.push(at + `"${word}" is split across lines`);
       for (const [i, s] of (await page.evaluate(signs)).entries()) {
-        if (s.height < 1.5 * before[i].height) bad.push(at + `${s.id}'s sign grew only from ${before[i].height.toFixed(0)} to ${s.height.toFixed(0)} px`);
+        if (s.height < 1.5 * before[i].height) bad.push(at + `${s.id}'s board grew only from ${before[i].height.toFixed(0)} to ${s.height.toFixed(0)} px`);
         // Its line reaches 200 percent on a 390 px phone.
         if (w === 390 && s.line < 2 * before[i].line - 0.5) bad.push(at + `${s.id}'s line is ${s.line} px, under 200% of ${before[i].line}`);
         if (s.name < s.line) bad.push(at + `${s.id}'s name is smaller than its line`);
@@ -341,7 +220,7 @@ test("D8: with Larger Text the policy pills grow to 200% or more on a 390 px pho
   }
 });
 
-test("D9: what no-break spaces hold together stays on one line at every size, and from 1024 px the hero's three actions share one row", { timeout: 120000 }, async (t) => {
+test("D9: what no-break spaces hold together stays on one line at every size, and the hero's yellow action stands over the badge and the free look, which share a row", { timeout: 120000 }, async (t) => {
   const { browser, base } = await setup(t);
   const bad = [];
   let page;
@@ -350,7 +229,7 @@ test("D9: what no-break spaces hold together stays on one line at every size, an
     // Each run of characters joined by no-break spaces, up to the next plain space, and the number of lines it is on.
     const held = await page.evaluate(() => {
       const out = [];
-      for (const p of document.querySelectorAll(".mh-sign p")) for (const m of p.firstChild.data.matchAll(/[^ \n]*\u00a0[^ \n]*/g)) {
+      for (const p of document.querySelectorAll(".plot[id] .board p")) for (const m of p.firstChild.data.matchAll(/[^ \n]*\u00a0[^ \n]*/g)) {
         const range = document.createRange();
         range.setStart(p.firstChild, m.index); range.setEnd(p.firstChild, m.index + m[0].length);
         out.push({ text: m[0].replace(/\u00a0/g, " "), lines: new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size, size: parseFloat(getComputedStyle(p).fontSize) });
@@ -365,17 +244,18 @@ test("D9: what no-break spaces hold together stays on one line at every size, an
     await page.close();
   }
   assert.deepStrictEqual(bad, []);
-  // The hero: the yellow action, the store badge and the free look on one row, in that order, none wrapped under.
-  for (const [w, h] of [[1024, 1366], [1024, 768], [1366, 1024], [1440, 900]]) {
+  // The hero: the yellow action on a row of its own, then the store badge and the free look side by side, all inside the first screen.
+  for (const [w, h] of [[375, 667], [390, 844], [820, 1180], [1024, 768], [1440, 900]]) {
     page = await open(browser, base, w, h);
-    const row = await page.evaluate(() => [".mh-hero .play", ".mh-hero .badge", ".mh-hero .hero2__try"].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { left: r.left, right: r.right, mid: (r.top + r.bottom) / 2 }; }));
-    assert.ok(Math.abs(row[1].mid - row[0].mid) < 6 && Math.abs(row[2].mid - row[0].mid) < 6, `at ${w} the hero's actions are on more than one row (${row.map((r) => Math.round(r.mid)).join(", ")})`);
-    assert.ok(row[0].right <= row[1].left && row[1].right <= row[2].left, `at ${w} the hero's actions overlap or are out of order`);
+    const [play, badge, look] = await page.evaluate(() => [".mh-hero .play", ".mh-hero .badge", ".mh-hero .hero2__try"].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, mid: (r.top + r.bottom) / 2 }; }));
+    assert.ok(play.bottom <= badge.top && play.bottom <= look.top, `at ${w} the yellow action shares a row`);
+    assert.ok(Math.abs(badge.mid - look.mid) < 6 && badge.right <= look.left, `at ${w} the badge and the free look are not side by side`);
+    assert.ok(Math.max(badge.bottom, look.bottom) <= h, `at ${w} the actions are under the first screen`);
     await page.close();
   }
 });
 
-test("D10: below the street the page is drawn: clips on wooden stands with posts in the grass, the facts on a noticeboard on posts, no word on the grass", { timeout: 120000 }, async (t) => {
+test("D10: below the lane the page is drawn: clips on wooden stands with posts in the grass, the facts on a noticeboard on posts, no word on the grass", { timeout: 120000 }, async (t) => {
   const { browser, base } = await setup(t);
   const bad = [];
   for (const [w, h, text] of [[320, 568], [390, 844], [820, 1180], [1024, 1366], [1366, 1024], [1440, 900], [390, 844, "312%"]]) {
@@ -395,7 +275,7 @@ test("D10: below the street the page is drawn: clips on wooden stands with posts
       return {
         tokens, sw: document.documentElement.scrollWidth, vw: document.documentElement.clientWidth,
         lawn: { image: cs(lawn).backgroundImage, color: cs(lawn).backgroundColor, box: box(lawn) },
-        park: box(document.querySelector(".mh-park")), foot: box(document.querySelector(".foot")),
+        lane: box(document.querySelector(".lane")), foot: box(document.querySelector(".foot")),
         sign: { color: cs(sign).backgroundColor, posts: parseFloat(cs(sign, "::after").height) },
         stands: [...document.querySelectorAll(".mh-clips .clips > li")].map((li) => {
           const fig = li.querySelector(".clip");
@@ -407,10 +287,10 @@ test("D10: below the street the page is drawn: clips on wooden stands with posts
       };
     });
     if (m.sw > m.vw) bad.push(`${at}: the page scrolls sideways`);
-    // The lawn: the park drawings on grass, from the road's verge to the footer's hedge with nothing between.
+    // The lawn: the park drawings on grass, from the lane's last hill to the footer's hedge with nothing between.
     for (const art of ["park-grass", "park-path", "park-far"]) if (!m.lawn.image.includes(art + ".svg")) bad.push(`${at}: the lawn has no ${art}`);
     if (m.lawn.color !== m.tokens.grass) bad.push(`${at}: the lawn's ground is ${m.lawn.color}`);
-    if (Math.abs(m.lawn.box.top - m.park.bottom) > 1 || Math.abs(m.lawn.box.bottom - m.foot.top) > 1) bad.push(`${at}: the lawn does not run from the road to the footer`);
+    if (Math.abs(m.lawn.box.top - m.lane.bottom) > 1 || Math.abs(m.lawn.box.bottom - m.foot.top) > 1) bad.push(`${at}: the lawn does not run from the lane to the footer`);
     if (m.lawn.box.left > 0 || m.lawn.box.right < m.vw) bad.push(`${at}: the lawn is not the screen's width`);
     // The title plank and the stands.
     if (m.sign.color !== m.tokens.plank || !(m.sign.posts >= 16)) bad.push(`${at}: the clips' title is not a plank on posts`);
@@ -544,30 +424,25 @@ test("D15: in WebKit, Safari's engine, the page lays out as in Chromium: the sam
     for (const engine of [browser, safari]) {
       const page = await open(engine, base, w, h, text ? { text } : {});
       await page.evaluate(() => document.fonts.ready);
-      seen.push({ s: await page.evaluate(readStreet), cuts: await page.evaluate(readCuts), height: await page.evaluate(() => document.documentElement.scrollHeight) });
+      seen.push({ s: await page.evaluate(() => [...document.querySelectorAll(".plot__house")].map((i) => { const r = i.getBoundingClientRect(); return [r.width, r.height]; })), cuts: await page.evaluate(readCuts), height: await page.evaluate(() => document.documentElement.scrollHeight) });
       await page.close();
     }
     const [a, b] = seen;
     for (const c of b.cuts) bad.push(at + c);
     // Within 2 percent: the engines round line heights a little differently, and a line may break elsewhere at 312%.
-    const rows = seen.map(({ s }) => rowsOf(s.lots).map((r) => r.length).join(" "));
-    if (rows[0] !== rows[1]) bad.push(at + `the rows are ${rows[1]} in WebKit and ${rows[0]} in Chromium`);
     if (Math.abs(a.height - b.height) > (text ? 0.05 : 0.02) * a.height) bad.push(at + `the page is ${b.height} px tall in WebKit and ${a.height} in Chromium`);
-    for (const [i, l] of b.s.lots.entries()) {
-      if (Math.abs(l.house.width - a.s.lots[i].house.width) > 1) bad.push(at + l.id + " is another width in WebKit");
-      if (l.fact.top - l.sign.bottom < 8) bad.push(at + l.id + "'s sign runs into its fact in WebKit");
-    }
+    for (const [i, [bw, bh]] of b.s.entries()) if (Math.abs(bw - a.s[i][0]) > 1 || Math.abs(bh - a.s[i][1]) > 1) bad.push(at + "house " + (i + 1) + " is another size in WebKit");
   }
   assert.deepStrictEqual(bad, []);
 });
 
-test("D16: where overflow: clip is unknown (Safari 15), a house's anchor scrolls the page and never the section, so no house is lost", { timeout: 240000 }, async (t) => {
+test("D16: where overflow: clip is unknown (Safari 15), a house's anchor scrolls the page and never the lane inside itself, so no house is lost", { timeout: 240000 }, async (t) => {
   // Safari 15 falls back to overflow: hidden, a box an anchor can still scroll and a hand cannot scroll back. No build of
   // it is at hand, so the stylesheet is served without the clip, to both engines.
   const { browser, base } = await setup(t);
   const safari = await webkit.launch();
   t.after(() => safari.close());
-  const old = read15(require("node:fs").readFileSync(require("node:path").join(ROOT, "math-hound.css"), "utf8"));
+  const old = read15(require("node:fs").readFileSync(require("node:path").join(ROOT, "lane.css"), "utf8"));
   const bad = [];
   for (const [name, engine] of [["Chromium", browser], ["WebKit", safari]]) {
     for (const [w, h] of [[320, 568], [390, 844], [820, 1180], [1440, 900]]) {
@@ -576,7 +451,7 @@ test("D16: where overflow: clip is unknown (Safari 15), a house's anchor scrolls
       await Promise.all(["plus", "times", "division", "fractions"].map(async (id) => {
         const page = await engine.newPage({ viewport: { width: w, height: h }, reducedMotion: "reduce" });
         await page.route(/\.mp4(\?|$)/, (route) => route.abort());
-        await page.route(/\/math-hound\.css/, (route) => route.fulfill({ contentType: "text/css", body: old }));
+        await page.route(/\/lane\.css/, (route) => route.fulfill({ contentType: "text/css", body: old }));
         await page.goto(base + "/math-hound/#" + id, { waitUntil: "load" });
         // On a busy machine the jump can come late: wait for the house to be near the top and the page still. If it never gets
         // there, the checks below say where it is.
@@ -586,13 +461,13 @@ test("D16: where overflow: clip is unknown (Safari 15), a house's anchor scrolls
           return same && Math.abs(top) <= 60;
         }, id, { timeout: 15000, polling: 200 }).catch(() => {});
         const m = await page.evaluate((house) => {
-          const c = document.querySelector(".mh-child");
+          const c = document.querySelector(".lane");
           return { overflow: getComputedStyle(c).overflowY, inner: c.scrollTop, spare: c.scrollHeight - c.clientHeight, top: document.getElementById(house).getBoundingClientRect().top };
         }, id);
         const at = `${name}, ${w} px, #${id}: `;
-        if (m.overflow !== "hidden") bad.push(at + "the section is " + m.overflow + ", so this is not Safari 15's case");
-        if (m.inner !== 0) bad.push(at + "the section scrolled inside itself by " + m.inner + " px");
-        if (m.spare > 1) bad.push(at + "the section has " + m.spare + " px to scroll out of sight");
+        if (m.overflow !== "hidden") bad.push(at + "the lane is " + m.overflow + ", so this is not Safari 15's case");
+        if (m.inner !== 0) bad.push(at + "the lane scrolled inside itself by " + m.inner + " px");
+        if (m.spare > 1) bad.push(at + "the lane has " + m.spare + " px to scroll out of sight");
         // It lands 16 px down (scroll-margin-top). On a first visit the web fonts can arrive after the jump and move the line
         // breaks above it by a line or two, so up to 60 px either way is the same landing; a lost house is hundreds off.
         if (Math.abs(m.top) > 60) bad.push(at + "the house is " + m.top.toFixed(0) + " px from the screen's top");
@@ -606,41 +481,6 @@ test("D16: where overflow: clip is unknown (Safari 15), a house's anchor scrolls
 /** The page's stylesheet as Safari 15 reads it: no overflow: clip. Throws if the line it takes out is not found. */
 function read15(css) {
   const out = css.replace("overflow: hidden; overflow: clip;", "overflow: hidden;");
-  assert.ok(out !== css && !/overflow: clip;/.test(out), "math-hound.css no longer has the line this test replaces");
+  assert.ok(out !== css && !/overflow: clip;/.test(out), "lane.css no longer has the line this test replaces");
   return out;
 }
-
-test("D17: a house's slices line up: one straight outline from the roof to the ground, and plain wall at every joint", { timeout: 120000 }, async (t) => {
-  const { browser, base } = await setup(t);
-  const bad = [];
-  for (const [w, h, text] of [[320, 568], [390, 844], [820, 1180], [1024, 1366], [1440, 900], [390, 844, "312%"]]) {
-    const page = await open(browser, base, w, h, text ? { text } : {});
-    // The house alone: the trees, the garden and the sign are taken away, and a color no house has stands behind it.
-    await page.addStyleTag({ content: ".mh-child { background: #f0f !important; } .mh-lot::before, .mh-lot::after, .mh-house::after { display: none !important; } .mh-sign { visibility: hidden; }" });
-    for (const l of (await page.evaluate(readStreet)).lots) {
-      const at = `${w} px${text ? " at " + text : ""}, ${l.id}: `;
-      const x0 = Math.floor(l.house.left), y0 = Math.floor(l.house.top);
-      const png = PNG.sync.read(await page.screenshot({ fullPage: true, clip: { x: x0, y: y0, width: Math.ceil(l.house.width) + 1, height: Math.ceil(l.house.height) } }));
-      const px = (x, y) => { const i = (y * png.width + x) * 4; return [png.data[i], png.data[i + 1], png.data[i + 2]]; };
-      const dark = (x, y) => Math.max(...px(x, y)) < 110;
-      // The outline's outer edge on each side, row by row, from under the eaves to just over the ground line.
-      const edge = (y, from, step) => { for (let k = 0; k < png.width * 0.2; k++) if (dark(from + k * step, y)) return from + k * step; return -1; };
-      const lefts = [], rights = [];
-      for (let y = Math.ceil(l.front.top - y0) + 5; y < png.height - 10; y++) { lefts.push(edge(y, 0, 1)); rights.push(edge(y, png.width - 1, -1)); }
-      for (const [side, xs] of [["left", lefts], ["right", rights]]) {
-        if (xs.includes(-1)) bad.push(at + "the " + side + " outline has a gap");
-        else if (Math.max(...xs) - Math.min(...xs) > 1) bad.push(at + "the " + side + " outline steps from " + Math.min(...xs) + " to " + Math.max(...xs));
-      }
-      // At each joint (over the sign's place, the fact's top and its foot) the wall between the outlines is one plain color.
-      const wall = px(Math.round(png.width / 2), Math.round(l.sign.top + l.sign.height / 2 - y0));
-      for (const [joint, y] of [["the sign", l.sign.top], ["the fact's top", l.fact.top], ["the fact's foot", l.fact.bottom]]) for (const dy of [-2, 0, 2]) {
-        const row = Math.round(y - y0) + dy;
-        for (let x = Math.max(...lefts) + 6; x < Math.min(...rights) - 6; x++) {
-          if (px(x, row).some((v, i) => Math.abs(v - wall[i]) > 12)) { bad.push(at + "a drawing is cut at " + joint + " (x " + x + ", y " + row + ")"); break; }
-        }
-      }
-    }
-    await page.close();
-  }
-  assert.deepStrictEqual(bad, []);
-});

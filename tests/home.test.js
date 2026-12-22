@@ -270,7 +270,7 @@ test("no page or stylesheet sets an inline style, and nothing loads from another
       assert.doesNotMatch(ref, /^(?:https?:)?\/\//, name + " loads " + ref + " from another host");
     }
   }
-  for (const f of ["tokens.css", "components.css", "style.css", "home.css", "math-hound.css"]) {
+  for (const f of ["tokens.css", "components.css", "style.css", "home.css", "lane.css", "math-hound.css"]) {
     for (const m of read(f).matchAll(/url\(["']?([^)"']+)/g)) assert.doesNotMatch(m[1], /^(?:https?:)?\/\//, f + " loads " + m[1]);
   }
 });
@@ -426,7 +426,7 @@ test("Home links the web app only for its privacy and accessibility pages (Step 
 
 test("the Math Hound page does not say Leo walks in Fractions (claims.md)", () => {
   // Walks are a Plus and Minus, Times tables and Division feature. Fractions has a street picture and a ball, no walk.
-  assert.doesNotMatch(text(MH.match(/<li id="fractions"[\s\S]*?<\/li>/)[0]), /walk/i, "the Math Hound Fractions entry talks of a walk");
+  assert.doesNotMatch(text(MH.match(/<div class="plot" id="fractions">[\s\S]*?<\/p>/)[0]), /walk/i, "the Math Hound Fractions entry talks of a walk");
 });
 
 // ---------- Launch plan, Step 6: the Math Hound page ----------
@@ -437,10 +437,10 @@ test("the Math Hound page has no web-play link and links the web app only for pr
 });
 
 test("the four houses each keep their anchor, Fractions names its grades, and clickers are absent (Step 6)", () => {
-  for (const id of ["plus", "times", "division", "fractions"]) assert.match(MH, new RegExp(`<li id="${id}" class="house--`), id);
+  for (const id of ["plus", "times", "division", "fractions"]) assert.match(MH, new RegExp(`<div class="plot" id="${id}">`), id);
   assert.doesNotMatch(MH.replace(/<!--[\s\S]*?-->/g, ""), /clicker/i);
   // The Fractions sign says what the claims table backs: equal parts, number lines, and grades 3 and 4.
-  const frac = MH.match(/<li id="fractions"[\s\S]*?<\/li>/)[0].replace(/&nbsp;/g, " ");
+  const frac = MH.match(/<div class="plot" id="fractions">[\s\S]*?<\/p>/)[0].replace(/&nbsp;/g, " ");
   for (const w of ["Equal parts, number lines", "Grades 3 and 4"]) assert.ok(frac.includes(w), "the Fractions sign lacks: " + w);
 });
 

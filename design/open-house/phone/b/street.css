@@ -1,0 +1,310 @@
+/*
+ * Side street (prototype b): the street as the app draws it, seen from the side.
+ *
+ * Two pages in one file. The first half is the still page: the first screen, four houses, the park. It is what a reader
+ * with Reduce Motion, forced colors, or a browser without scroll-driven animation gets, and it is complete on its own.
+ * The second half, inside the media and supports rules at the foot, turns the same markup into the walk:
+ *
+ *   .walk   the tall track. Its first row is the first screen's words, its second (.run) is the length of the walk.
+ *   .stage  one sticky picture, one small screen tall, behind both rows.
+ *   .far    hills and trees, slow.      One wide layer, moved by transform.
+ *   .strip  houses, their boards, the gate. One moving parent; each lot is a piece of its own.
+ *   .leo    stays put on the road while eight drawn frames of his trot step past a window.
+ *   .leo-in takes his place when the street stops at the gate: seen from behind, he walks up the path into the park.
+ *   .near   the hedge and flowers at the front, faster than the houses.
+ *
+ * Nothing that moves sideways ever has to line up with something that scrolls: the words leave upward over plain sky,
+ * and everything standing on the street moves with the strip. A house and its board are in one lot, so they cannot part.
+ */
+
+.side {
+  --ink-line: 2.5px solid var(--ink);
+  --wide-pad: max(var(--space-4), calc((100vw - var(--page-max)) / 2 + var(--space-4)));   /* the header's own margin */
+  overflow: clip;
+  background: var(--grass);
+}
+.side i { display: block; }
+.side .press { box-sizing: border-box; min-height: 52px; text-align: center; }
+
+/* ---------- The header, this page only: on a phone the four links share one line, so Leo fits on the first screen.
+ * Big text still wraps them. ---------- */
+.top:has(+ .side) { row-gap: 0; padding-block: var(--space-1); }
+.top:has(+ .side) nav { justify-content: space-between; flex-grow: 0; gap: 0; flex-basis: min(100%, 27rem); }
+.top:has(+ .side) nav a { min-width: 0; min-height: var(--target-min); padding-inline: clamp(4px, 1.5vw, 12px); border-radius: var(--radius-md); font-size: clamp(0.875rem, 4vw, 1.0625rem); }
+
+/* ---------- The first screen's words: ink on plain sky ---------- */
+.first { background: linear-gradient(var(--sky-top), var(--sky-low)); }
+.first__words { padding: var(--space-4) var(--wide-pad) 0; }
+.first h1 { max-width: 38rem; text-wrap: balance; margin-bottom: var(--space-2); font-size: clamp(1.4375rem, 0.5rem + 5.6vw, 3.25rem); }
+.first p { max-width: 34rem; text-wrap: balance; margin-bottom: var(--space-3); font-size: clamp(var(--step-0), 0.9rem + 0.5vw, var(--step-1)); line-height: 1.45; }
+.first__acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) clamp(8px, 3.5vw, 16px); max-width: 38rem; }
+.first .press--mh { border: var(--lead-edge); font-weight: 700; }
+.first .badge img { width: clamp(126px, 37vw, 144px); height: auto; }
+.first .hero2__try { color: var(--ink); font-size: clamp(0.9375rem, 4.1vw, 1.0625rem); }
+.first__road {
+  height: 236px;   /* taller than the hills, or their tops are cut flat */ margin-top: var(--space-4); position: relative;
+  background:
+    repeating-linear-gradient(90deg, var(--road-line) 0 34px, transparent 34px 82px) 0 calc(100% - 34px) / 100% 4px no-repeat,
+    linear-gradient(var(--ink) 0 2px, var(--kerb) 2px 10px, var(--ink) 10px 12px, var(--road) 12px) 0 100% / 100% 84px no-repeat,
+    url("far.svg") 30% 100% / 448px 210px repeat-x;
+}
+.first__leo { position: absolute; left: 50%; bottom: 14px; width: 150px; aspect-ratio: 783 / 560; margin-left: -75px; background: url("leo-stand.svg") 0 0 / 100% 100% no-repeat; }
+
+/* ---------- A lot: the house, and its board on two posts in the garden in front ---------- */
+.lot { --roof: var(--roof-plus); position: relative; box-sizing: border-box; }
+.lot--times { --roof: var(--roof-times); }
+.lot--div { --roof: var(--roof-div); }
+.lot--frac { --roof: var(--roof-frac); }
+.lot__house { display: block; width: 100%; height: auto; }
+.board {
+  box-sizing: border-box; position: relative; display: flex; flex-direction: column; justify-content: center;
+  padding: var(--space-2) var(--space-4);
+  color: var(--ink); text-decoration: none; background: var(--card);
+  border: var(--ink-line); border-radius: 18px; box-shadow: 0 4px 0 var(--ink);
+}
+.board h2 { position: relative; margin: 0; padding-right: var(--space-5); font: 700 min(1.3125rem, 7vw)/1.2 var(--mh-font-head); letter-spacing: 0; }
+/* Each sentence keeps to its own line where it fits. The vw caps only bite at big text sizes, so a board
+   always fits between the road and the hedge. */
+.board p span { display: inline-block; text-wrap: balance; }
+.board p { margin: 0; font: 400 min(1rem, 6.4vw)/1.35 var(--mh-font-body); }
+/* A chevron in the roof's color, so the board reads as something to press. */
+.board h2::after {
+  content: ""; position: absolute; right: 0; top: 0.4em; width: 10px; height: 10px;
+  border: solid var(--roof); border-width: 4px 4px 0 0; transform: rotate(45deg);
+}
+.board:hover h2 { text-decoration: underline; text-underline-offset: 0.16em; }
+.board:focus-visible { box-shadow: var(--focus-ring); }
+/* Its posts, behind it and down into the ground. */
+.board::before {
+  content: ""; position: absolute; z-index: -1; left: 16%; right: 16%; top: 100%; height: 34px;
+  box-sizing: border-box; border: solid var(--ink); border-width: 0 2px;
+  background: linear-gradient(90deg, var(--wood) 9px, var(--ink) 9px 11px, transparent 11px calc(100% - 11px), var(--ink) calc(100% - 11px) calc(100% - 9px), var(--wood) calc(100% - 9px));
+}
+.lot { isolation: isolate; }
+
+/* The still street: houses on the lawn, as many to a row as fit. */
+.strip { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: var(--space-7) var(--space-5); padding: var(--space-6) var(--space-4) 0; }
+.lot { width: min(100%, 19rem); padding-bottom: 34px; }
+.lot .board { margin: -4px -4px 0; min-height: 6.25rem; }
+.far, .dashes, .start, .leo, .leo-in, .near { display: none; }
+/* The park gate stands on the far kerb and faces the street, with its path going in under the sign. */
+.gate { --gate-w: min(20rem, 80vw); --lawn: calc(var(--gate-w) * 0.235); flex: 1 0 100%; position: relative; height: 350px; }
+.gate__trees { position: absolute; inset: auto calc(-1 * var(--space-4)) 60px; height: calc(var(--lawn) + 210px); background: url("woods.svg") calc(50% + 290px) 0 / auto 210px repeat-x; }   /* moved so the path runs in between two trunks */
+.gate__path { position: absolute; inset: auto calc(-1 * var(--space-4)) 0; height: 62px; background: var(--kerb); border-block: 2px solid var(--ink); }
+.gate__arch { position: absolute; left: 50%; bottom: 58px; width: var(--gate-w); aspect-ratio: 400 / 302; translate: -50% 0; background: url("gate.svg") 0 0 / 100% 100% no-repeat; }
+
+/* ---------- The park ---------- */
+.park {
+  /* As many columns as fit: one on a phone; on a wide screen the tall worksheet stand takes the second column and
+     Leo sits in the space under the first stand. */
+  position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: start; justify-items: center;
+  gap: var(--space-8) var(--space-5); padding: var(--space-6) var(--wide-pad) 0;
+  /* The trees stand outside the columns. Below 88rem there is no room for a whole one, so they step out of the window. */
+  --out: calc(39.5rem + max(0px, (88rem - 100vw) * 9));
+  background:
+    url("/art/math-hound/tree.svg?v=1") calc(50% - var(--out)) 88% / 130px auto no-repeat,
+    url("/art/math-hound/tree.svg?v=1") calc(50% + var(--out)) 30% / 130px auto no-repeat,
+    url("grass.svg") 50% 0 / 360px auto, var(--grass);
+}
+.stand {
+  position: relative; box-sizing: border-box; width: min(100%, 34rem); padding: min(var(--space-5), 6vw);
+  background: var(--card); border: var(--ink-line); border-radius: 18px; box-shadow: 0 4px 0 var(--ink);
+}
+.stand p { font: 400 var(--step-0)/1.5 var(--mh-font-body); }
+.stand h2 { font: 700 min(var(--step-2), 12.5vw)/1.2 var(--mh-font-head); letter-spacing: 0; margin-bottom: var(--space-2); }
+.stand .press { border: var(--lead-edge); }
+.stand::after {
+  content: ""; position: absolute; left: 14%; right: 14%; top: calc(100% + 6px); height: 36px;
+  box-sizing: border-box; border: solid var(--ink); border-width: 0 2px;
+  background: linear-gradient(90deg, var(--wood) 12px, var(--ink) 12px 14px, transparent 14px calc(100% - 14px), var(--ink) calc(100% - 14px) calc(100% - 12px), var(--wood) calc(100% - 12px));
+}
+.stand--sheets { grid-row: span 2; margin-bottom: var(--space-7); }   /* the margin holds its posts */
+.stand__sheets { height: 150px; margin-bottom: var(--space-4); background: url("sheets.svg") 50% 0 / auto 100% no-repeat; }
+.park__leo { width: min(20rem, 88%); aspect-ratio: 320 / 210; align-self: end; margin-top: calc(-1 * var(--space-7)); background: url("../art/walk-leo-sit.svg") 50% 100% / contain no-repeat; }
+.side + .foot { border-top: 0; padding-top: 52px;
+  background: url("near.svg") 50% 0 / 390px 52px repeat-x, linear-gradient(var(--grass) 34px, var(--hedge) 34px 52px, var(--band) 52px); }
+.side + .foot::before { content: none; }
+/* 48 px targets on this page. The email's extra height is padding on inline text, so no line moves. */
+.side + .foot .foot__links a { min-height: var(--target-min); }
+.side + .foot p a { padding-block: 14px; }
+.top:has(+ .side) .brand { min-height: var(--target-min); }
+
+/* ==================== The walk ==================== */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+@supports (animation-timeline: view()) and (animation-range: exit-crossing 0% exit-crossing calc(100% - 100svh)) {
+  .walk {
+    /* The ground, measured up from the foot of the stage. rem where words set the size, so big text gets its room. */
+    --hedge: clamp(38px, 7svh, 60px);
+    --board: min(6.5rem, 46vw);
+    --verge: calc(var(--hedge) + var(--board) + clamp(20px, 4.4svh, 44px));
+    --road-h: clamp(62px, 10.5svh, 104px);
+    --kerb-h: 12px;
+    --base: calc(var(--verge) + var(--road-h) + var(--kerb-h));      /* where every house stands */
+    /* A house is as big as the screen allows: 80% of a phone's width, or what the height leaves. */
+    --house: max(120px, min(80vw, 26rem, calc((100svh - var(--base) - clamp(10px, 3svh, 40px)) * 0.715)));
+    --pitch: max(calc(var(--house) + clamp(14px, 4.5vw, 44px)), min(80vw, 20rem));   /* one lot to the next: small enough that a neighbour peeks, wide enough for its board */
+    --leo: clamp(118px, 36vw, 172px);
+    --leo-x: 46vw;                                                    /* his middle */
+    /* Where things stand along the strip, and how far it travels: --ease-in while the words leave, then the rest. */
+    --ease-in: 11rem;
+    --x0: min(calc(100vw + 7.5rem), calc(var(--wide-pad) + 38rem + var(--ease-in)));
+    --gate-w: min(82vw, 25rem);
+    --gate-x: calc(var(--x0) + 4 * var(--pitch) + min(56vw, 26rem));  /* the gate's middle */
+    --stop: calc(var(--gate-x) - var(--leo-x));                       /* the strip's whole travel: it ends with him at the gate */
+    --rest: calc(var(--stop) - var(--ease-in));
+    --finale: 22rem;                                                  /* scrolled while he walks in */
+    --walked: calc(100% - 100svh - var(--finale));                    /* where on a timeline the street stops */
+    --pace: 1.7;                                                      /* pixels scrolled for each pixel walked */
+    /* The hills: low on a short screen, so their ridge stays under the first words. */
+    --far-h: clamp(60px, 78svh - 374px, 300px);
+    /* How tall the first words are, a little over: they set the size in rem, and on a narrow screen big text wraps more.
+       Where words, hills and ground together outgrow the screen (big text, or a very short phone), the street starts lower. */
+    --words-h: calc(17.2rem + max(0px, (13.4rem - 100vw) * 2.1));
+    --more-sky: max(0px, calc(var(--words-h) + var(--far-h) * 0.88 + var(--base) - 100svh));
+    background: var(--sky-top);
+    display: grid; grid-template: auto auto / minmax(0, 1fr);
+    timeline-scope: --words, --run;
+    view-timeline: --walk block;
+  }
+  .first { grid-area: 1 / 1; z-index: 2; background: none; padding-bottom: 0; pointer-events: none; view-timeline: --words block; }
+  .first__words { pointer-events: auto; max-width: 38rem; padding-right: var(--space-4); }
+  .first__road { display: none; }
+  .run { grid-area: 2 / 1; position: relative; height: calc(var(--rest) * var(--pace) + var(--finale) + 100svh); view-timeline: --run block; }
+  .run__plus { position: absolute; scroll-margin: 0; top: calc((var(--x0) + var(--pitch) / 2 - 50vw - var(--ease-in)) * var(--pace)); }
+
+  .stage {
+    grid-area: 1 / 1 / 3 / 2; align-self: start; margin-top: var(--more-sky); position: sticky; top: 0; height: 100svh; overflow: clip;
+    background:
+      linear-gradient(var(--ink) 0 2px, var(--kerb) 2px calc(100% - 2px), var(--ink) calc(100% - 2px)) 0 calc(100% - var(--verge) - var(--road-h)) / 100% var(--kerb-h) no-repeat,
+      linear-gradient(var(--road) 0 calc(100% - 2px), var(--ink) calc(100% - 2px)) 0 calc(100% - var(--verge)) / 100% var(--road-h) no-repeat,
+      linear-gradient(var(--grass), var(--grass)) 0 100% / 100% var(--verge) no-repeat,
+      url("cloud.svg") calc(100% + 24px - max(0px, 12vw - 60px)) 0 / clamp(60px, 8vw, 104px) auto no-repeat,
+      url("cloud.svg") calc(50% + 20vw) max(36svh, 18.75rem) / 76px auto no-repeat,
+      linear-gradient(var(--sky-top), var(--sky-low) 70%);
+  }
+
+  /* Far: hills and trees at a fifth of the pace. */
+  .far {
+    display: block; position: absolute; left: 0; bottom: calc(var(--base) - 1px); height: var(--far-h);
+    width: calc(100vw + var(--stop) * 0.2);
+    /* The tile's width is rounded so its height is a whole number too: a part pixel leaves a hairline between tiles. */
+    background: url("far.svg") 0 0 / round(var(--far-h) * 2.6, 32px) auto repeat-x;
+    will-change: transform; animation: far linear both; animation-timeline: --walk;
+    animation-range: exit-crossing 0% exit-crossing var(--walked);
+  }
+
+  /* The street itself. */
+  .strip {
+    display: block; position: absolute; inset: 0 auto 0 0; padding: 0; width: calc(var(--gate-x) + 100vw);
+    will-change: transform;
+    animation: set-off linear both, stroll linear both;
+    animation-timeline: --words, --run;
+    animation-range: exit-crossing 0% exit-crossing 100%, exit-crossing 0% exit-crossing var(--walked);
+  }
+  .dashes {
+    display: block; position: absolute; left: 0; width: calc(var(--gate-x) - var(--gate-w) * 0.36); height: 4px;
+    bottom: calc(var(--verge) + var(--road-h) * 0.46);
+    background: linear-gradient(90deg, var(--road-line) 42%, transparent 42%) 0 0 / calc(var(--pitch) / 4) 100%;
+  }
+  /* The first stretch, before the houses with names: two quiet neighbours and a lamp, low enough to sit under the words. */
+  .start {
+    display: block; position: absolute; left: 0; bottom: var(--base); width: calc(var(--x0) - 10px); height: clamp(62px, 24svh - 72px, 150px);
+    background:
+      url("/art/math-hound/street-lamp.svg?v=1") calc(100% - 34px) 100% / auto 100% no-repeat,
+      url("/art/math-hound/street-lot-a.svg?v=1") 6px 100% / auto 92% no-repeat,
+      url("/art/math-hound/tree.svg?v=1") min(62%, 330px) 100% / auto 84% no-repeat,
+      url("/art/math-hound/bush.svg?v=1") min(52%, 270px) 100% / auto 26% no-repeat,
+      url("/art/math-hound/street-lot-c.svg?v=1") calc(100% - 84px) 100% / auto 92% no-repeat;
+  }
+
+  .lot {
+    position: absolute; top: 0; bottom: 0; width: var(--pitch); padding: 0; will-change: transform;
+    left: calc(var(--x0) + var(--n) * var(--pitch));
+  }
+  .lot--plus { --n: 0; } .lot--times { --n: 1; } .lot--div { --n: 2; } .lot--frac { --n: 3; }
+  .lot__house { position: absolute; bottom: calc(var(--base) - 1px); left: calc((var(--pitch) - var(--house)) / 2); width: var(--house); }
+  /* The crossing from the front door to the board. */
+  .lot::before {
+    content: ""; position: absolute; left: 50%; width: 64px; margin-left: -32px; bottom: calc(var(--verge) + 2px); height: calc(var(--road-h) - 2px);
+    background: repeating-linear-gradient(var(--road) 0 9%, var(--road-line) 9% 20%);
+  }
+  .lot .board { position: absolute; left: 8px; right: 8px; margin: 0; bottom: calc(var(--hedge) + 10px); min-height: var(--board); }
+
+  /* Flowers on the near side of the road, where there is no board: before the first house and at the gate. */
+  .start::before, .gate::before { content: ""; position: absolute; height: 110px; background: url("verge.svg") 0 0 / 520px 110px space no-repeat; }
+  .start::before { left: 0; right: 0; top: calc(100% + var(--road-h) + var(--kerb-h) + 10px); }
+  .gate::before { left: 12%; right: 0; bottom: calc(var(--verge) - 120px); }
+
+  /* The end of the street: the road becomes the park's path under the gate. */
+  .gate { position: absolute; left: calc(var(--gate-x) - var(--gate-w) / 2); top: 0; bottom: 0; width: calc(var(--gate-w) / 2 + 100vw); height: auto; --gate-w: inherit; will-change: transform; }
+  /* The woods, and the lawn under them, which starts in a rounded rise so it has no cut edge. */
+  .gate__trees {
+    --trees: clamp(130px, 32svh, 290px); --rise: 54px;
+    inset: auto 0 calc(var(--base) - 0.5px) calc(var(--rise) * -1); height: calc(var(--lawn) + var(--trees));
+    background:
+      url("woods.svg") calc(var(--rise) + var(--gate-w) / 2 - var(--trees) * 0.742) 0 / auto var(--trees) no-repeat,
+      url("woods.svg") calc(var(--rise) + var(--gate-w) / 2 + var(--trees) * 3.5) 0 / auto var(--trees) no-repeat,
+      radial-gradient(farthest-side at 100% 100%, #9fd196 calc(100% - 2px), transparent) 0 100% / var(--rise) calc(var(--lawn) + 6px) no-repeat,
+      linear-gradient(#9fd196, #9fd196) calc(var(--rise) - 1px) 100% / 100% calc(var(--lawn) + 6px) no-repeat;
+  }
+  .gate__path { left: calc(var(--gate-w) * 0.1); right: 0; bottom: var(--verge); height: calc(var(--road-h) + var(--kerb-h)); box-sizing: border-box; border-left: 2px solid var(--ink); }
+  .gate__arch { left: 0; bottom: calc(var(--base) - 4px); translate: none; }
+
+  /* Leo: a window as wide as he is, and his eight frames stepping past it. */
+  .leo {
+    display: block; position: absolute; left: calc(var(--leo-x) - var(--leo) / 2); width: var(--leo); aspect-ratio: 783 / 560; overflow: clip;
+    bottom: calc(var(--verge) + var(--road-h) * 0.12);
+  }
+  .leo__legs {
+    width: 800%; height: 100%; background: url("leo-trot.svg") 0 0 / 100% 100% no-repeat; will-change: transform;
+    /* The count stops just short of a whole turn, or the last frame would be the empty one after his eighth.
+       One turn is two strides of ground (about a third of his length), so his planted feet move with the road. */
+    animation: trot steps(8) 43.9 both; animation-timeline: --walk; animation-range: exit-crossing 0% exit-crossing var(--walked);
+  }
+
+  /* At the gate he turns and walks in. The swap from side to back is one hard cut, like any two drawn frames: a fade
+     would show two dogs. He is laid out at full size and only ever scaled down. */
+  .leo { animation: turned linear both; animation-timeline: --run; animation-range: exit-crossing var(--walked) exit-crossing calc(100% - 100svh); }
+  .leo-in {
+    --w: calc(var(--leo) * 0.88);
+    display: block; position: absolute; left: calc(var(--leo-x) - var(--w) / 2); width: var(--w); aspect-ratio: 160 / 150; overflow: clip;
+    bottom: calc(var(--verge) + var(--road-h) * 0.12 - var(--leo) * 0.045); transform-origin: 50% 90.7%;   /* his feet */
+    will-change: transform; animation: go-in linear both; animation-timeline: --run; animation-range: exit-crossing var(--walked) exit-crossing calc(100% - 100svh);
+  }
+  .leo-in__legs {
+    width: 1200%; height: 100%; background: url("leo-in.svg") 0 0 / 100% 100% no-repeat;
+    animation: trot steps(12) 0.999 both; animation-timeline: --run; animation-range: exit-crossing var(--walked) exit-crossing calc(100% - 100svh);
+  }
+
+  /* Near: the hedge, a third faster than the houses. */
+  .near {
+    display: block; position: absolute; left: 0; bottom: 0; height: calc(var(--hedge) + 8px); width: calc(100vw + var(--stop) * 1.3);
+    /* The green under the tiles hides the hairline a browser may leave between two of them. */
+    background: url("near.svg") 0 100% / round((var(--hedge) + 8px) * 7.5, 60px) auto repeat-x, linear-gradient(#5fa657, #5fa657) 0 100% / 100% 40% no-repeat;
+    will-change: transform; animation: near linear both; animation-timeline: --walk;
+    animation-range: exit-crossing 0% exit-crossing var(--walked); pointer-events: none;
+  }
+
+  /* A keyboard reader who tabs to a board off to the side is shown that house: the street goes to it while it has focus. */
+  .strip:has(.board:focus-visible) { animation: none; transform: translateX(calc(50vw - var(--x0) - (var(--at, 0) + 0.5) * var(--pitch))); }
+  /* Near the top of the page that would bring houses under the first screen's words, so the words step aside. */
+  .walk:has(.board:focus-visible) .first { opacity: 0; }
+  .strip:has(.lot--times .board:focus-visible) { --at: 1; }
+  .strip:has(.lot--div .board:focus-visible) { --at: 2; }
+  .strip:has(.lot--frac .board:focus-visible) { --at: 3; }
+
+  @keyframes far { to { transform: translateX(calc(var(--stop) * -0.2)); } }
+  @keyframes near { to { transform: translateX(calc(var(--stop) * -1.3)); } }
+  @keyframes set-off { to { translate: calc(var(--ease-in) * -1) 0; } }
+  @keyframes stroll { to { transform: translateX(calc(var(--rest) * -1)); } }
+  @keyframes turned { 0% { opacity: 1; } 2%, 100% { opacity: 0; } }
+  /* Up from the road, over the kerb, along the path to where the trees begin. */
+  @keyframes go-in {
+    0% { opacity: 0; transform: none; }
+    2% { opacity: 1; }
+    10% { transform: none; }
+    100% { opacity: 1; transform: translateY(calc(var(--road-h) * -0.88 - var(--kerb-h) - var(--gate-w) * 0.2)) scale(0.54); }
+  }
+  @keyframes trot { to { transform: translateX(-100%); } }
+}
+}

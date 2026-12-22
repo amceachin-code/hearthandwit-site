@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 130" preserveAspectRatio="none">
+  <!-- The porch an open game house stands on where the screen is taller than wide (walk.css, .stop__house::after): a plank
+       deck's front edge, a skirt of upright boards on a stone footing, four stone steps down to the garden path in the
+       middle, and a potted plant and a low bush at each side of the steps. Drawn only; it holds no words. -->
+  <g stroke="#17202b" stroke-linejoin="round">
+    <rect x="14" y="14" width="632" height="116" fill="#a9784f" stroke-width="3"/>
+    <path d="M58 16V118M102 16V118M146 16V118M190 16V118M470 16V118M514 16V118M558 16V118M602 16V118" stroke="#8b5e3c" stroke-width="3" fill="none"/>
+    <rect x="14" y="116" width="632" height="14" fill="#c9c4b8" stroke-width="3"/>
+    <path d="M0 22h660" stroke="#8b5e3c" stroke-width="6" fill="none"/>
+    <rect x="2" y="2" width="656" height="17" rx="4" fill="#e3b47c" stroke-width="3"/>
+    <path d="M112 4V17M222 4V17M438 4V17M548 4V17" stroke-width="2" fill="none"/>
+    <g fill="#f4efe4" stroke-width="3">
+      <rect x="240" y="19" width="180" height="28"/><rect x="228" y="47" width="204" height="28"/><rect x="216" y="75" width="228" height="28"/><rect x="204" y="103" width="252" height="27"/>
+    </g>
+    <path d="M240 40h180M228 68h204M216 96h228M204 123h252" stroke="#c9c4b8" stroke-width="4" fill="none"/>
+    <g stroke-width="3">
+      <circle cx="150" cy="66" r="24" fill="#2f8f4e"/><circle cx="128" cy="80" r="17" fill="#5fa657"/><circle cx="172" cy="82" r="16" fill="#5fa657"/>
+      <path d="M124 92h52l-7 36h-38z" fill="#b8613f"/><path d="M120 90h60v9h-60z" fill="#cf7650"/>
+      <circle cx="510" cy="66" r="24" fill="#2f8f4e"/><circle cx="488" cy="82" r="16" fill="#5fa657"/><circle cx="532" cy="80" r="17" fill="#5fa657"/>
+      <path d="M484 92h52l-7 36h-38z" fill="#b8613f"/><path d="M480 90h60v9h-60z" fill="#cf7650"/>
+      <path d="M22 130a34 30 0 0 1 68 0z" fill="#5fa657"/><path d="M570 130a34 30 0 0 1 68 0z" fill="#5fa657"/>
+    </g>
+    <g stroke-width="2">
+      <circle cx="140" cy="58" r="5" fill="#f5c13e"/><circle cx="162" cy="70" r="5" fill="#f08fa9"/><circle cx="500" cy="70" r="5" fill="#f08fa9"/><circle cx="522" cy="58" r="5" fill="#f5c13e"/>
+      <circle cx="44" cy="116" r="4" fill="#fff"/><circle cx="66" cy="112" r="4" fill="#f5c13e"/><circle cx="594" cy="112" r="4" fill="#f5c13e"/><circle cx="616" cy="116" r="4" fill="#fff"/>
+    </g>
+  </g>
+</svg>

@@ -1,12 +1,11 @@
 /*
- * The Math Hound page's street (math-hound.css; DESIGN.md, "The Math Hound page's street"). The page stands across the road
- * from the app's street: the name and Leo on the road, the app's four houses with their doors shut and their words on one sign
- * each, the park gate, and the park's lawn with the clips as outdoor screens and a noticeboard for the grown-ups.
+ * The Math Hound page's park and page rules (math-hound.css; DESIGN.md, "The Math Hound page's park"): what stands on the lawn
+ * after the lane, which are the clips as outdoor screens and a noticeboard for the grown-ups. The lane above it is held by
+ * tests/lane.test.js.
  *
- * These checks hold what the design promises and the shared tests do not already cover: only this page loads the stylesheet;
- * it keeps the site's rules (token colors, no outside or missing files, no layout query); nothing moves; each house has its
- * name and one line, as real text; its picture is cut where it was measured; and the text grounds (the planks under the
- * clips' words, the sky under the houses' heading, the signs) meet 7 to 1.
+ * These checks hold what the design promises and the shared tests do not already cover: only this page loads its stylesheets;
+ * the park keeps the site's rules (token colors, no outside or missing files, no layout query) and nothing in it moves; and
+ * the text grounds (the planks under the clips' words, the paper notes) meet 7 to 1.
  */
 "use strict";
 const test = require("node:test");
@@ -47,11 +46,11 @@ function contrast(a, b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-test("only the Math Hound page loads math-hound.css, after style.css", () => {
+test("only the Math Hound page loads lane.css and math-hound.css, after style.css", () => {
   for (const name of PAGES) {
     const html = read(name);
-    if (name === "math-hound/index.html") assert.match(html, /href="\/style\.css\?v=\d+">\n<link rel="stylesheet" href="\/math-hound\.css\?v=\d+">/, "the Math Hound page does not load math-hound.css after style.css");
-    else assert.doesNotMatch(html, /math-hound\.css/, name + " loads math-hound.css");
+    if (name === "math-hound/index.html") assert.match(html, /href="\/style\.css\?v=\d+">\n<link rel="stylesheet" href="\/lane\.css\?v=\d+">\n<link rel="stylesheet" href="\/math-hound\.css\?v=\d+">/, "the Math Hound page does not load lane.css and math-hound.css after style.css");
+    else assert.doesNotMatch(html, /math-hound\.css|lane\.css/, name + " loads this page's stylesheet");
   }
 });
 
@@ -63,7 +62,7 @@ test("math-hound.css takes every color from tokens.css and has no comment inside
 
 test("every picture math-hound.css draws is on this site and exists", () => {
   const urls = [...BARE.matchAll(/url\(["']?([^)"']+)/g)].map((m) => m[1]);
-  assert.ok(urls.length >= 10, "found only " + urls.length + " url()s; the pattern may have stopped matching");
+  assert.ok(urls.length >= 5, "found only " + urls.length + " url()s; the pattern may have stopped matching");
   for (const u of urls) {
     assert.doesNotMatch(u, /^(?:https?:)?\/\//, "loads " + u + " from another host");
     assert.ok(fs.existsSync(path.join(ROOT, u.replace(/[?#].*$/, "").replace(/^\//, ""))), u + " does not exist");
@@ -76,41 +75,17 @@ test("no layout query: no width @media, no @container, and no bare minmax(<n>rem
   assert.doesNotMatch(BARE, /minmax\(\s*\d/);
 });
 
-test("nothing on the page moves: no animation, no transition, no 3D and no kept layer", () => {
+test("nothing in the park moves: no animation, no transition, no 3D and no kept layer", () => {
   assert.doesNotMatch(BARE, /@keyframes|animation|transition|view-timeline|scroll-timeline/);
   assert.doesNotMatch(BARE, /perspective|preserve-3d|backface-visibility|rotate[XY3]|will-change/);
-});
-
-test("the four houses keep their anchors, and each holds one sign with its name and one line, and no link", () => {
-  assert.equal((MH.match(/class="mh-sign"/g) || []).length, 4);
-  for (const [id, cls, name] of [["plus", "plus", "Plus and Minus"], ["times", "times", "Times tables"], ["division", "div", "Division"], ["fractions", "frac", "Fractions"]]) {
-    const li = (MH.match(new RegExp(`<li id="${id}" class="house--${cls} mh-lot">[\\s\\S]*?<\\/li>`)) || [""])[0];
-    assert.ok(li, id + " is not a lot on the street");
-    // The whole sign: a heading, one paragraph, nothing else. The fact under it is drawn, and hidden from readers.
-    assert.match(li, new RegExp(`<div class="mh-front">\\s*<div class="mh-sign">\\s*<h3>${name}</h3>\\s*<p>[^<]+</p>\\s*</div>\\s*<i class="mh-fact" aria-hidden="true"></i>\\s*</div>`), id + "'s front is not one sign over the fact");
-    // Those are the only words a house has (owner, 2026-12-21: one set of words, not one outside and one inside).
-    assert.equal((li.match(/<(?:h\d|p)\b/g) || []).length, 2, id + " has words beside its sign's name and line");
-    // The free preview, the store badge and the yellow action are the hero's.
-    assert.doesNotMatch(li, /<a\b|<button\b|<li\b[\s\S]*<li\b/, id + " holds a link, a button or a nested item");
-  }
-  assert.equal((MH.match(/href="https:\/\/try\.hearthandwit\.com\/"/g) || []).length, 1, "the free preview is not linked once, in the hero");
-  // 2.2 is in the App Store (2026-12-20), so the page no longer calls anything new.
-  assert.doesNotMatch(MH, /New in version/);
-});
-
-test("Leo and the street are drawings: decorative, never words", () => {
-  for (const img of MH.match(/<img class="mh-leo[^>]*>/g) || []) assert.match(img, /alt=""/, img);
-  assert.equal((MH.match(/<img class="mh-leo/g) || []).length, 2, "Leo stands on the road in the hero and at the park gate");
-  // The page's own pictures carry no text: the street's drawings are backgrounds and pseudo-elements, with content "".
-  for (const m of BARE.matchAll(/content:\s*("[^"]*")/g)) assert.equal(m[1], '""', "a drawing holds text: " + m[1]);
 });
 
 test("the new text grounds meet 7 to 1", () => {
   const rows = [
     ["--ink", "--plank"],                                      // the clips' heading, lead and captions, lettered on wood
-    ["--ink", "--sky-low"], ["--ink", "--sky-mid"],            // the houses' heading and lead on the sky
+    ["--ink", "--sky-low"], ["--ink", "--sky-mid"],            // the hero's words, lower in the sky
     ["--ink", "--sky-top"],                                    // the hero's name and lead
-    ["--ink", "--card"],                                       // every house's sign, and the walk's board at the park gate
+    ["--ink", "--card"],                                       // every house's board, and the walk's board in the park
     ["--ink-soft", "--paper"],                                 // the grown-ups' lines on their paper notes
   ];
   for (const [fg, bg] of rows) {
@@ -123,45 +98,20 @@ test("every drawing math-hound.css loads carries a ?v= tag, so a changed drawing
   for (const [, u] of BARE.matchAll(/url\(["']?([^)"']+)/g)) assert.match(u, /\?v=\d+$/, u + " has no ?v= tag");
 });
 
-test("the page has one street: a road at the top (the hero) and at the end (the park), front gardens under the houses", () => {
-  const rulesWithRoad = [...BARE.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => /var\(--road\)/.test(m[2])).map((m) => m[1].trim());
-  assert.deepStrictEqual(rulesWithRoad, [".mh-hero::after, .mh-park::after"], "a road is drawn under " + rulesWithRoad.join(" | "));
-  assert.match(BARE, /\.mh-lot::after \{[^}]*var\(--grass\)/, "the houses' lots have no lawn");
-});
-
-test("no dead sky: lots go one, two or four to a row by basis and stretch, each house fills its lot, and the first lawn runs down the hill", () => {
-  // Two to a row from two 14.5rem lots and four from a 60rem street, never three (tests/browser/math-hound.test.js sweeps it).
-  assert.match(BARE, /\.mh-lot \{[^}]*flex: 1 1 max\(14\.5rem, 22%, min\(40%, \(60rem - 100%\) \* 999\)\);/);
-  assert.doesNotMatch((BARE.match(/\.mh-street \{([^}]*)\}/) || [])[1], /align-items/);
-  // The house takes the lot's width and height, and the front wall the height the roof leaves.
-  assert.match(BARE, /\.mh-house \{[^}]*width: 100%; max-width: 36rem;[^}]*flex: 1 0 auto;/);
-  assert.match(BARE, /\.mh-front \{[^}]*flex: 1 0 auto;/);
-  // One green from the first pavement down: only the first lot's strip casts the hillside, and only it has the far hills.
-  // The hillside is a shadow, which adds nothing to scroll to; a strip that reached down as a box let an anchor scroll
-  // the houses out of the section in Safari 15 (D16 in tests/browser/math-hound.test.js measures it).
-  assert.match(BARE, /\.mh-lot \{[^}]*--far: none;/);
-  assert.match(BARE, /\.mh-lot:first-child \{ --far: var\(--hills\); \}/);
-  assert.match(BARE, /\.mh-lot::after \{[^}]*bottom: 0; height: var\(--strip\);[^}]*linear-gradient\(var\(--grass\), var\(--grass\)\) 0 100% \/ 100% var\(--lawn\)/);
-  assert.match(BARE, /\.mh-lot:first-child::after \{ box-shadow: 0 calc\(4500px \+ var\(--strip\)\) 0 4500px var\(--grass\); forced-color-adjust: none; \}/);
-  // The section clips the hillside, and the park below has no sky of its own to paint over it.
-  assert.match(BARE, /\.mh-child \{[^}]*overflow: hidden; overflow: clip;/);
-  assert.doesNotMatch((BARE.match(/\.mh-park \{([^}]*)\}/) || [])[1], /background/);
-});
-
-test("words stand on the sky, and below the street is the park: clips on wooden stands, a noticeboard for the grown-ups", () => {
+test("words stand on the sky, and after the lane is the park: clips on wooden stands, a noticeboard for the grown-ups", () => {
   // The free look on the sky is ink, which holds 7 to 1 on every sky color, with a selector strong enough to win.
-  assert.match(BARE, /\.mh-hero \.hero2__actions a\.hero2__try \{ color: var\(--ink\); \}/);
+  assert.match(read("lane.css"), /\.first \.hero2__actions a\.hero2__try \{ color: var\(--ink\); \}/);
   for (const sky of ["--sky-top", "--sky-mid", "--sky-low"]) assert.ok(contrast(hex("--ink"), hex(sky)) >= 7, "ink on " + sky);
-  // Below the street the page is the park: drawn grass, the path, trees at the edges and along the far hedge, and no
+  // After the lane the page is the park: drawn grass, the path, trees at the edges and along the far hedge, and no
   // plain card on plain paper.
   assert.match(MH, /<div class="mh-lawn">\s*(?:<!--[\s\S]*?-->\s*)*<section class="mh-clips"[\s\S]*<section class="mh-grown"[\s\S]*?<\/section>\s*<\/div>\s*<\/main>/, "the clips and the grown-ups' board are not on the lawn");
   const lawn = (BARE.match(/\.mh-lawn \{([^}]*)\}/) || [])[1] || "";
   for (const art of ["park-far", "park-edge", "park-path", "park-grass"]) assert.match(lawn, new RegExp(`url\\("/art/math-hound/${art}\\.svg\\?v=\\d+"\\)`), "the lawn has no " + art);
   assert.match(lawn, /var\(--grass\);/);
   assert.doesNotMatch(lawn, /position:/, "a positioned lawn is a graphics layer half the page tall");
-  // The path starts at the kerb: the foot of the lawn's own tile, at the same size, over the verge above it.
-  assert.match(lawn, /park-path\.svg\?v=\d+"\) 50% 0 \/ 520px 1100px repeat-y/);
-  assert.match(BARE, /\.mh-lawn::before \{[^}]*--h: calc\(var\(--verge\) - 1px\);[^}]*height: var\(--h\); margin-top: calc\(-1 \* \(var\(--space-6\) \+ var\(--h\)\)\);[^}]*park-path\.svg\?v=\d+"\) 50% 100% \/ 520px 1100px no-repeat;/);
+  // The path is the lane going on: drawn in the lane's own unit, so the two are one width and meet at every size
+  // (tests/browser/lane.test.js looks at the joint).
+  assert.match(lawn, /park-path\.svg\?v=\d+"\) calc\(50% - 33 \* var\(--u\)\) calc\(-632 \* var\(--u\)\) \/ calc\(398\.4 \* var\(--u\)\) calc\(842\.7 \* var\(--u\)\) repeat-y/);
   assert.match(BARE, /\.mh \{[^}]*background: var\(--grass\);/);
   assert.doesNotMatch(BARE, /\.mh-(?:clips|grown) \{[^}]*background: var\(--(?:card|paper)\)/, "a lower section is a plain card again");
   // The clips' title is a plank, and each clip a wooden stand with the ink edge and lip, on two posts, its screen in
@@ -208,7 +158,7 @@ test("every text link on this page reaches the site's 48 px floor: header, hero,
 
 test("the hero's one yellow action goes to the houses, and each screen keeps one yellow .play", () => {
   // The yellow button sits in the hero, with the store badge and the free preview, and it lands on the houses' heading.
-  const hero = MH.match(/<section class="scene mh-hero"[\s\S]*?<\/section>/)[0];
+  const hero = MH.match(/<div class="first__words mh-hero">[\s\S]*?\n      <\/div>/)[0];
   assert.match(hero, /<a class="play" href="#child-title">See the four houses<\/a>/);
   assert.equal((MH.match(/class="play"/g) || []).length, 1, "more than one yellow .play on the page");
   assert.match(MH, /<h2 id="child-title">What a child does<\/h2>/, "the houses' heading moved; the hero's button points at it");
@@ -228,17 +178,13 @@ test("the seven clips are a grid on every screen: no touch-only strip, two to a 
   assert.match(BARE, /flex: 1 1 var\(--b\); min-width: 0;\s*max-width: max\(var\(--b\), min\(100%, calc\(\(7rem - 50% \+ var\(--g\) \* 0\.5\) \* 999\)\)\);/);
 });
 
-test("one content column: the hero, the houses' heading, the houses, the clips and the grown-ups' note all take --col, and their words --col-pad", () => {
+test("one content column in the park: the clips and the grown-ups' note take --col, and their words --col-pad", () => {
   assert.match(BARE, /--col: min\(100% - 32px, var\(--page-max\)\);/);
-  // The street alone is wider (76rem), so the row of houses uses most of a laptop's width; it is still centred.
-  assert.match(BARE, /\.mh-street \{[^}]*margin: 0 auto;[^}]*width: min\(100% - 32px, max\(var\(--page-max\), 76rem\)\);/);
-  for (const sel of [".mh-hero__body", ".mh-child__head", ".mh-clips", ".mh-grown"]) {
+  for (const sel of [".mh-clips", ".mh-grown"]) {
     const rule = (BARE.match(new RegExp(sel.replace(/\./g, "\\.") + " \\{([^}]*)\\}")) || [])[1] || "";
     assert.match(rule, /width: var\(--col\);/, sel + " is not the page's column");
     assert.match(rule, /margin(?:-inline)?: [^;]*auto/, sel + " is not centred");
   }
-  assert.match(BARE, /\.mh-hero__body \{[^}]*padding: [^;]* var\(--col-pad\) /);
-  assert.match(BARE, /\.mh-child__head \{[^}]*padding-inline: var\(--col-pad\);/);
   assert.match(BARE, /\.mh-clips \{\s*--pad: var\(--col-pad\);/);
   // The two lower headings are lettered on planks whose edge is the column's: their words start --col-pad in, less the ink edge.
   assert.match(BARE, /\.mh-clips__sign \{[^}]*padding: [^;]* calc\(var\(--pad\) - 2\.5px\);/);
@@ -249,22 +195,6 @@ test("one content column: the hero, the houses' heading, the houses, the clips a
   // The two long notes are drawn last by order alone (the markup keeps its reading order), so a row's notes are of like height.
   assert.match(BARE, /\.mh-facts li:nth-child\(5\) \{ order: 1; \}\s*\.mh-facts li:nth-child\(3\) \{ order: 2; \}/);
   assert.match(BARE, /\.mh-facts li \{ flex: 1 1 min\(100%, max\(18rem, 30%\)\); box-sizing: border-box; min-width: 0;/);
-});
-
-test("at the largest text sizes a sign's words are held to a share of the window, so no word is split", () => {
-  assert.match(BARE, /\.mh-sign h3 \{[^}]*font-size: min\(var\(--step-1\), 11vw\);/);
-  // The line may be held lower than 10vw, never so low that a 390 px phone gets less than 200 percent of the 17 px body.
-  const cap = Number((BARE.match(/\.mh-sign p \{[^}]*font-size: min\(var\(--step-0\), ([\d.]+)vw\);/) || [])[1]);
-  assert.ok(cap <= 10 && 390 * cap / 100 >= 2 * 17, "a sign's line is held to " + cap + "vw");
-  assert.match(BARE, /\.mh-gate__board p \{[^}]*font-size: min\(var\(--step-0\), 10vw\);/);
-  // Words break only when one is wider than its sign, never anywhere in a word that fits.
-  assert.match(BARE, /\.mh-sign \{[^}]*overflow-wrap: break-word;/);
-  assert.doesNotMatch(BARE, /overflow-wrap: anywhere|word-break|hyphens/);
-});
-
-test("the end of the street has a way back to Home, and its link keeps the 48 px floor", () => {
-  assert.match(MH, /<p class="mh-gate__home"><a href="\/">Back to Home<\/a><\/p>/);
-  assert.match(BARE, /\.mh-gate__home a \{[^}]*min-height: var\(--target-min\)/);
 });
 
 /* An age, grade or table range reads as one thing, so it must not break across lines ("ages 5" / "to 7", once). No-break
@@ -285,28 +215,10 @@ test("each clip's stand ends under its caption, on long posts", () => {
   assert.match(BARE, /--posts:[^;]*var\(--legs\);/, "the feet and the long posts are not one drawing");
 });
 
-test("the houses are the page's own pictures, at the size its slices were measured from", () => {
-  // The roof and the front's slices are percentages read off these pictures, so one of another size or crop (such
-  // as house-*.png, the same houses at 723 px) would open a seam. A PNG's width and height are at bytes 16 and 20.
-  const sizes = { plus: [1023, 1431], times: [1020, 1431], div: [1023, 1431], frac: [924, 1260] };
-  for (const [k, size] of Object.entries(sizes)) {
-    assert.match(BARE, new RegExp(`\\.house--${k} \\{ --png: url\\("/art/math-hound/street-house-${k}\\.png\\?v=\\d+"\\)`));
-    const png = fs.readFileSync(path.join(ROOT, `art/math-hound/street-house-${k}.png`));
-    assert.deepStrictEqual([png.readUInt32BE(16), png.readUInt32BE(20)], size, k);
-  }
-});
-
-test("a front's stretched band and its two slices are cut at the same width and offset, so its outline is one straight line", () => {
-  // Fractions' picture is not centered on its wall (--fpx 52%), and a band at a plain 50% stepped its outline sideways.
-  assert.match(BARE, /\.mh-front \{[^}]*background: var\(--png\) var\(--fpx\) var\(--mid-y\) \/ var\(--fx\) var\(--mid-h\) no-repeat;/);
-  assert.match(BARE, /\.mh-fact \{[^}]*aspect-ratio: var\(--fact-ar\); background-size: var\(--fx\) var\(--fact-h\); background-position: var\(--fpx\) var\(--fact-y\);/);
-  assert.match(BARE, /\.mh-front::after \{[^}]*aspect-ratio: var\(--foot-ar\); background-size: var\(--fx\) var\(--foot-h\); background-position: var\(--fpx\) var\(--foot-y, 100%\);/);
-});
-
 test("in forced colors a sign keeps an edge", () => {
-  assert.match(BARE, /@media \(forced-colors: active\) \{\s*\.mh-sign, \.mh-gate__board \{ border: 2px solid CanvasText;/);
+  assert.match(BARE, /@media \(forced-colors: active\) \{\s*\.board, \.post \{ border: 2px solid CanvasText;/);
 });
 
 test("the page names nothing that is not on sale, in its words or its comments", () => {
-  assert.doesNotMatch(MH + CSS, /decimal|2\.3\b/i);
+  assert.doesNotMatch(MH + CSS + read("lane.css"), /decimal|2\.3\b/i);
 });

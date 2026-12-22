@@ -1,0 +1,217 @@
+/*
+ * Down the lane: the top of the Math Hound page (this page only; tests/lane.test.js, tests/browser/lane.test.js; DESIGN.md,
+ * "The Math Hound page's lane"). The page's own scroll is the walk: one lane winds down over a row of round green hills, each
+ * lying over the one before, with a house on every top.
+ *
+ * Nothing is pinned. Everything you see is ordinary page, so it moves with the finger by itself. The one moving part
+ * is Leo. On each hill he is turned about the middle of the lane's own arc, so his feet stay on the lane at every
+ * moment, and if the browser runs a little behind the finger he is only a step further back along it. He never has to
+ * keep up with something that scrolls.
+ *
+ * Every drawn length is a multiple of --u: the drawings are made for a phone 390 u wide. The words use rem.
+ * Layout order down one hill: the top (house and its board), the turn (the lane crosses, with Leo), the run (the lane
+ * goes on down beside the next house, which stands on the next hill and covers the run's end).
+ * The lane's pieces lie over each other by 4 u, never edge to edge, so no part pixel lets the grass through.
+ */
+.mh {
+  /* A share of the screen's height. Safari before 15.4 has no svh, and one unknown unit would undo every length made from it. */
+  --sh: 1vh;
+  --w: min(100vw, 560px, calc(74 * var(--sh)));
+  --u: calc(var(--w) / 390);              /* on .mh, because the park's path takes the lane's width too */
+}
+@supports (height: 1svh) { .mh { --sh: 1svh; } }
+.lane {
+  --house: calc(290 * var(--u));          /* a house's width */
+  --tall: calc(290 * 1156 / 1023 * var(--u));   /* and its height; each drawing's own is set with its hill below */
+  --next: var(--tall);                    /* the height of the next house down, which the run is made to fit */
+  --foot: calc(80 * var(--u));            /* how far below the hill's top a house stands, so both its corners are on grass */
+  --under: calc(200 * var(--u));          /* how far each hill lies over the one before */
+  --hill: var(--lane-hill); --hill-mid: var(--lane-hill-mid); --hill-low: var(--lane-hill-low);   /* a hill's sunny top, and its foot, darker so the next top shows against it */
+  --lit: var(--lane-lit); --round: calc(280 * var(--u));   /* the light edge of a hill's top, and how round the top is */
+  position: relative; background: var(--hill-low);
+  /* clip, not hidden: a hidden box can still be scrolled by an anchor. Safari 15 knows only hidden, so nothing in here may
+     reach past its foot as a box. */
+  overflow: hidden; overflow: clip;
+}
+.lane img { display: block; }
+
+/* ---------- The first screen ---------- */
+.first { position: relative; isolation: isolate; }
+.first__sky {
+  position: relative; box-sizing: border-box; display: grid; align-content: start; justify-items: center;
+  /* The rest of the first screen, less the header and the hill with Leo on it. */
+  min-height: calc(100 * var(--sh) - 10.1rem - 190 * var(--u));
+  padding: clamp(12px, 3.4 * var(--sh), 40px) var(--space-4) calc(8 * var(--u));
+  background: linear-gradient(var(--sky-top), var(--sky-mid) 60%, var(--sky-low));
+}
+.first__words { position: relative; width: 100%; max-width: 34rem; text-align: center; }
+/* The name; at the largest text sizes on a phone it is held to the window's width (22vw), so "Hound" stays one word. */
+.first h1 { justify-content: center; font-size: min(clamp(2.5rem, 1.6rem + 4vw, 4rem), 22vw); line-height: 1.08; margin-bottom: clamp(6px, 1.4 * var(--sh), 14px); }
+.first .mh-name .name-icon { width: 0.9em; height: 0.9em; border-radius: 0.21em; box-shadow: 0 0 0 2px var(--ink); }
+.first__words p { margin: 0 auto clamp(10px, 1.9 * var(--sh), 20px); max-width: 34rem; color: var(--ink); font-size: var(--step-0); line-height: 1.45; text-wrap: balance; }
+/* The yellow action has a row of its own; the badge and the free look share one until large text parts them. */
+.first .hero2__actions { justify-content: center; gap: var(--space-2) var(--space-4); }
+.first .hero2__actions .play { margin: 0 max(0px, 50% - 8rem); padding-inline: var(--space-5); }
+.first .hero2__actions a.hero2__try { color: var(--ink); }
+.cloud { position: absolute; width: calc(104 * var(--u)); height: auto; }
+/* Low in the sky, under the words: they stand on the ground's own sky, so a short screen cannot push them behind a link. */
+.cloud--a { left: calc(50% - 212 * var(--u)); top: 0; }
+.cloud--b { left: calc(50% + 76 * var(--u)); top: calc(-4 * var(--u)); width: calc(124 * var(--u)); }
+/* A third one, high up, only where the window is tall enough to leave the sky empty: elsewhere it stays behind the hill. */
+.cloud--c { left: calc(50% - 150 * var(--u)); bottom: clamp(-90 * var(--u), (100 * var(--sh) - 1000px) * 0.9, 24 * var(--sh)); width: calc(88 * var(--u)); }
+
+.first__ground { position: relative; background: linear-gradient(var(--sky-low) calc(100 * var(--u)), var(--hill-back) calc(150 * var(--u))); }
+.first .land { top: calc(88 * var(--u)); }
+.start { position: relative; height: calc(196 * var(--u)); }
+.start__far, .start__lane { position: absolute; left: calc(50% - 600 * var(--u)); width: calc(1200 * var(--u)); max-width: none; }
+.start__far { top: calc(-8 * var(--u)); }
+.start__lane { top: 0; }
+
+/* The signpost before the first house: the page's heading for the four, in ink on a plank, on two posts. The lane goes down
+ * beside it, as long as its words need. */
+.run.run--sign { box-sizing: border-box; height: auto; padding: calc(20 * var(--u)) 0 calc(var(--next) - var(--foot) + 36 * var(--u) + var(--under)); }
+.post {
+  position: relative; z-index: 1; box-sizing: border-box; width: min(max(268 * var(--u), 13rem), 100vw - 32px); margin-left: max(16px, 50% - 183 * var(--u));
+  padding: var(--space-3) var(--space-4); background: var(--plank); color: var(--ink); border: var(--mh-edge); border-radius: 6px; box-shadow: 0 4px 0 var(--ink);
+  scroll-margin-top: calc(150 * var(--u));
+}
+.post h2 { margin: 0 0 2px; font-size: min(1.5rem, 11vw); }
+.post p { margin: 0; line-height: 1.45; font-size: min(var(--step-0), 10vw); text-wrap: balance; }
+
+/* ---------- A hill ---------- */
+.hill { position: relative; isolation: isolate; margin-top: calc(-1 * var(--under)); }
+.hill__top { position: relative; display: flow-root; }
+/* The grass of one whole hill is one shape, so no joint shows down its length. */
+.land { position: absolute; inset: calc(-12 * var(--u)) 0 0; overflow: hidden; }
+.land__hill, .over__lane {
+  /* A round top on straight sides. On a phone the top is a true circle; on a wide window it stretches to reach both edges. */
+  --wide: max(560 * var(--u), 124vw);
+  position: absolute; bottom: 0; left: calc(50% - var(--wide) / 2); width: var(--wide);
+  border-radius: 50% 50% 0 0 / var(--round) var(--round) 0 0;
+}
+.land__hill {
+  top: calc(12 * var(--u));
+  background: url("/art/lane/tufts.svg?v=1") 50% calc(90 * var(--u)) / calc(220 * var(--u)) auto, linear-gradient(var(--hill), var(--hill-mid) 34%, var(--hill-low) 88%);
+  box-shadow: inset 0 calc(6 * var(--u)) 0 var(--lit), 0 calc(-10 * var(--u)) 0 var(--lane-dusk);
+}
+/* The lane comes over the top. It is cut by the top's own curve, so it looks to rise from behind it.
+ * It is stretched to the hill's height, whatever the words need, and is narrower at the top: the lane dips, then comes nearer.
+ * The box goes on 120 u past the art's foot, because a box shorter than its corners would have them flattened. */
+.over { position: absolute; inset: 0 0 calc(-120 * var(--u)); overflow: hidden; }
+.over__lane { top: 0; background: var(--lane-art) var(--lane-x) 0 / calc(96 * var(--u)) calc(100% - 116 * var(--u)) no-repeat; }
+/* "r": the lane comes over the top at the right, and crosses to the left. "l" is its mirror. */
+.hill--r { --lane-art: url("/art/lane/over-r.svg?v=1"); --lane-x: calc(50% + 148 * var(--u)); --out-art: url("/art/lane/dip-l.svg?v=1"); --out-x: calc(50% - 148 * var(--u)); --stand: calc(-38 * var(--u)); --from: 12.5deg; --to: -12.5deg; --face: -1; }
+.hill--l { --lane-art: url("/art/lane/over-l.svg?v=1"); --lane-x: calc(50% - 148 * var(--u)); --out-art: url("/art/lane/dip-r.svg?v=1"); --out-x: calc(50% + 148 * var(--u)); --stand: calc(38 * var(--u)); --from: -12.5deg; --to: 12.5deg; --face: 1; }
+.first { --out-art: url("/art/lane/dip-r.svg?v=1"); --out-x: calc(50% + 148 * var(--u)); --from: -11deg; --to: 12.5deg; --face: 1; }
+
+.turn { position: relative; z-index: 1; height: calc(190 * var(--u)); }
+.turn__lane { position: absolute; top: 0; left: calc(50% - 195 * var(--u)); width: calc(390 * var(--u)); }
+.run {
+  position: relative;
+  margin-top: calc(-4 * var(--u)); height: calc(var(--next) - var(--foot) + 12 * var(--u) + var(--under));
+  background: var(--out-art) var(--out-x) 0 / calc(96 * var(--u)) 100% no-repeat;
+}
+/* No two hills alike: how much garden lies below the board, and how round the top is. */
+.hill--plus { --room: calc(44 * var(--u)); --next: calc(290 * 1146 / 1020 * var(--u)); }
+.hill--times { --room: calc(142 * var(--u)); --tall: calc(290 * 1146 / 1020 * var(--u)); --next: calc(290 * 1151 / 1023 * var(--u)); --round: calc(312 * var(--u)); }
+.hill--div { --room: calc(66 * var(--u)); --round: calc(236 * var(--u)); --tall: calc(290 * 1151 / 1023 * var(--u)); --next: calc(290 * 1005 / 924 * var(--u)); }
+.hill--frac { --room: calc(88 * var(--u)); --tall: calc(290 * 1005 / 924 * var(--u)); }
+.hill__top { padding-bottom: var(--room, 0px); }
+/* Each garden says the house's own sum: 2 and 3 flowers, 3 rows of 4 trees, 12 apples on 3 plates, 3 quarters planted. */
+.garden { position: absolute; bottom: calc(-26 * var(--u)); left: calc(50% - 178 * var(--u)); width: calc(240 * var(--u)); height: auto; }
+.hill--l .garden { left: auto; right: calc(50% - 178 * var(--u)); }
+
+/* ---------- A house and its board ---------- */
+.plot { position: relative; width: var(--house); margin: calc(var(--foot) - var(--tall)) auto 0; left: var(--stand); scroll-margin-top: var(--space-3); }
+.plot__house { position: relative; width: 100%; height: auto; }
+.plot::before {  /* the house's shadow on the grass */
+  content: ""; position: absolute; left: 1%; width: 98%; top: calc(var(--tall) - 9 * var(--u)); height: calc(18 * var(--u)); border-radius: 50%; background: var(--shade);
+}
+.board {
+  position: relative; box-sizing: border-box; z-index: 1;
+  /* As wide as the house; big text widens it toward the middle, and never past the window's far edge. */
+  --board: min(max(100%, 14rem), 100vw - 32px, 50vw + 183 * var(--u) - 16px); width: var(--board);
+  margin-top: calc(14 * var(--u)); margin-bottom: calc(20 * var(--u)); padding: var(--space-3) var(--space-4) var(--space-4);
+  background: var(--card); border: var(--mh-edge); border-radius: 18px; box-shadow: 0 5px 0 var(--ink);
+}
+.hill--l .board { margin-left: calc(100% - var(--board)); }
+.board::before, .board::after, .post::before, .post::after {  /* two posts */
+  content: ""; position: absolute; z-index: -1; top: calc(100% + 4px); width: calc(11 * var(--u)); height: calc(20 * var(--u)); background: var(--trunk); border: 2px solid var(--ink); border-top: 0; box-sizing: border-box;
+}
+.board::before, .post::before { left: 14%; } .board::after, .post::after { right: 14%; }
+.board h3 { font-size: min(1.75rem, 11vw); margin: 0 0 2px; }
+.board p { margin: 0; line-height: 1.45; text-wrap: balance; }
+.board--park p { text-wrap: wrap; }
+/* The way back to Home from the end of the lane. */
+.board .mh-gate__home { margin-top: var(--space-2); }
+.mh-gate__home a { display: inline-flex; align-items: center; min-height: var(--target-min); color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+/* At the largest text sizes the words are held to a share of the window, so that no word is split on a small phone. */
+.board p { font-size: min(var(--step-0), 10vw); }
+
+/* ---------- Things growing and standing about ----------
+ * --x is a thing's left edge from the page's middle, --y the ground its foot is on, both in drawing units. --m mirrors a hill.
+ */
+.hill__behind { position: absolute; inset: 0; }
+.lane .prop { --x: 0; --y: 0; --wide: 60; position: absolute; width: calc(var(--wide) * var(--u)); left: calc(50% + var(--x) * var(--u)); top: calc(var(--y) * var(--u)); transform: translateY(-100%); }
+.hill--l .prop { left: auto; right: calc(50% + var(--x) * var(--u)); }
+/* Behind the house, on the far side of the top. */
+.lane .back-a { --x: -226; --y: 60; --wide: 196; }
+.lane .back-b { --x: -204; --y: 66; --wide: 170; }
+.lane .back-c { --x: -196; --y: 70; --wide: 120; }
+/* Neighbours further along the hill: a phone does not see them, a wide window does. */
+.lane .far-a { --x: -470; --y: 200; --wide: 210; }
+.lane .far-b { --x: 300; --y: 110; --wide: 230; }
+/* In the corner under the turn, beside the next house's roof. */
+.lane .yard-a { --x: 106; --y: 196; --wide: 78; }
+.lane .yard-b { --x: -96; --y: 190; --wide: 66; }
+.lane .yard-c { --x: 142; --y: 226; --wide: 70; }
+.lane .lamp { --x: 162; --y: 224; --wide: 22; }
+.hill--times .yard-c { --x: 100; --y: 222; --wide: 54; }
+
+/* ---------- Leo on a hill ----------
+ * He is only there when he can walk: with no scroll-driven motion the page keeps the two still ones, on the first hill
+ * and in the park. .walk stays still on the page and is what the browser watches; .walk__turn is what moves.
+ */
+.walk { --go: contain 3%; --stop: contain 97%; position: absolute; left: calc(50% - 60 * var(--u)); width: calc(120 * var(--u)); top: calc(36 * var(--u)); height: calc(86 * var(--u)); }
+.start .walk { --stop: contain 90%; top: calc(50 * var(--u)); z-index: 2; }   /* gone before the next hill's Leo can come */
+.hill .walk { display: none; }
+.walk__turn { position: absolute; inset: 0; transform-origin: 50% calc(100% + 416 * var(--u)); transform: rotate(var(--from)); }
+.walk__dog { position: absolute; inset: 0; overflow: hidden; transform: scaleX(var(--face)); }
+.walk__dog img { width: 400%; max-width: none; height: auto; }
+
+/* ---------- The park ---------- */
+.hill--frac .run { height: calc(304 * var(--u) + var(--under)); }
+.pond { position: absolute; left: calc(50% - 186 * var(--u)); top: calc(6 * var(--u)); width: calc(258 * var(--u)); }
+.lane .grove { left: calc(50% - 600 * var(--u)); right: auto; width: calc(1200 * var(--u)); top: calc(-160 * var(--u)); transform: none; }
+.gate { position: absolute; z-index: 1; left: calc(50% + 101 * var(--u)); top: calc(-72 * var(--u)); width: calc(94 * var(--u)); }
+.hill--park .plot { margin-top: calc(76 * var(--u)); }
+.hill--park .plot::before { content: none; }
+.rest { position: absolute; left: calc(50% - 40 * var(--u)); width: calc(104 * var(--u)); top: calc(6 * var(--u)); }
+.lane .rest-tree { --x: -188; --y: 112; --wide: 68; } .lane .rest-bench { --x: -124; --y: 104; --wide: 74; }
+/* The lawn's near edge: the lane's last piece ends straight, at the place the park's path (math-hound.css) takes it up. */
+.hill--park { --next: calc(100 * var(--u)); }
+/* As tall as the hills overlap, so the hill under it ends where the lane does (Safari 15, above). */
+.hill--lawn { height: calc(200 * var(--u)); --hill-mid: var(--grass); --hill-low: var(--grass); }
+.hill--lawn .over { bottom: 0; }
+.hill--lawn .land__hill, .hill--lawn .over__lane { bottom: calc(-160 * var(--u)); }
+.hill--lawn .over__lane { background-size: calc(96 * var(--u)) calc(201 * var(--u)); }   /* its whole drawing, whose foot is straight and at the path's width */
+
+/* ---------- The walk ---------- */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (animation-timeline: view()) {
+    .hill .walk { display: block; }
+    .hill--frac .walk { --stop: contain 78%; }   /* a little sooner: he is about to be seen sitting in the park */
+    .walk { view-timeline: --trot block; }
+    /* Across the lane while the whole of him is on the screen. He comes and goes inside the edges, so no edge cuts him,
+       and the hills are far enough apart that there is only ever one of him. */
+    .walk__turn { animation: along linear both; animation-timeline: --trot; animation-range: var(--go) var(--stop); }
+    .walk__dog { transform-origin: 50% 97%; animation: pop linear both; animation-timeline: --trot; animation-range: var(--go) var(--stop); }
+    .walk__dog img { animation: trot steps(4) both 5; animation-timeline: --trot; animation-range: var(--go) var(--stop); }
+    .first .walk__dog { animation-name: gone; }
+  }
+}
+@keyframes along { from { transform: rotate(var(--from)); } to { transform: rotate(var(--to)); } }
+/* He pops up out of his own feet, solid the whole time, within a few pixels of scroll, and is never see-through. */
+@keyframes pop { 0%, 100% { transform: scaleX(var(--face)) scale(0); } 3%, 97% { transform: scaleX(var(--face)) scale(1); } }
+@keyframes gone { 0%, 97% { transform: scaleX(var(--face)) scale(1); } 100% { transform: scaleX(var(--face)) scale(0); } }
+@keyframes trot { to { transform: translateX(-100%); } }
