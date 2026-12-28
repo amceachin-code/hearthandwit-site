@@ -23,7 +23,8 @@ test("headless Chromium loads the home page and the vendored axe-core runs on it
   assert.ok(fs.existsSync(CHROMIUM), "no Chromium at " + CHROMIUM + " (set CHROMIUM_PATH)");
   const browser = await chromium.launch({ executablePath: CHROMIUM });
   t.after(() => browser.close());
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  // bypassCSP: the page allows no scripts, and this test adds one of its own (axe).
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, bypassCSP: true });
   await page.goto("file://" + path.join(ROOT, "index.html"));
   assert.match(await page.title(), /Hearth & Wit/);
   await page.addScriptTag({ path: path.join(ROOT, "tests/vendor/axe.min.js") });

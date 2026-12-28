@@ -140,6 +140,8 @@ The owner picked round 4's I, split doors, on round 3's E, the quiet studio fram
 
 ## Changing the stylesheet
 
+A push to `main` tests the site and publishes it (`.github/workflows/pages.yml`). Only the files `tools/gather-site.sh` names go out; these notes, the plans, the tests and `design/` do not. A new top-level file or folder is private until it is named there. The repository's Pages source must be "GitHub Actions".
+
 GitHub Pages lets browsers cache files for ten minutes, so a page change and a stylesheet change can arrive apart. When `tokens.css`, `components.css`, `style.css`, `favicon.svg`, or `logo.svg` changes, bump the `?v=` tag everywhere that file is linked in `index.html`, `404.html`, `math-hound/index.html`, `clickers/index.html`, and `support/index.html` so all five pages load the new file at once. `tests/home.test.js` fails if the pages' tags differ. `home.css` is linked only in `index.html`, and `math-hound.css` only in `math-hound/index.html`. As of 2026-12-21, `tokens.css` is at `?v=5`, `components.css` at `?v=10`, `style.css` at `?v=22`, `home.css` at `?v=1` and `math-hound.css` at `?v=1`. Size layout in rem, never px: on an iPhone or iPad the rem follows the device's Larger Text setting (see DESIGN.md), and there are no breakpoints: use wrapping flex rows or auto-fit grids with a rem basis. Pictures carry a `?v=` tag too; raise it when a picture is replaced.
 
 ## Checking a change
