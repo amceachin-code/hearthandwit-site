@@ -21,7 +21,8 @@ test.after(async () => { await browser.close(); server.close(); });
 
 /** Open the Math Hound page at one window size, without its clips' files. Resolves to the page. */
 async function open(width, height, options = {}) {
-  const page = await browser.newPage({ viewport: { width, height }, ...options });
+  // bypassCSP: the page allows only its own stylesheets, and one test here adds a style to hide the clips.
+  const page = await browser.newPage({ viewport: { width, height }, bypassCSP: true, ...options });
   await page.route(/\.mp4(\?|$)/, (route) => route.abort());
   await page.goto(base + "/math-hound/", { waitUntil: "networkidle" });
   return page;
